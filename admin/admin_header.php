@@ -103,4 +103,3 @@ $appearance = function_exists('mafi_get_user_appearance') ? mafi_get_user_appear
     </nav>
 </header>
 <div class="page-content-wrapper">
-<div class="page-content-wrapper">

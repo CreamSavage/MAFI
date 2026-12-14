@@ -5308,3 +5308,258 @@ html[data-theme="oscuro"] .mafi-lightbox-img {
     padding: 12px;
     border-radius: 10px;
 }
+
+/* ==========================================================================
+   8. Modo Oscuro UNAM completo para Admin, Clases, Perfil y Componentes Bootstrap
+   ========================================================================== */
+/* Tablas Bootstrap globales (Admin: Usuarios, Códigos, Clases; y Aulas) */
+html[data-theme="oscuro"] .table {
+    --bs-table-bg: #101e36;
+    --bs-table-color: #e6edf7;
+    --bs-table-border-color: #294066;
+    --bs-table-striped-bg: rgba(255, 255, 255, 0.03);
+    --bs-table-striped-color: #e6edf7;
+    --bs-table-hover-bg: rgba(243, 200, 103, 0.08);
+    --bs-table-hover-color: #ffffff;
+    --bs-table-active-bg: rgba(243, 200, 103, 0.14);
+    --bs-table-active-color: #ffffff;
+    color: #e6edf7 !important;
+    border-color: #294066 !important;
+}
+
+html[data-theme="oscuro"] .table > :not(caption) > * > * {
+    background-color: var(--bs-table-bg) !important;
+    color: var(--bs-table-color) !important;
+    border-color: #294066 !important;
+}
+
+html[data-theme="oscuro"] .table-hover > tbody > tr:hover > * {
+    background-color: rgba(243, 200, 103, 0.09) !important;
+    color: #ffffff !important;
+}
+
+html[data-theme="oscuro"] .table thead th,
+html[data-theme="oscuro"] .table thead.table-light th,
+html[data-theme="oscuro"] .table-light,
+html[data-theme="oscuro"] .table-light > th,
+html[data-theme="oscuro"] .table-light > td {
+    background-color: #182b4d !important;
+    color: #f3c867 !important;
+    border-color: #2c4673 !important;
+}
+
+/* Encabezados de tarjeta, fondos blancos Bootstrap (.bg-white / .bg-light) y filtros admin */
+html[data-theme="oscuro"] .card-header,
+html[data-theme="oscuro"] .card-footer,
+html[data-theme="oscuro"] .bg-white,
+html[data-theme="oscuro"] .bg-light,
+html[data-theme="oscuro"] [style*="background: #fafafa"],
+html[data-theme="oscuro"] [style*="background:#fafafa"] {
+    background-color: #152542 !important;
+    border-color: var(--borde-color) !important;
+    color: #e6edf7 !important;
+}
+
+html[data-theme="oscuro"] .card-header-azul {
+    background: linear-gradient(135deg, #0c2352, #183a7a) !important;
+    color: #ffffff !important;
+}
+
+html[data-theme="oscuro"] .card-header-oro {
+    background: linear-gradient(135deg, #9b731e, #c59b27) !important;
+    color: #ffffff !important;
+}
+
+/* Preservar texto oscuro legible dentro de badges claros (bg-warning, bg-info, bg-light) */
+html[data-theme="oscuro"] .badge.text-dark {
+    color: #0b1426 !important;
+}
+
+html[data-theme="oscuro"] .text-dark:not(.badge) {
+    color: #e6edf7 !important;
+}
+
+html[data-theme="oscuro"] .card h1,
+html[data-theme="oscuro"] .card h2,
+html[data-theme="oscuro"] .card h3,
+html[data-theme="oscuro"] .card h4,
+html[data-theme="oscuro"] .card h5,
+html[data-theme="oscuro"] .card-title,
+html[data-theme="oscuro"] .card-header h4,
+html[data-theme="oscuro"] .card-header h5,
+html[data-theme="oscuro"] .card [style*="color: var(--unam-azul)"] {
+    color: #f3c867 !important;
+}
+
+html[data-theme="oscuro"] .card-header-azul h4,
+html[data-theme="oscuro"] .card-header-azul h5,
+html[data-theme="oscuro"] .card-header-oro h4,
+html[data-theme="oscuro"] .card-header-oro h5 {
+    color: #ffffff !important;
+}
+
+/* Modales Bootstrap (Editar usuario, etc.) */
+html[data-theme="oscuro"] .modal-content {
+    background-color: var(--fondo-tarjeta) !important;
+    border-color: var(--borde-color) !important;
+    color: #e6edf7 !important;
+}
+
+html[data-theme="oscuro"] .modal-header,
+html[data-theme="oscuro"] .modal-footer {
+    border-color: var(--borde-color) !important;
+    background-color: #152542 !important;
+    color: #e6edf7 !important;
+}
+
+html[data-theme="oscuro"] .modal-header .btn-close {
+    filter: invert(1) grayscale(100%) brightness(200%);
+}
+
+html[data-theme="oscuro"] .modal-title {
+    color: #f3c867 !important;
+}
+
+/* Iconos de métricas del Dashboard Admin */
+html[data-theme="oscuro"] .metric-icon-azul {
+    background: rgba(96, 165, 250, 0.16) !important;
+    color: #60a5fa !important;
+}
+
+html[data-theme="oscuro"] .metric-icon-oro {
+    background: rgba(243, 200, 103, 0.18) !important;
+    color: #f3c867 !important;
+}
+
+html[data-theme="oscuro"] .metric-icon-verde {
+    background: rgba(52, 211, 153, 0.16) !important;
+    color: #34d399 !important;
+}
+
+html[data-theme="oscuro"] .metric-icon-rojo {
+    background: rgba(248, 113, 113, 0.16) !important;
+    color: #f87171 !important;
+}
+
+/* Clases, Tablón, Comentarios, Listas y Pestañas (Perfil y Clases) */
+html[data-theme="oscuro"] .list-group-item,
+html[data-theme="oscuro"] .anuncio-card,
+html[data-theme="oscuro"] .comentario-box {
+    background-color: #12213c !important;
+    border-color: var(--borde-color) !important;
+    color: #e6edf7 !important;
+}
+
+html[data-theme="oscuro"] .clase-link,
+html[data-theme="oscuro"] .comentario-autor,
+html[data-theme="oscuro"] .codigo-clase {
+    color: #f3c867 !important;
+}
+
+html[data-theme="oscuro"] .codigo-clase {
+    background-color: rgba(243, 200, 103, 0.14) !important;
+    border-color: rgba(243, 200, 103, 0.35) !important;
+}
+
+html[data-theme="oscuro"] .nav-tabs {
+    border-bottom-color: var(--borde-color) !important;
+}
+
+html[data-theme="oscuro"] .nav-tabs .nav-link {
+    color: #c8d6ec !important;
+}
+
+html[data-theme="oscuro"] .nav-tabs .nav-link:hover {
+    border-color: var(--borde-color) !important;
+    color: #f3c867 !important;
+}
+
+html[data-theme="oscuro"] .nav-tabs .nav-link.active {
+    background-color: var(--fondo-tarjeta) !important;
+    border-color: var(--borde-color) var(--borde-color) var(--fondo-tarjeta) !important;
+    color: #f3c867 !important;
+}
+
+/* Botones outline, labels, input-group y alertas en Modo Oscuro */
+html[data-theme="oscuro"] .form-label,
+html[data-theme="oscuro"] label {
+    color: #dce6f7;
+}
+
+html[data-theme="oscuro"] .input-group-text {
+    background-color: #182b4d !important;
+    border-color: #2e456e !important;
+    color: #f3c867 !important;
+}
+
+html[data-theme="oscuro"] .btn-outline-secondary {
+    color: #cbd5e1 !important;
+    border-color: #4b6591 !important;
+}
+
+html[data-theme="oscuro"] .btn-outline-secondary:hover {
+    background-color: #2a4068 !important;
+    color: #ffffff !important;
+}
+
+html[data-theme="oscuro"] .btn-outline-primary {
+    color: #93c5fd !important;
+    border-color: #60a5fa !important;
+}
+
+html[data-theme="oscuro"] .btn-outline-primary:hover {
+    background-color: #2563eb !important;
+    color: #ffffff !important;
+}
+
+html[data-theme="oscuro"] .btn-outline-danger {
+    color: #fca5a5 !important;
+    border-color: #f87171 !important;
+}
+
+html[data-theme="oscuro"] .btn-outline-danger:hover {
+    background-color: #dc2626 !important;
+    color: #ffffff !important;
+}
+
+html[data-theme="oscuro"] .btn-outline-success {
+    color: #6ee7b7 !important;
+    border-color: #34d399 !important;
+}
+
+html[data-theme="oscuro"] .btn-outline-success:hover {
+    background-color: #059669 !important;
+    color: #ffffff !important;
+}
+
+html[data-theme="oscuro"] .alert-success {
+    background-color: rgba(16, 185, 129, 0.16) !important;
+    border-color: rgba(52, 211, 153, 0.4) !important;
+    color: #a7f3d0 !important;
+}
+
+html[data-theme="oscuro"] .alert-danger {
+    background-color: rgba(239, 68, 68, 0.16) !important;
+    border-color: rgba(248, 113, 113, 0.45) !important;
+    color: #fecaca !important;
+}
+
+html[data-theme="oscuro"] .alert-warning {
+    background-color: rgba(245, 158, 11, 0.16) !important;
+    border-color: rgba(251, 191, 36, 0.45) !important;
+    color: #fde68a !important;
+}
+
+html[data-theme="oscuro"] .alert-info {
+    background-color: rgba(59, 130, 246, 0.16) !important;
+    border-color: rgba(96, 165, 250, 0.45) !important;
+    color: #bfdbfe !important;
+}
+
+html[data-theme="oscuro"] .alert .btn-close {
+    filter: invert(1) grayscale(100%) brightness(200%);
+}
+
+html[data-theme="oscuro"] .form-control::placeholder {
+    color: #7d93b8 !important;
+}

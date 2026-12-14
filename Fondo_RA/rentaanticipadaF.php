@@ -206,13 +206,9 @@ const periodicityMap = MAFICalc.PERIODICITY_SINGULAR;
             MAFICalc.typesetMath([sustLinea1]);
             document.getElementById('sustitucion_linea2').textContent = formatter.format(Ra);
 
-            updateDiagram(n_conv);
             populateConversionsPage();
         }
 
-        function updateDiagram(n) {
-            MAFICalc.renderPeriodDiagram(n, { start: 0 });
-        }
 
         function limpiarFormulario(partial = false) {
             if (!partial) {
@@ -231,7 +227,6 @@ const periodicityMap = MAFICalc.PERIODICITY_SINGULAR;
             });
 
             currentCalculations = {};
-            updateDiagram(0);
             populateConversionsPage();
             const tableBody = document.getElementById('fund-table-body');
             if (tableBody) tableBody.innerHTML = '';

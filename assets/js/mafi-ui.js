@@ -80,10 +80,13 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    // 4. Barra de progreso de lectura en módulos teóricos
-    const isTheoryPage = window.location.pathname.toLowerCase().includes('/teoria/') ||
-        document.querySelector('.teoria-container, .theory-card, .teoria-section');
-    if (isTheoryPage) {
+    // 4. Barra de progreso de lectura en páginas de estudio (Teoría, Ejemplos y Ejercicios)
+    const lowerPath = window.location.pathname.toLowerCase();
+    const isStudyPage = lowerPath.includes('/teoria/') ||
+        lowerPath.includes('/ejemplos/') ||
+        lowerPath.includes('/ejercicios/') ||
+        !!document.querySelector('#teoria-contenido, #ejemplos-contenido, #ejercicios-contenido, .teoria-container, .theory-card, .teoria-section');
+    if (isStudyPage) {
         const bar = document.createElement('div');
         bar.className = 'reading-progress-bar';
         document.body.appendChild(bar);

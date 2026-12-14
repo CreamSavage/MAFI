@@ -245,14 +245,10 @@ const periodicityMap = MAFICalc.PERIODICITY_SINGULAR;
             MAFICalc.typesetMath([document.getElementById('sustitucion_linea1')]);
             document.getElementById('sustitucion_linea2').textContent = formatter.format(Ra);
             
-            updateDiagram(n_conv);
             updateRateDisplay();
             populateConversionsPage();
         }
         
-        function updateDiagram(n) {
-            MAFICalc.renderPeriodDiagram(n, { start: 0 });
-        }
 
         function limpiarFormulario(partial = false) {
             if(!partial) {
@@ -286,8 +282,6 @@ const periodicityMap = MAFICalc.PERIODICITY_SINGULAR;
             });
 
             currentCalculations = {};
-            updateDiagram(0);
-            
             const displayRate = document.getElementById('display-rate');
             const displayRatePeriod = document.getElementById('display-rate-period');
             if (displayRate) displayRate.textContent = '-';

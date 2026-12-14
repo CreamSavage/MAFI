@@ -267,13 +267,9 @@ const periodicityMap = MAFICalc.PERIODICITY_SINGULAR;
             document.getElementById('i-converted').textContent = i_conv.toFixed(6);
             document.getElementById('i-period-text').textContent = periodicityMap[m_rv];
             
-            updateDiagram(n);
             populateConversionsPage();
         }
         
-        function updateDiagram(n) {
-            MAFICalc.renderPeriodDiagram(n, { start: 1, perpetuity: isPerpetuity });
-        }
 
         function limpiarFormulario(partial = false) {
             if(!partial){
@@ -302,8 +298,6 @@ const periodicityMap = MAFICalc.PERIODICITY_SINGULAR;
             
             const warningDiv = document.getElementById('perpetuity-warning');
             if (warningDiv) warningDiv.style.display = 'none';
-            
-            updateDiagram(0);
             
             const perpetuitySection = document.getElementById('perpetuity-section');
             const normalAmort = document.getElementById('normal-amortization');

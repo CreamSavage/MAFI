@@ -217,8 +217,6 @@ const periodicityMap = MAFICalc.PERIODICITY_SINGULAR;
 
             currentCalculations = { F, Ra, n_original, m_ra, m_n, n_conv, i_base };
 
-            updateDiagram(n_conv);
-
             document.getElementById('n-converted').textContent = MAFICalc.formatPeriodResult(n_conv);
             document.getElementById('n-period-text').textContent = periodicityMapPlural[m_ra];
             document.getElementById('i-converted').textContent = isNaN(i_base) ? '-' : (i_base * 100).toFixed(4) + '%';
@@ -251,9 +249,6 @@ const periodicityMap = MAFICalc.PERIODICITY_SINGULAR;
             populateConversionsPage();
         }
 
-        function updateDiagram(n) {
-            MAFICalc.renderPeriodDiagram(n, { start: 0 });
-        }
 
         function limpiarFormulario(partial = false) {
             if (!partial) {
@@ -272,7 +267,6 @@ const periodicityMap = MAFICalc.PERIODICITY_SINGULAR;
             });
 
             currentCalculations = {};
-            updateDiagram(0);
             populateConversionsPage();
             const tableBody = document.getElementById('fund-table-body');
             if (tableBody) tableBody.innerHTML = '';

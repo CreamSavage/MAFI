@@ -290,13 +290,9 @@ const periodicityMap = MAFICalc.PERIODICITY_SINGULAR;
             const iPeriodText = document.getElementById('i-period-text');
             if(iPeriodText) iPeriodText.textContent = periodicityMap[m_r];
 
-            updateDiagram(n_conv);
             populateConversionsPage();
         }
         
-        function updateDiagram(n) {
-            MAFICalc.renderPeriodDiagram(n, { start: 1 });
-        }
 
 
         function limpiarFormulario(partial = false) {
@@ -335,8 +331,6 @@ const periodicityMap = MAFICalc.PERIODICITY_SINGULAR;
             
             currentCalculations = {};
             amortizationTableCacheKey = '';
-            updateDiagram(0);
-            
             const tableBody = document.getElementById('amortization-table-body');
             if(tableBody) tableBody.innerHTML = '';
             

@@ -210,13 +210,9 @@ const periodicityMap = MAFICalc.PERIODICITY_SINGULAR;
             MAFICalc.typesetMath([sustElement]);
             document.getElementById('sustitucion_linea2').textContent = `P = ${formatter.format(P)}`;
             
-            updateDiagram(n_conv);
             populateConversionsPage();
         }
         
-        function updateDiagram(n) {
-            MAFICalc.renderPeriodDiagram(n, { start: 0 });
-        }
 
         function limpiarFormulario(partial = false) {
             if (!partial) {
@@ -239,7 +235,6 @@ const periodicityMap = MAFICalc.PERIODICITY_SINGULAR;
             });
 
             currentCalculations = {};
-            updateDiagram(0);
             populateConversionsPage();
             const tableBody = document.getElementById('amortization-table-body'); if (tableBody) tableBody.innerHTML = '';
         }

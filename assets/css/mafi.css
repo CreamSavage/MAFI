@@ -4998,57 +4998,7 @@ html[data-theme="oscuro"] .ej-answers-spoiler > summary::after {
     border-top: 1px dashed var(--borde-color);
 }
 
-/* ==========================================================================
-   5. Barra de Progreso de Lectura + Botón Flotante Volver Arriba
-   ========================================================================== */
-.mafi-read-progress {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 0%;
-    height: 3.5px;
-    z-index: 1090;
-    background: linear-gradient(90deg, var(--unam-azul), var(--unam-oro-claro, #e0b44a));
-    transition: width 0.08s linear;
-    pointer-events: none;
-}
-
-.mafi-back-to-top {
-    position: fixed;
-    right: 22px;
-    bottom: 78px;
-    z-index: 1040;
-    width: 44px;
-    height: 44px;
-    border-radius: 50%;
-    border: 1px solid rgba(255, 255, 255, 0.22);
-    background: linear-gradient(135deg, var(--unam-azul), #16449c);
-    color: #ffffff;
-    box-shadow: 0 6px 18px rgba(0, 43, 122, 0.32);
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    opacity: 0;
-    visibility: hidden;
-    transform: translateY(10px);
-    transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s ease;
-}
-
-.mafi-back-to-top.visible {
-    opacity: 1;
-    visibility: visible;
-    transform: translateY(0);
-}
-
-.mafi-back-to-top:hover {
-    background: linear-gradient(135deg, var(--unam-oro), #d4a63c);
-    transform: translateY(-2px);
-}
-
 @media print {
-    .mafi-read-progress,
-    .mafi-back-to-top,
     .mafi-study-nav,
     .calc-var-switcher,
     .btn-cargar-ejemplo,

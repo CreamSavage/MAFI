@@ -3,7 +3,6 @@
  *  - Generador automático de Tabla de Contenidos (TOC) con ScrollSpy
  *  - Barra de navegación cruzada del módulo (Teoría · Ejemplos · Ejercicios · Simulador)
  *  - Ejercicios interactivos (checklist de avance en localStorage + spoiler de respuestas)
- *  - Barra de progreso de lectura + botón flotante Volver Arriba
  */
 document.addEventListener('DOMContentLoaded', () => {
     const STUDY_MODULES = [
@@ -251,39 +250,8 @@ document.addEventListener('DOMContentLoaded', () => {
         updateProgress();
     }
 
-    function attachReadingProgressAndBackToTop() {
-        if (!document.querySelector('.mafi-read-progress')) {
-            const bar = document.createElement('div');
-            bar.className = 'mafi-read-progress';
-            bar.setAttribute('aria-hidden', 'true');
-            document.body.prepend(bar);
-
-            const btn = document.createElement('button');
-            btn.type = 'button';
-            btn.className = 'mafi-back-to-top';
-            btn.setAttribute('aria-label', 'Volver arriba');
-            btn.title = 'Volver arriba';
-            btn.innerHTML = '<i class="fas fa-arrow-up" aria-hidden="true"></i>';
-            document.body.appendChild(btn);
-
-            btn.addEventListener('click', () => {
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-            });
-
-            const onScroll = () => {
-                const docH = document.documentElement.scrollHeight - window.innerHeight;
-                const pct = docH > 0 ? Math.min(100, Math.max(0, (window.scrollY / docH) * 100)) : 0;
-                bar.style.width = `${pct}%`;
-                btn.classList.toggle('visible', window.scrollY > 320);
-            };
-            window.addEventListener('scroll', onScroll, { passive: true });
-            onScroll();
-        }
-    }
-
     attachStudyCrossNav();
     attachInteractiveExercises();
-    attachReadingProgressAndBackToTop();
 
     const scrollWithOffset = (target, id) => {
         const y = target.getBoundingClientRect().top + window.scrollY - 95;

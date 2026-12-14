@@ -205,8 +205,6 @@ const formatter = MAFICalc.currencyFormatter;
             document.getElementById('sustitucion_linea1').textContent = `F = ${formatter.format(C)} * (1 + ${i_conv} * ${n_original})`;
             document.getElementById('sustitucion_linea2').textContent = formatter.format(M);
             populateConversionsPage();
-            // updateDiagram(n_original); // Diagram logic can be added here if needed
-            // updateRateDiagram(i_conv, m_n); // Diagram logic can be added here if needed
         }
         
         function generateSimpleInterestTable() {

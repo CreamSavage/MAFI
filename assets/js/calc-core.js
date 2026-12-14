@@ -94,10 +94,6 @@
         };
     }
 
-    function parseRate(rawValue, forceMode) {
-        return parseRateDetailed(rawValue, forceMode || 'auto').rate;
-    }
-
     function readRateFromInput(inputId) {
         const el = document.getElementById(inputId);
         if (!el) return NaN;
@@ -298,51 +294,9 @@
         global.MathJax.typesetPromise(list).catch(() => {});
     }
 
-    function renderTimeline(options) {
-        const {
-            containerId = 'diagram-container',
-            nValue = 0,
-            paymentText = '',
-            initialText = '',
-            finalText = '',
-            mode = 'vencida'
-        } = options || {};
-
-        const container = document.getElementById(containerId);
-        if (!container) return;
-
-        if (!isFinite(nValue) || nValue <= 0) {
-            container.innerHTML = '';
-            return;
-        }
-
-        const maxVisible = 6;
-        let html = '';
-
-        if (initialText) {
-            html += `<div class="diagram-box">${initialText}</div>`;
-        }
-
-        if (nValue <= maxVisible) {
-            const count = Math.max(1, Math.round(nValue));
-            for (let k = 0; k < count; k++) {
-                const marker = mode === 'anticipada' ? (k === 0 ? paymentText : '↑') : '↑';
-                html += `<div class="diagram-box">${paymentText || marker}</div>`;
-            }
-        } else {
-            html += `<div class="diagram-box">${paymentText}</div>`;
-            html += `<div class="diagram-box">${paymentText}</div>`;
-            html += '<div class="diagram-ellipsis">...</div>';
-            html += `<div class="diagram-box">${paymentText}</div>`;
-        }
-
-        if (finalText) {
-            html += `<div class="diagram-box">${finalText}</div>`;
-        }
-
-        container.innerHTML = html;
-    }
-
+    // =========================================================================
+    // SECCIÓN 3: Navegación entre vistas, periodicidades y limpieza
+    // =========================================================================
     function showSection(sectionId, onShowMap) {
         const knownIds = [
             'calculator-section',
@@ -379,18 +333,6 @@
         360: 'Diario'
     };
 
-    const PERIODICITY_PLURAL = {
-        1: 'Anuales',
-        2: 'Semestrales',
-        3: 'Cuatrimestrales',
-        4: 'Trimestrales',
-        6: 'Bimestrales',
-        12: 'Mensuales',
-        24: 'Quincenales',
-        52: 'Semanales',
-        360: 'Diarios'
-    };
-
     const PERIODICITY_UNITS = {
         1: 'Años',
         2: 'Semestres',
@@ -415,63 +357,11 @@
         360: 'día'
     };
 
-    function periodLabel(freq, plural) {
-        const key = Number(freq);
-        if (plural) {
-            return PERIODICITY_PLURAL[key] || (freq + ' veces al año');
-        }
-        return PERIODICITY_SINGULAR[key] || (freq + ' veces al año');
-    }
-
     function periodUnitText(freq, quantity) {
         const key = Number(freq);
         const singular = PERIODICITY_UNIT_SINGULAR[key] || '';
         const plural = (PERIODICITY_UNITS[key] || (singular ? singular + 's' : '')).toLowerCase();
         return Number(quantity) === 1 ? singular : plural;
-    }
-
-    function renderPeriodDiagram(n, options) {
-        const {
-            containerId = 'diagram-container',
-            start = 1,
-            perpetuity = false
-        } = options || {};
-
-        const container = document.getElementById(containerId);
-        if (!container) return;
-
-        if (perpetuity) {
-            container.innerHTML = '<div class="diagram-box">∞</div>';
-            return;
-        }
-
-        const nInt = Math.round(n);
-        if (!isFinite(nInt) || nInt <= 0) {
-            container.innerHTML = '';
-            return;
-        }
-
-        const boxes = [];
-        if (nInt <= 5) {
-            for (let k = 0; k < nInt; k++) {
-                boxes.push(`<div class="diagram-box">${start + k}</div>`);
-            }
-        } else if (start === 0) {
-            boxes.push(
-                '<div class="diagram-box">0</div>',
-                '<div class="diagram-box">1</div>',
-                '<div class="diagram-ellipsis">...</div>',
-                `<div class="diagram-box">${nInt - 1}</div>`
-            );
-        } else {
-            boxes.push(
-                '<div class="diagram-box">1</div>',
-                '<div class="diagram-ellipsis">...</div>',
-                `<div class="diagram-box">${nInt - 1}</div>`,
-                `<div class="diagram-box">${nInt}</div>`
-            );
-        }
-        container.innerHTML = boxes.join('');
     }
 
     function tableLimitNoticeRow(totalPeriods, colSpan = 6, maxRows = MAX_TABLE_ROWS) {
@@ -647,141 +537,9 @@
         if (firstInput) firstInput.focus();
     }
 
-    function buildAmortizationSchedule(options) {
-        const {
-            principal = 0,
-            payment = 0,
-            rate = 0,
-            periods = 0,
-            mode = 'vencida',
-            tableBodyId = 'amortization-table-body'
-        } = options || {};
-
-        const tableBody = document.getElementById(tableBodyId);
-        if (!tableBody) return [];
-
-        if (principal <= 0 || payment <= 0 || periods <= 0) {
-            tableBody.innerHTML = '<tr><td colspan="7" class="text-center text-muted py-3">Ingrese datos válidos para generar la tabla</td></tr>';
-            return [];
-        }
-
-        const nInt = Math.round(periods);
-        const loopLimit = Math.min(nInt, MAX_TABLE_ROWS);
-        const rows = [];
-        let saldoInicial = principal;
-
-        if (mode === 'anticipada') {
-            for (let k = 1; k <= loopLimit; k++) {
-                const saldoConRenta = saldoInicial - payment;
-                const interes = Math.max(0, saldoConRenta * rate);
-                const amortizacion = payment - interes;
-                let saldoFinal = saldoConRenta + interes;
-                if (k === nInt || Math.abs(saldoFinal) < 0.05) saldoFinal = 0;
-
-                rows.push(`<tr>
-                    <td>${k}</td>
-                    <td>${formatCurrency(saldoInicial)}</td>
-                    <td>${formatCurrency(payment)}</td>
-                    <td>${formatCurrency(saldoConRenta)}</td>
-                    <td>${formatCurrency(interes)}</td>
-                    <td>${formatCurrency(amortizacion)}</td>
-                    <td>${formatCurrency(saldoFinal)}</td>
-                </tr>`);
-                saldoInicial = saldoFinal;
-            }
-        } else {
-            for (let k = 1; k <= loopLimit; k++) {
-                const interes = saldoInicial * rate;
-                const amortizacion = payment - interes;
-                let saldoFinal = saldoInicial - amortizacion;
-                if (k === nInt || Math.abs(saldoFinal) < 0.05) saldoFinal = 0;
-
-                rows.push(`<tr>
-                    <td>${k}</td>
-                    <td>${formatCurrency(saldoInicial)}</td>
-                    <td>${formatCurrency(interes)}</td>
-                    <td>${formatCurrency(payment)}</td>
-                    <td>${formatCurrency(amortizacion)}</td>
-                    <td>${formatCurrency(saldoFinal)}</td>
-                </tr>`);
-                saldoInicial = saldoFinal;
-            }
-        }
-
-        if (nInt > MAX_TABLE_ROWS) {
-            const limitNotice = tableLimitNoticeRow(mode === 'anticipada' ? 7 : 6, nInt);
-            if (limitNotice) rows.push(limitNotice);
-        }
-
-        tableBody.innerHTML = rows.join('');
-        return rows;
-    }
-
-    function buildFundSchedule(options) {
-        const {
-            futureValue = 0,
-            payment = 0,
-            rate = 0,
-            periods = 0,
-            mode = 'vencida',
-            tableBodyId = 'capitalization-table-body'
-        } = options || {};
-
-        const tableBody = document.getElementById(tableBodyId);
-        if (!tableBody) return [];
-
-        if (payment <= 0 || periods <= 0) {
-            tableBody.innerHTML = '<tr><td colspan="7" class="text-center text-muted py-3">Ingrese datos válidos para generar la tabla</td></tr>';
-            return [];
-        }
-
-        const nInt = Math.round(periods);
-        const loopLimit = Math.min(nInt, MAX_TABLE_ROWS);
-        const rows = [];
-        let saldoInicial = 0;
-
-        for (let k = 1; k <= loopLimit; k++) {
-            let interes = 0;
-            let saldoFinal = 0;
-            if (mode === 'anticipada') {
-                const saldoConRenta = saldoInicial + payment;
-                interes = saldoConRenta * rate;
-                saldoFinal = saldoConRenta + interes;
-                if (k === nInt && futureValue > 0 && Math.abs(saldoFinal - futureValue) < 1) saldoFinal = futureValue;
-                rows.push(`<tr>
-                    <td>${k}</td>
-                    <td>${formatCurrency(saldoInicial)}</td>
-                    <td>${formatCurrency(payment)}</td>
-                    <td>${formatCurrency(saldoConRenta)}</td>
-                    <td>${formatCurrency(interes)}</td>
-                    <td>${formatCurrency(payment + interes)}</td>
-                    <td>${formatCurrency(saldoFinal)}</td>
-                </tr>`);
-            } else {
-                interes = saldoInicial * rate;
-                saldoFinal = saldoInicial + interes + payment;
-                if (k === nInt && futureValue > 0 && Math.abs(saldoFinal - futureValue) < 1) saldoFinal = futureValue;
-                rows.push(`<tr>
-                    <td>${k}</td>
-                    <td>${formatCurrency(saldoInicial)}</td>
-                    <td>${formatCurrency(interes)}</td>
-                    <td>${formatCurrency(payment)}</td>
-                    <td>${formatCurrency(interes + payment)}</td>
-                    <td>${formatCurrency(saldoFinal)}</td>
-                </tr>`);
-            }
-            saldoInicial = saldoFinal;
-        }
-
-        if (nInt > MAX_TABLE_ROWS) {
-            const limitNotice = tableLimitNoticeRow(mode === 'anticipada' ? 7 : 6, nInt);
-            if (limitNotice) rows.push(limitNotice);
-        }
-
-        tableBody.innerHTML = rows.join('');
-        return rows;
-    }
-
+    // =========================================================================
+    // SECCIÓN 4: Copiar resultado, exportación CSV/TSV y gráficas Chart.js
+    // =========================================================================
     function attachCopyResultButton() {
         const calcSection = document.getElementById('calculator-section');
         if (!calcSection || calcSection.querySelector('.btn-copiar-resultado')) return;
@@ -2145,7 +1903,6 @@
     global.limpiarFormulario = limpiarFormulario;
 
     global.MAFICalc = {
-        parseRate,
         parseRateDetailed,
         readRateFromInput,
         updateRateHelper,
@@ -2164,18 +1921,13 @@
         parseFormattedNumber,
         applyThousandFormatting,
         typesetMath,
-        renderTimeline,
-        renderPeriodDiagram,
         showSection,
         limpiarFormulario,
-        buildAmortizationSchedule,
-        buildFundSchedule,
         exportTableToCSV,
+        updateTimeDiagram,
         PERIODICITY_SINGULAR,
-        PERIODICITY_PLURAL,
         PERIODICITY_UNITS,
         PERIODICITY_UNIT_SINGULAR,
-        periodLabel,
         periodUnitText
     };
 })(window);

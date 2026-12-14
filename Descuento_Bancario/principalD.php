@@ -80,7 +80,7 @@ mafi_page_start('Descuento Bancario - Capital (C)', [
                     
                     <div class="button-grid button-grid-single">
                         <button class="btn btn-limpiar" onclick="limpiarFormulario()">LIMPIAR</button>
-                        <button class="btn btn-navegacion" onclick="showSection(\'conversions-section\')">VER EXPLICACIÓN</button>
+                        <button class="btn btn-navegacion" onclick="showSection('conversions-section')">VER EXPLICACIÓN</button>
                     </div>
                     <div class="button-grid button-grid-single">
                         <a href="../Simuladores/simulador_db.php" class="btn btn-secondary">REGRESAR</a>

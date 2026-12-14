@@ -78,8 +78,8 @@ mafi_page_start('Interés Compuesto - Monto (F)', [
                     
                     <div class="button-grid">
                         <button class="btn btn-limpiar" onclick="limpiarFormulario()">LIMPIAR</button>
-                        <button class="btn btn-navegacion" onclick="showSection(\'conversions-section\')">VER EXPLICACIÓN</button>
-                        <button class="btn btn-navegacion" onclick="showSection(\'simulation-section\')">CUADRO SIMULACIÓN</button>
+                        <button class="btn btn-navegacion" onclick="showSection('conversions-section')">VER EXPLICACIÓN</button>
+                        <button class="btn btn-navegacion" onclick="showSection('simulation-section')">CUADRO SIMULACIÓN</button>
                     </div>
                     <div class="button-grid button-grid-single">
                         <a href="../Simuladores/simulador_ic.php" class="btn btn-secondary">REGRESAR</a>

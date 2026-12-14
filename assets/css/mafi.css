@@ -5169,3 +5169,142 @@ html[data-theme="oscuro"] .calc-var-quick-links a:hover {
         padding: 0.34rem 0.65rem;
     }
 }
+
+/* ==========================================================================
+   7. Modo Oscuro UNAM completo para Teoría, Ejemplos y Ejercicios
+   ========================================================================== */
+/* Imágenes con fondo transparente y texto oscuro (fórmulas, diagramas y tablas PNG) */
+html[data-theme="oscuro"] .content-card img:not(.header-logo-fesc):not(.footer-logo-img),
+html[data-theme="oscuro"] .content-main img:not(.header-logo-fesc):not(.footer-logo-img) {
+    background-color: #ffffff !important;
+    padding: 10px;
+    border-radius: 10px;
+    border: 1px solid rgba(243, 200, 103, 0.32);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.36);
+}
+
+/* Bloques didácticos, fórmulas, ejemplos y respuestas */
+html[data-theme="oscuro"] .content-card,
+html[data-theme="oscuro"] .content-card p,
+html[data-theme="oscuro"] .content-card li,
+html[data-theme="oscuro"] .definition-block,
+html[data-theme="oscuro"] .example-block,
+html[data-theme="oscuro"] .example {
+    color: #e6edf7;
+}
+
+html[data-theme="oscuro"] .didactic-note {
+    background-color: rgba(243, 200, 103, 0.12) !important;
+    border-color: rgba(243, 200, 103, 0.32) !important;
+    border-left-color: #f3c867 !important;
+    color: #f1f5f9 !important;
+}
+
+html[data-theme="oscuro"] .formula-block,
+html[data-theme="oscuro"] .formula-box,
+html[data-theme="oscuro"] .formula-container,
+html[data-theme="oscuro"] .formula-display,
+html[data-theme="oscuro"] .result-box,
+html[data-theme="oscuro"] .grafica-placeholder {
+    background-color: #0e1b33 !important;
+    border-color: #2b426a !important;
+    border-left-color: #f3c867 !important;
+    color: #f1f5f9 !important;
+}
+
+html[data-theme="oscuro"] .formula-block h4,
+html[data-theme="oscuro"] .result-box strong,
+html[data-theme="oscuro"] .highlight,
+html[data-theme="oscuro"] .hoja-header,
+html[data-theme="oscuro"] .item-respuesta .num {
+    color: #f3c867 !important;
+}
+
+html[data-theme="oscuro"] .hoja-resultados,
+html[data-theme="oscuro"] .item-respuesta,
+html[data-theme="oscuro"] .contenido-respuesta,
+html[data-theme="oscuro"] .content-card pre {
+    background-color: #0e1b33 !important;
+    border-color: var(--borde-color) !important;
+    color: #e6edf7 !important;
+}
+
+/* Tablas Bootstrap y tablas académicas (.info-table, .am-table) en páginas de estudio */
+html[data-theme="oscuro"] .content-card .table,
+html[data-theme="oscuro"] .content-card table.info-table,
+html[data-theme="oscuro"] .content-card table.am-table {
+    --bs-table-bg: #101e36;
+    --bs-table-color: #e6edf7;
+    --bs-table-border-color: #294066;
+    --bs-table-striped-bg: rgba(255, 255, 255, 0.03);
+    --bs-table-striped-color: #e6edf7;
+    --bs-table-hover-bg: rgba(243, 200, 103, 0.08);
+    --bs-table-hover-color: #ffffff;
+    background-color: #101e36 !important;
+    color: #e6edf7 !important;
+    border-color: #294066 !important;
+}
+
+html[data-theme="oscuro"] .content-card .table th,
+html[data-theme="oscuro"] .content-card .table td,
+html[data-theme="oscuro"] .content-card table.info-table th,
+html[data-theme="oscuro"] .content-card table.info-table td,
+html[data-theme="oscuro"] .content-card table.am-table th,
+html[data-theme="oscuro"] .content-card table.am-table td {
+    background-color: #101e36 !important;
+    color: #e6edf7 !important;
+    border-color: #294066 !important;
+}
+
+html[data-theme="oscuro"] .content-card .table thead th,
+html[data-theme="oscuro"] .content-card table.info-table thead th,
+html[data-theme="oscuro"] .content-card table.am-table thead th,
+html[data-theme="oscuro"] .content-card .table-light,
+html[data-theme="oscuro"] .content-card .table-light th,
+html[data-theme="oscuro"] .content-card .table-light td,
+html[data-theme="oscuro"] .content-card .table-secondary,
+html[data-theme="oscuro"] .content-card .table-secondary th,
+html[data-theme="oscuro"] .content-card .table-secondary td {
+    background-color: #182b4d !important;
+    color: #f3c867 !important;
+    border-color: #2c4673 !important;
+}
+
+html[data-theme="oscuro"] .content-card .totals-row td,
+html[data-theme="oscuro"] .content-card tr[style*="background"] td,
+html[data-theme="oscuro"] .content-card tr[style*="background"] th,
+html[data-theme="oscuro"] .content-card td[style*="background"],
+html[data-theme="oscuro"] .content-card th[style*="background"] {
+    background-color: rgba(243, 200, 103, 0.14) !important;
+    color: #fde68a !important;
+}
+
+/* Neutralizar estilos inline claros o de bajo contraste en cajas y subtítulos */
+html[data-theme="oscuro"] .content-card div[style*="background"],
+html[data-theme="oscuro"] .content-card p[style*="background"] {
+    background-color: #132440 !important;
+    border-color: #2c4673 !important;
+    color: #e6edf7 !important;
+}
+
+html[data-theme="oscuro"] .content-card [style*="color: #555"],
+html[data-theme="oscuro"] .content-card [style*="color:#555"],
+html[data-theme="oscuro"] .content-card [style*="color: #666"],
+html[data-theme="oscuro"] .content-card [style*="color:#666"] {
+    color: #cbd5e1 !important;
+}
+
+html[data-theme="oscuro"] .content-card [style*="color: var(--unam-azul)"],
+html[data-theme="oscuro"] .content-card [style*="color:#002B7A"],
+html[data-theme="oscuro"] .content-card [style*="color: #002B7A"],
+html[data-theme="oscuro"] .content-card [style*="color:#1e88e5"],
+html[data-theme="oscuro"] .content-card [style*="color: #1e88e5"] {
+    color: #f3c867 !important;
+}
+
+/* Modo oscuro para el modal de Lightbox (imagen ampliada con fondo blanco legible) */
+html[data-theme="oscuro"] .mafi-lightbox-img {
+    background-color: #ffffff;
+    padding: 12px;
+    border-radius: 10px;
+}

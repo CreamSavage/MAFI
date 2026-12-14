@@ -2001,12 +2001,130 @@
         });
     }
 
+    const MODULE_CALCULATOR_SWITCHER = {
+        interes_simple: {
+            teoria: '../Teoria/teoria-interes-simple.php',
+            ejemplos: '../Ejemplos/ejemplos_IS.php',
+            ejercicios: '../Ejercicios/ejercicios-is.php',
+            items: [
+                { target: 'F', label: 'Valor Final (F)', href: 'valorfinalIS.php', icon: 'fa-arrow-trend-up' },
+                { target: 'P', label: 'Capital (P)', href: 'principalIS.php', icon: 'fa-coins' },
+                { target: 'i', label: 'Tasa (iₛ)', href: 'tasaIS.php', icon: 'fa-percent' },
+                { target: 'n', label: 'Plazo (n)', href: 'plazoIS.php', icon: 'fa-clock' }
+            ]
+        },
+        interes_compuesto: {
+            teoria: '../Teoria/teoria-interes-compuesto.php',
+            ejemplos: '../Ejemplos/ejemplos_IC.php',
+            ejercicios: '../Ejercicios/ejercicios-ic.php',
+            items: [
+                { target: 'F', label: 'Valor Final (F)', href: 'valorfinalIC.php', icon: 'fa-arrow-trend-up' },
+                { target: 'P', label: 'Capital (P)', href: 'principalIC.php', icon: 'fa-coins' },
+                { target: 'i', label: 'Tasa (i)', href: 'tasaIC.php', icon: 'fa-percent' },
+                { target: 'n', label: 'Plazo (n)', href: 'plazoIC.php', icon: 'fa-clock' }
+            ]
+        },
+        descuento: {
+            teoria: '../Teoria/teoria-descuento.php',
+            ejemplos: '../Ejemplos/ejemplos_D.php',
+            ejercicios: '../Ejercicios/ejercicios-db.php',
+            items: [
+                { target: 'M', label: 'Valor Final (M)', href: 'valorfinalD.php', icon: 'fa-file-invoice-dollar' },
+                { target: 'P', label: 'Capital (P)', href: 'principalD.php', icon: 'fa-coins' },
+                { target: 'd', label: 'Tasa (d)', href: 'tasaD.php', icon: 'fa-percent' },
+                { target: 'n', label: 'Plazo (n)', href: 'plazoD.php', icon: 'fa-clock' }
+            ]
+        },
+        amort_ra: {
+            teoria: '../Teoria/teoria-anualidadA.php',
+            ejemplos: '../Ejemplos/ejemplos_amortizacionesra.php',
+            ejercicios: '../Ejercicios/ejercicios-aA.php',
+            items: [
+                { target: 'P', label: 'Valor Presente (P)', href: 'valorpresenteRA.php', icon: 'fa-landmark' },
+                { target: 'Ra', label: 'Renta (Rₐ)', href: 'rentaanticipadaA.php', icon: 'fa-money-bill-wave' },
+                { target: 'i', label: 'Tasa (i)', href: 'tasaRA.php', icon: 'fa-percent' },
+                { target: 'n', label: 'Plazo (n)', href: 'plazoRA.php', icon: 'fa-clock' }
+            ]
+        },
+        amort_rv: {
+            teoria: '../Teoria/teoria-anualidadV.php',
+            ejemplos: '../Ejemplos/ejemplos_amortizacionesrv.php',
+            ejercicios: '../Ejercicios/ejercicios-aV.php',
+            items: [
+                { target: 'P', label: 'Valor Presente (P)', href: 'valorpresenteRV.php', icon: 'fa-landmark' },
+                { target: 'Rv', label: 'Renta (Rᵥ)', href: 'rentavencidaA.php', icon: 'fa-money-bill-wave' },
+                { target: 'i', label: 'Tasa (i)', href: 'tasaRV.php', icon: 'fa-percent' },
+                { target: 'n', label: 'Plazo (n)', href: 'plazoRV.php', icon: 'fa-clock' }
+            ]
+        },
+        fondo_ra: {
+            teoria: '../Teoria/teoria-fondora.php',
+            ejemplos: '../Ejemplos/ejemplos_fondora.php',
+            ejercicios: '../Ejercicios/ejercicios-Fa.php',
+            items: [
+                { target: 'F', label: 'Valor Futuro (F)', href: 'valorfuturoRA.php', icon: 'fa-piggy-bank' },
+                { target: 'Ra', label: 'Renta (Rₐ)', href: 'rentaanticipadaF.php', icon: 'fa-money-bill-wave' },
+                { target: 'i', label: 'Tasa (i)', href: 'tasaRA.php', icon: 'fa-percent' },
+                { target: 'n', label: 'Plazo (n)', href: 'plazoRA.php', icon: 'fa-clock' }
+            ]
+        },
+        fondo_rv: {
+            teoria: '../Teoria/teoria-fondorv.php',
+            ejemplos: '../Ejemplos/ejemplos_fondorv.php',
+            ejercicios: '../Ejercicios/ejercicios-Fv.php',
+            items: [
+                { target: 'F', label: 'Valor Futuro (F)', href: 'valorfuturoRV.php', icon: 'fa-piggy-bank' },
+                { target: 'Rv', label: 'Renta (Rᵥ)', href: 'rentavencidaF.php', icon: 'fa-money-bill-wave' },
+                { target: 'i', label: 'Tasa (i)', href: 'tasaRV.php', icon: 'fa-percent' },
+                { target: 'n', label: 'Plazo (n)', href: 'plazoRV.php', icon: 'fa-clock' }
+            ]
+        }
+    };
+
+    function attachVariableSwitcher() {
+        const calcSection = document.getElementById('calculator-section');
+        if (!calcSection || document.getElementById('mafi-var-switcher')) return;
+
+        const meta = detectCalculatorMeta();
+        if (!meta) return;
+        const cfg = MODULE_CALCULATOR_SWITCHER[meta.moduleKey];
+        if (!cfg) return;
+
+        const headerBox = calcSection.querySelector('.header-box');
+        if (!headerBox) return;
+
+        const currentFile = (window.location.pathname || '').split('/').pop().toLowerCase();
+        const tabsHtml = cfg.items.map((item) => {
+            const isActive = (currentFile && currentFile === item.href.toLowerCase()) || (!currentFile.endsWith('.php') && item.target === meta.target);
+            const activeCls = isActive ? ' active" aria-current="page' : '';
+            return `<a href="${item.href}" class="calc-var-pill${activeCls}"><i class="fas ${item.icon}" aria-hidden="true"></i><span>${item.label}</span></a>`;
+        }).join('');
+
+        const bar = document.createElement('nav');
+        bar.id = 'mafi-var-switcher';
+        bar.className = 'calc-var-switcher';
+        bar.setAttribute('aria-label', 'Cambiar variable a calcular');
+        bar.innerHTML =
+            '<div class="calc-var-switcher-main">' +
+            '  <span class="calc-var-switcher-label"><i class="fas fa-sliders me-1" aria-hidden="true"></i>Calcular:</span>' +
+            '  <div class="calc-var-pills">' + tabsHtml + '</div>' +
+            '</div>' +
+            '<div class="calc-var-quick-links">' +
+            `  <a href="${cfg.teoria}" title="Ver Teoría del tema"><i class="fas fa-book-open" aria-hidden="true"></i><span>Teoría</span></a>` +
+            `  <a href="${cfg.ejemplos}" title="Ver Ejemplos resueltos"><i class="fas fa-lightbulb" aria-hidden="true"></i><span>Ejemplos</span></a>` +
+            `  <a href="${cfg.ejercicios}" title="Practicar Ejercicios"><i class="fas fa-list-check" aria-hidden="true"></i><span>Ejercicios</span></a>` +
+            '</div>';
+
+        headerBox.insertAdjacentElement('afterend', bar);
+    }
+
     function initCommonCalculators() {
         applyThousandFormatting();
         document.querySelectorAll('#i-input, #d-input, [data-rate-input="true"]').forEach((el) => {
             attachRateHelper(el);
         });
         wrapResponsiveCalculatorTables();
+        attachVariableSwitcher();
         attachExampleLoader();
         attachCalculatorValidation();
         attachTimeDiagram();

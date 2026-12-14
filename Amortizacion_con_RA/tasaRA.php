@@ -191,8 +191,6 @@ const periodicityMap = MAFICalc.PERIODICITY_SINGULAR;
         const formatter = MAFICalc.currencyFormatter;
         let currentCalculations = {};
 
-
-
         function setupEventListeners() {
             document.getElementById('btn-calculate').addEventListener('click', updateCalculations);
             MAFICalc.bindPeriodicitySelectors(['periodicity-ra', 'periodicity-n']);
@@ -303,44 +301,9 @@ const periodicityMap = MAFICalc.PERIODICITY_SINGULAR;
         }
         
         function limpiarFormulario(partial = false) {
-            if(!partial) {
-                ['p-input', 'ra-input', 'n-input'].forEach(id => {
-                    const el = document.getElementById(id);
-                    if (el) el.value = '';
-                });
-                ['periodicity-ra', 'periodicity-n'].forEach(id => {
-                    const select = document.getElementById(id);
-                    if(select) select.selectedIndex = 0;
-                });
-            }
-            
-            const iResult = document.getElementById('i-result');
-            if (iResult) iResult.textContent = '¿?';
-            
-            const sustLinea1 = document.getElementById('sustitucion_linea1');
-            if (sustLinea1) sustLinea1.textContent = '-';
-            
-            const resultadoFinal = document.getElementById('resultado-final');
-            if (resultadoFinal) resultadoFinal.textContent = '-';
-            
-            ['n-converted', 'i-converted', 'n-period-text', 'i-period-text'].forEach(id => {
-                const el = document.getElementById(id);
-                if (el) el.textContent = '-';
-            });
-            ['ra', 'n', 'i'].forEach(type => {
-                const freqEl = document.getElementById(`freq-${type}`);
-                if (freqEl) freqEl.textContent = '?';
-            });
-            
             currentCalculations = {};
-            
-            const displayRate = document.getElementById('display-rate');
-            const displayRatePeriod = document.getElementById('display-rate-period');
-            if (displayRate) displayRate.textContent = '-';
-            if (displayRatePeriod) displayRatePeriod.textContent = '-';
-            
+            MAFICalc.resetCalculator(partial);
             populateConversionsPage();
-            const tableBody = document.getElementById('amortization-table-body'); if (tableBody) tableBody.innerHTML = '';
         }
 
         function updateRateDisplay() {

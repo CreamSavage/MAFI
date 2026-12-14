@@ -166,7 +166,6 @@ const periodicityMap = MAFICalc.PERIODICITY_SINGULAR;
         let currentCalculations = {};
         let isPerpetuity = false;
 
-
         function setupEventListeners() {
             document.getElementById('btn-calculate').addEventListener('click', updateCalculations);
 
@@ -272,39 +271,18 @@ const periodicityMap = MAFICalc.PERIODICITY_SINGULAR;
         
 
         function limpiarFormulario(partial = false) {
-            if(!partial){
-                ['p-input', 'rv-input', 'i-input'].forEach(id => {
-                    const el = document.getElementById(id);
-                    if (el) el.value = '';
-                });
-                ['periodicity-rv', 'periodicity-i'].forEach(id => {
-                    const select = document.getElementById(id);
-                    if(select) select.selectedIndex = 0;
-                });
-            
-                if (typeof MAFICalc !== 'undefined') MAFICalc.updateRateHelper(document.getElementById('i-input'));
-            }
-            document.getElementById('n-result').textContent = '¿?';
-            ['n-converted', 'n-period-text', 'i-converted', 'i-period-text', 'sustitucion_linea1', 'sustitucion_linea2'].forEach(id => {
-                const el = document.getElementById(id);
-                if (el) el.textContent = '-';
-            });
-            ['rv', 'i'].forEach(type => {
-                const freqEl = document.getElementById(`freq-${type}`);
-                if (freqEl) freqEl.textContent = '?';
-            });
             currentCalculations = {};
             isPerpetuity = false;
-            
-            const warningDiv = document.getElementById('perpetuity-warning');
-            if (warningDiv) warningDiv.style.display = 'none';
-            
-            const perpetuitySection = document.getElementById('perpetuity-section');
-            const normalAmort = document.getElementById('normal-amortization');
-            if (perpetuitySection) perpetuitySection.style.display = 'none';
-            if (normalAmort) normalAmort.style.display = 'block';
-            
-            document.getElementById('amortization-table-body').innerHTML = '';
+            MAFICalc.resetCalculator(partial, {
+                onReset: () => {
+                    const warningDiv = document.getElementById('perpetuity-warning');
+                    if (warningDiv) warningDiv.style.display = 'none';
+                    const perpetuitySection = document.getElementById('perpetuity-section');
+                    const normalAmort = document.getElementById('normal-amortization');
+                    if (perpetuitySection) perpetuitySection.style.display = 'none';
+                    if (normalAmort) normalAmort.style.display = 'block';
+                }
+            });
         }
 
         function populateConversionsPage() {
@@ -366,25 +344,13 @@ const periodicityMap = MAFICalc.PERIODICITY_SINGULAR;
             MAFICalc.typesetMath([rateSubstElement, verificationSubstEl]);
         }
 
-
        function generateAmortizationTable() {
            const tableBody = document.getElementById('amortization-table-body');
            if (!tableBody) return;
 
            const { Rv, n, i_conv, P, isPerpetuity, m_rv } = currentCalculations;
 
-           // Actualizar información de la tasa
-           const displayRateEl = document.getElementById('display-rate');
-           const displayRatePeriodEl = document.getElementById('display-rate-period');
-           if (displayRateEl && displayRatePeriodEl) {
-               if (!isNaN(i_conv) && m_rv && !isPerpetuity && isFinite(n) && n > 0) {
-                   displayRateEl.textContent = (i_conv * 100).toFixed(4);
-                   displayRatePeriodEl.textContent = periodicityMap[m_rv].toLowerCase();
-               } else {
-                   displayRateEl.textContent = '-';
-                   displayRatePeriodEl.textContent = '-';
-               }
-           }
+           MAFICalc.updateRateBanner(i_conv, m_rv, { valid: !isPerpetuity && isFinite(n) && n > 0 });
 
            // Gestionar visibilidad y datos inválidos
            const perpetuitySection = document.getElementById('perpetuity-section');

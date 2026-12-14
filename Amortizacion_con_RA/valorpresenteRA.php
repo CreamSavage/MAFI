@@ -145,7 +145,6 @@ const periodicityMap = MAFICalc.PERIODICITY_SINGULAR;
         const formatter = MAFICalc.currencyFormatter;
         let currentCalculations = {};
 
-
         function setupEventListeners() {
             document.getElementById('btn-calculate').addEventListener('click', updateCalculations);
 
@@ -215,28 +214,9 @@ const periodicityMap = MAFICalc.PERIODICITY_SINGULAR;
         
 
         function limpiarFormulario(partial = false) {
-            if (!partial) {
-                ['ra-input', 'n-input', 'i-input'].forEach(id => document.getElementById(id).value = '');
-                ['periodicity-ra', 'periodicity-n', 'periodicity-i'].forEach(id => {
-                    const select = document.getElementById(id);
-                    if (select) select.selectedIndex = 0;
-                });
-            
-                if (typeof MAFICalc !== 'undefined') MAFICalc.updateRateHelper(document.getElementById('i-input'));
-            }
-
-            document.getElementById('p-result').textContent = '¿?';
-            ['n-converted', 'i-converted', 'n-period-text', 'i-period-text', 'sustitucion_linea1', 'sustitucion_linea2'].forEach(id => {
-                document.getElementById(id).textContent = '-';
-            });
-            ['ra', 'n', 'i'].forEach(type => {
-                 const select = document.getElementById(`periodicity-${type}`);
-                if(select) document.getElementById(`freq-${type}`).textContent = select.value || '?';
-            });
-
             currentCalculations = {};
+            MAFICalc.resetCalculator(partial);
             populateConversionsPage();
-            const tableBody = document.getElementById('amortization-table-body'); if (tableBody) tableBody.innerHTML = '';
         }
 
         function populateConversionsPage() {
@@ -276,18 +256,7 @@ const periodicityMap = MAFICalc.PERIODICITY_SINGULAR;
             const rows = [];
             const { Ra, n_conv, i_conv, P, m_ra } = currentCalculations;
 
-            // Update rate info display
-            const displayRateEl = document.getElementById('display-rate');
-            const displayRatePeriodEl = document.getElementById('display-rate-period');
-            if (displayRateEl && displayRatePeriodEl) {
-                if (!isNaN(i_conv) && m_ra && P > 0) {
-                    displayRateEl.textContent = (i_conv * 100).toFixed(4);
-                    displayRatePeriodEl.textContent = periodicityMap[m_ra].toLowerCase();
-                } else {
-                    displayRateEl.textContent = '-';
-                    displayRatePeriodEl.textContent = '-';
-                }
-            }
+            MAFICalc.updateRateBanner(i_conv, m_ra, { valid: P > 0 });
 
             if (!P || P <= 0 || isNaN(Ra) || Ra <= 0) {
                 tableBody.innerHTML = '<tr><td colspan="7">Ingrese datos válidos para generar la tabla</td></tr>';

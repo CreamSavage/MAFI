@@ -300,7 +300,6 @@
     function showSection(sectionId, onShowMap) {
         const knownIds = [
             'calculator-section',
-            'table-section',
             'conversions-section',
             'simulation-section',
             'amortization-section',
@@ -497,44 +496,249 @@
         }
     }
 
-    function limpiarFormulario() {
+    function updateRateBanner(rate, periodFreq, opts = {}) {
+        const {
+            decimals = 4,
+            valid = true,
+            toggleContainer = false,
+            periodMap = PERIODICITY_SINGULAR
+        } = opts;
+        const displayRateEl = document.getElementById('display-rate');
+        const displayRatePeriodEl = document.getElementById('display-rate-period');
+        const rateInfoDiv = toggleContainer ? document.getElementById('rate-info') : null;
+        if (!displayRateEl || !displayRatePeriodEl) return;
+
+        if (valid && typeof rate === 'number' && !isNaN(rate) && isFinite(rate) && periodFreq) {
+            displayRateEl.textContent = (rate * 100).toFixed(decimals);
+            displayRatePeriodEl.textContent = (periodMap[periodFreq] || '').toLowerCase();
+            if (rateInfoDiv) rateInfoDiv.style.display = 'block';
+        } else {
+            displayRateEl.textContent = '-';
+            displayRatePeriodEl.textContent = '-';
+            if (rateInfoDiv) rateInfoDiv.style.display = 'none';
+        }
+    }
+
+    function resetCalculator(partial = false, opts = {}) {
         const calcSection = document.getElementById('calculator-section') || document;
-        calcSection.querySelectorAll('input[type="text"]').forEach((inp) => {
-            inp.value = '';
-            inp.classList.remove('is-invalid', 'is-valid');
-        });
-        calcSection.querySelectorAll('select').forEach((sel) => {
-            sel.selectedIndex = 0;
-            sel.dispatchEvent(new Event('change', { bubbles: true }));
-        });
-        calcSection.querySelectorAll('.result-field, .output-final').forEach((el) => {
+        if (!partial) {
+            const inputs = Array.isArray(opts.inputs)
+                ? opts.inputs.map((id) => document.getElementById(id)).filter(Boolean)
+                : Array.from(calcSection.querySelectorAll('input[type="text"], input[type="number"]'));
+            inputs.forEach((inp) => {
+                inp.value = '';
+                inp.classList.remove('is-invalid', 'is-valid');
+            });
+
+            const selects = Array.isArray(opts.selects)
+                ? opts.selects.map((id) => document.getElementById(id)).filter(Boolean)
+                : Array.from(calcSection.querySelectorAll('select'));
+            selects.forEach((sel) => {
+                sel.selectedIndex = 0;
+                if (opts.clearSelectValue) sel.value = '';
+            });
+
+            calcSection.querySelectorAll('#i-input, #d-input, [data-rate-input="true"]').forEach((el) => {
+                updateRateHelper(el);
+            });
+
+            const alertEl = calcSection.querySelector('.calc-validation-alert');
+            if (alertEl) alertEl.classList.remove('is-visible');
+        }
+
+        calcSection.querySelectorAll('.result-field').forEach((el) => {
             el.textContent = '¿?';
             el.classList.remove('calc-result-pop');
         });
-        calcSection.querySelectorAll('.substitution-text, [id^="sustitucion_"]').forEach((el) => {
+        calcSection.querySelectorAll('.output-final, .substitution-text, [id^="sustitucion_"], [id$="-converted"], [id$="-period-text"], [id$="-base"]').forEach((el) => {
             el.textContent = '-';
+            el.classList.remove('calc-result-pop');
         });
-        calcSection.querySelectorAll('[id$="-converted"], [id$="-period-text"]').forEach((el) => {
-            el.textContent = '-';
+        [
+            'n-calculated-explanation', 'verification-substitution', 'verification-result',
+            'i-conv-display-result', 'i-conv-display-result-c',
+            'period-conv-display-i-target', 'period-conv-display-i-target-c',
+            ...(Array.isArray(opts.clearText) ? opts.clearText : [])
+        ].forEach((id) => {
+            const el = document.getElementById(id);
+            if (el) el.textContent = '-';
         });
         calcSection.querySelectorAll('[id^="freq-"]').forEach((el) => {
             el.textContent = '?';
         });
-        const tContainer = document.getElementById('diagram-container');
-        if (tContainer) tContainer.innerHTML = '';
 
-        const amortBody = document.getElementById('amortization-table-body');
-        if (amortBody) amortBody.innerHTML = '';
-        const capBody = document.getElementById('capitalization-table-body');
-        if (capBody) capBody.innerHTML = '';
-        const simBody = document.getElementById('simulation-table-body');
-        if (simBody) simBody.innerHTML = '';
+        updateRateBanner(NaN, null, { toggleContainer: !!opts.hideRateInfo });
+        clearFundRVCache();
 
-        const summaryBar = calcSection.querySelector('.calc-table-summary-bar');
-        if (summaryBar) summaryBar.style.display = 'none';
+        ['amortization-table-body', 'amortization-table-footer', 'fund-table-body', 'simulation-body', 'perpetuity-table-body'].forEach((id) => {
+            const el = document.getElementById(id);
+            if (el) el.innerHTML = '';
+        });
 
-        const firstInput = calcSection.querySelector('input[type="text"]');
-        if (firstInput) firstInput.focus();
+        document.querySelectorAll('.calc-table-summary-bar, .calc-chart-card').forEach((el) => {
+            el.style.display = 'none';
+        });
+
+        if (typeof opts.onReset === 'function') {
+            opts.onReset(partial);
+        }
+        updateTimeDiagram();
+    }
+
+    // Generadores compartidos de tablas de simulación y fondos
+    function renderSimpleSimulationTable({ C, n, i, m, ceilN = false }) {
+        const simulationBody = document.getElementById('simulation-body');
+        if (!simulationBody) return;
+        updateRateBanner(i, m, { decimals: 2, valid: !!C });
+
+        if (!C || !i || !n || isNaN(n)) {
+            simulationBody.innerHTML = '<tr><td colspan="3">Ingrese datos válidos para generar la tabla</td></tr>';
+            return;
+        }
+
+        const n_int = ceilN ? Math.ceil(n) : Math.round(n);
+        const interesPorPeriodo = C * i;
+        let saldoInicial = C;
+        const rows = [];
+        const maxRows = MAX_TABLE_ROWS;
+        const loopLimit = Math.min(n_int, maxRows);
+
+        for (let t = 1; t <= loopLimit; t++) {
+            const interes = ceilN
+                ? interesPorPeriodo * ((t === n_int && n % 1 !== 0) ? n : t)
+                : interesPorPeriodo;
+            const saldoFinal = saldoInicial + interes;
+            rows.push(`<tr><td>${SAFE_CURRENCY_FORMATTER.format(saldoInicial)}</td><td>${SAFE_CURRENCY_FORMATTER.format(interes)}</td><td>${SAFE_CURRENCY_FORMATTER.format(saldoFinal)}</td></tr>`);
+            saldoInicial = saldoFinal;
+        }
+        const limitNotice = tableLimitNoticeRow(n_int, 3, maxRows);
+        if (limitNotice) rows.push(limitNotice);
+        simulationBody.innerHTML = rows.join('');
+    }
+
+    function renderCompoundSimulationTable({ C, n, i, ceilN = false }) {
+        const simulationBody = document.getElementById('simulation-body');
+        if (!simulationBody) return;
+        if (!C || !i || !n || isNaN(n)) {
+            simulationBody.innerHTML = '';
+            return;
+        }
+
+        const n_int = ceilN ? Math.ceil(n) : Math.round(n);
+        let saldoInicial = C;
+        const rows = [];
+        const maxRows = MAX_TABLE_ROWS;
+        const loopLimit = Math.min(n_int, maxRows);
+
+        for (let t = 1; t <= loopLimit; t++) {
+            let current_i = i;
+            if (ceilN && t === n_int && n % 1 !== 0) {
+                const partial_n = n - Math.floor(n);
+                current_i = Math.pow(1 + i, partial_n) - 1;
+            }
+            const interes = saldoInicial * current_i;
+            const saldoFinal = saldoInicial + interes;
+            rows.push(`<tr><td>${SAFE_CURRENCY_FORMATTER.format(saldoInicial)}</td><td>${SAFE_CURRENCY_FORMATTER.format(interes)}</td><td>${SAFE_CURRENCY_FORMATTER.format(saldoFinal)}</td></tr>`);
+            saldoInicial = saldoFinal;
+        }
+        const limitNotice = tableLimitNoticeRow(n_int, 3, maxRows);
+        if (limitNotice) rows.push(limitNotice);
+        simulationBody.innerHTML = rows.join('');
+    }
+
+    function renderFundRATable({ F, Ra, n, i, m, adjustLast = false, toggleRateInfo = false }) {
+        const tableBody = document.getElementById('fund-table-body');
+        if (!tableBody) return;
+
+        updateRateBanner(i, m, { decimals: 4, valid: F > 0, toggleContainer: toggleRateInfo });
+
+        if (!Ra || isNaN(n) || n <= 0 || isNaN(i)) {
+            tableBody.innerHTML = '<tr><td colspan="7">Ingrese datos válidos para generar la tabla</td></tr>';
+            return;
+        }
+
+        const n_int = resolvePeriodCount(n);
+        let saldoInicial = 0;
+        const rows = [];
+        const maxRows = MAX_TABLE_ROWS;
+        const loopLimit = Math.min(n_int, maxRows);
+
+        for (let t = 1; t <= loopLimit; t++) {
+            let current_Ra = Ra;
+            if (adjustLast && t === n_int && Math.abs(n - n_int) >= 1e-4) {
+                current_Ra = Math.max(0, (F / (1 + i)) - saldoInicial);
+            }
+            const saldoParcial = saldoInicial + current_Ra;
+            const interes = saldoParcial * i;
+            const agregadoAlFondo = current_Ra + interes;
+            const saldoFinal = saldoInicial + agregadoAlFondo;
+
+            rows.push(`<tr><td>${t}</td><td>${SAFE_CURRENCY_FORMATTER.format(saldoInicial)}</td><td>${SAFE_CURRENCY_FORMATTER.format(current_Ra)}</td><td>${SAFE_CURRENCY_FORMATTER.format(saldoParcial)}</td><td>${SAFE_CURRENCY_FORMATTER.format(interes)}</td><td>${SAFE_CURRENCY_FORMATTER.format(agregadoAlFondo)}</td><td>${SAFE_CURRENCY_FORMATTER.format(saldoFinal)}</td></tr>`);
+            saldoInicial = saldoFinal;
+        }
+        const limitNotice = tableLimitNoticeRow(n_int, 7, maxRows);
+        if (limitNotice) rows.push(limitNotice);
+        tableBody.innerHTML = rows.join('');
+    }
+
+    let _fundRVCacheKey = '';
+    function renderFundRVTable({ F, R, n, i, m, useResolvePeriod = false, emptyMsg = 'Ingrese datos válidos para generar la tabla', showFinalNote = false }) {
+        const tableBody = document.getElementById('amortization-table-body');
+        const tableFooter = document.getElementById('amortization-table-footer');
+        if (!tableBody) return;
+
+        updateRateBanner(i, m, { decimals: 4, valid: F > 0 });
+
+        if (!F || F <= 0 || !R || isNaN(n) || isNaN(i) || !isFinite(i)) {
+            _fundRVCacheKey = '';
+            tableBody.innerHTML = `<tr><td colspan="6">${emptyMsg}</td></tr>`;
+            if (tableFooter) tableFooter.innerHTML = '';
+            return;
+        }
+
+        const cacheKey = [R, n, i, F, m, useResolvePeriod].join('|');
+        if (_fundRVCacheKey === cacheKey && tableBody.children.length > 0) return;
+
+        const n_int = useResolvePeriod ? resolvePeriodCount(n) : Math.round(n);
+        let saldoAnterior = 0;
+        let totalDepositos = 0;
+        let totalIntereses = 0;
+        const rows = [];
+        const maxRows = MAX_TABLE_ROWS;
+        const loopLimit = Math.min(n_int, maxRows);
+
+        for (let t = 1; t <= loopLimit; t++) {
+            const saldoInicial = saldoAnterior;
+            const interes = saldoInicial * i;
+            let deposito = R;
+            if (t === n_int) {
+                const totalSumadoAjustado = F - saldoInicial;
+                deposito = totalSumadoAjustado - interes;
+            }
+            const totalSumado = deposito + interes;
+            const saldoFinal = saldoInicial + totalSumado;
+
+            totalDepositos += deposito;
+            totalIntereses += interes;
+            rows.push(`<tr><td>${t}</td><td>${SAFE_CURRENCY_FORMATTER.format(saldoInicial)}</td><td>${SAFE_CURRENCY_FORMATTER.format(interes)}</td><td>${SAFE_CURRENCY_FORMATTER.format(deposito)}</td><td>${SAFE_CURRENCY_FORMATTER.format(totalSumado)}</td><td>${SAFE_CURRENCY_FORMATTER.format(saldoFinal)}</td></tr>`);
+            saldoAnterior = saldoFinal;
+        }
+
+        const limitNotice = tableLimitNoticeRow(n_int, 6, maxRows);
+        if (limitNotice) rows.push(limitNotice);
+        tableBody.innerHTML = rows.join('');
+        _fundRVCacheKey = cacheKey;
+
+        if (tableFooter) {
+            const noteHtml = showFinalNote
+                ? `<tr class="table-note-row"><td colspan="6"><i class="fas fa-info-circle"></i> El saldo final del período ${n_int} es igual al valor futuro F = ${SAFE_CURRENCY_FORMATTER.format(F)}</td></tr>`
+                : '';
+            tableFooter.innerHTML = `<tr class="table-highlight-row"><td class="cell-accent"><strong>TOTALES</strong></td><td>-</td><td class="cell-accent">${SAFE_CURRENCY_FORMATTER.format(totalIntereses)}</td><td class="cell-accent">${SAFE_CURRENCY_FORMATTER.format(totalDepositos)}</td><td class="cell-accent">${SAFE_CURRENCY_FORMATTER.format(totalDepositos + totalIntereses)}</td><td class="cell-accent">${SAFE_CURRENCY_FORMATTER.format(saldoAnterior)}</td></tr>${noteHtml}`;
+        }
+    }
+
+    function clearFundRVCache() {
+        _fundRVCacheKey = '';
     }
 
     // =========================================================================
@@ -639,7 +843,7 @@
     }
 
     function attachTableEnhancements() {
-        const tableEls = document.querySelectorAll('#amortization-table, #fund-table, #capitalization-table, #simulation-table, table.amortization-table');
+        const tableEls = document.querySelectorAll('#amortization-table, #fund-table, #simulation-table, table.amortization-table');
         tableEls.forEach((table) => {
             const parentSection = table.closest('section') || table.parentElement;
             if (!parentSection || table.dataset.enhancedTable === '1' || parentSection.dataset.enhancedTable === '1') return;
@@ -706,17 +910,27 @@
         const bid = (tbody.id || '').toLowerCase();
         const headerBoxTxt = (document.querySelector('#calculator-section .header-box')?.textContent || '').toLowerCase();
         const isFund = tid.includes('fund') || bid.includes('fund') || headerBoxTxt.includes('fondo');
-        const isCap = tid.includes('capitalization') || bid === 'table-body';
+        const isSim = tid.includes('simulation') || bid === 'simulation-body';
         const headerCells = Array.from(table.querySelectorAll('thead th')).map((th) => (th.textContent || '').toLowerCase());
         let interestIdx = headerCells.findIndex((h) => h.includes('inter'));
-        if (interestIdx < 0) interestIdx = 2;
+        if (interestIdx < 0) interestIdx = isSim ? 1 : 2;
 
         const labels = [];
         const balanceData = [];
         const interestData = [];
 
-        tbody.querySelectorAll('tr:not(.table-note-row)').forEach((tr) => {
+        tbody.querySelectorAll('tr:not(.table-note-row)').forEach((tr, rowIdx) => {
             const tds = tr.querySelectorAll('td');
+            if (isSim) {
+                if (tds.length < 3) return;
+                const balVal = parseMoneyCell(tds[tds.length - 1].textContent);
+                const intVal = tds[interestIdx] ? parseMoneyCell(tds[interestIdx].textContent) : NaN;
+                if (!Number.isFinite(balVal) || Math.abs(balVal) >= 1e100) return;
+                labels.push('P' + (rowIdx + 1));
+                balanceData.push(balVal);
+                interestData.push(Number.isFinite(intVal) && Math.abs(intVal) < 1e100 ? intVal : 0);
+                return;
+            }
             if (tds.length < 4) return;
             const periodTxt = (tds[0].textContent || '').trim();
             const balVal = parseMoneyCell(tds[tds.length - 1].textContent);
@@ -738,10 +952,10 @@
 
         const chartTitle = isFund
             ? 'Evolución del Fondo de Ahorro'
-            : (isCap ? 'Evolución del Monto Acumulado e Intereses' : 'Evolución del Saldo Insoluto e Intereses');
+            : (isSim ? 'Evolución del Monto Acumulado e Intereses' : 'Evolución del Saldo Insoluto e Intereses');
         const mainSeriesLabel = isFund
             ? 'Saldo Acumulado'
-            : (isCap ? 'Monto Acumulado' : 'Saldo Insoluto');
+            : (isSim ? 'Saldo Final' : 'Saldo Insoluto');
 
         if (!chartCard) {
             chartCard = document.createElement('div');
@@ -835,7 +1049,7 @@
     }
 
     function attachScheduleCharts() {
-        const bodies = document.querySelectorAll('#amortization-table-body, #fund-table-body, #capitalization-table-body, #table-body');
+        const bodies = document.querySelectorAll('#amortization-table-body, #fund-table-body, #simulation-body');
         bodies.forEach((tbody) => {
             const table = tbody.closest('table');
             if (!table || tbody.dataset.chartObserved === '1') return;
@@ -866,7 +1080,7 @@
 
     function wrapResponsiveCalculatorTables() {
         document.querySelectorAll('.calc-shell table.data-table, .calc-shell table.perpetuity-table, .main-container table.data-table').forEach((tbl) => {
-            if (tbl.closest('.calc-table-scroll, .calc-data-table-wrap, .table-responsive, #amortization-table-container, #fund-table-container, #table-container, #simulation-container, #simulation-table-container')) {
+            if (tbl.closest('.calc-table-scroll, .calc-data-table-wrap, .table-responsive, #amortization-table-container, #fund-table-container, #simulation-container, #simulation-table-container')) {
                 return;
             }
             const wrap = document.createElement('div');
@@ -1900,7 +2114,7 @@
     }
 
     global.showSection = showSection;
-    global.limpiarFormulario = limpiarFormulario;
+    global.limpiarFormulario = resetCalculator;
 
     global.MAFICalc = {
         parseRateDetailed,
@@ -1922,7 +2136,13 @@
         applyThousandFormatting,
         typesetMath,
         showSection,
-        limpiarFormulario,
+        updateRateBanner,
+        resetCalculator,
+        renderSimpleSimulationTable,
+        renderCompoundSimulationTable,
+        renderFundRATable,
+        renderFundRVTable,
+        clearFundRVCache,
         exportTableToCSV,
         updateTimeDiagram,
         PERIODICITY_SINGULAR,

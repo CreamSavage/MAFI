@@ -134,7 +134,6 @@ $inlineJs = <<<'JS'
         const formatter = MAFICalc.currencyFormatter;
         let currentCalculations = {};
 
-
         // --- MANEJO DE EVENTOS ---
         function setupEventListeners() {
             document.getElementById('btn-calculate').addEventListener('click', updateCalculations);
@@ -235,18 +234,7 @@ $inlineJs = <<<'JS'
             const tableBody = document.getElementById('amortization-table-body');
             const { P, Rv, n_conv, i_conv, m_rv } = currentCalculations;
 
-            // Update rate info display
-            const displayRateEl = document.getElementById('display-rate');
-            const displayRatePeriodEl = document.getElementById('display-rate-period');
-            if (displayRateEl && displayRatePeriodEl) {
-                if (P > 0 && !isNaN(i_conv) && m_rv) {
-                    displayRateEl.textContent = (i_conv * 100).toFixed(4);
-                    displayRatePeriodEl.textContent = periodicityMap[m_rv].toLowerCase();
-                } else {
-                    displayRateEl.textContent = '-';
-                    displayRatePeriodEl.textContent = '-';
-                }
-            }
+            MAFICalc.updateRateBanner(i_conv, m_rv, { valid: P > 0 });
 
             if (!P || P <= 0) {
                 tableBody.innerHTML = '<tr><td colspan="6">Ingrese datos válidos para generar la tabla</td></tr>';
@@ -278,32 +266,9 @@ $inlineJs = <<<'JS'
         
         // --- LIMPIEZA Y ESTADO INICIAL ---
         function limpiarFormulario(partial = false) {
-            if(!partial){
-                document.getElementById('p-input').value = '';
-                document.getElementById('n-input').value = '';
-                document.getElementById('i-input').value = '';
-                document.getElementById('periodicity-rv').selectedIndex = 0;
-                document.getElementById('periodicity-n').selectedIndex = 0;
-                document.getElementById('periodicity-i').selectedIndex = 0;
-            
-                if (typeof MAFICalc !== 'undefined') MAFICalc.updateRateHelper(document.getElementById('i-input'));
-            }
-
-            document.getElementById('rv-result').textContent = '¿?';
-            ['n-converted', 'i-converted', 'n-period-text', 'i-period-text', 'sustitucion_linea1', 'sustitucion_linea2'].forEach(id => {
-                document.getElementById(id).textContent = '-';
-            });
-            ['rv', 'n', 'i'].forEach(type => {
-                 document.getElementById(`freq-${type}`).textContent = '?';
-            });
             currentCalculations = {};
+            MAFICalc.resetCalculator(partial);
             populateConversionsPage();
-            const tableBody = document.getElementById('amortization-table-body'); if (tableBody) tableBody.innerHTML = '';
-            if (!partial) {
-                ['rv', 'n', 'i'].forEach(type => {
-                    document.getElementById(`freq-${type}`).textContent = '?';
-                });
-            }
         }
 
         // --- INICIO ---

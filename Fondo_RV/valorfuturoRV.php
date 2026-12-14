@@ -145,10 +145,6 @@ const periodicityMap = MAFICalc.PERIODICITY_SINGULAR;
         const formatter = MAFICalc.currencyFormatter;
         const formatPeriodResult = MAFICalc.formatPeriodResult;
         let currentCalculations = {};
-        let amortizationTableCacheKey = '';
-
-
-
 
         function setupEventListeners() {
             const calculateButton = document.getElementById('btn-calculate');
@@ -205,50 +201,8 @@ const periodicityMap = MAFICalc.PERIODICITY_SINGULAR;
         }
 
         function limpiarFormulario(partial = false) {
-            if(!partial) {
-                const inputs = ['r-input', 'n-input', 'i-input'];
-                inputs.forEach(id => {
-                    const el = document.getElementById(id);
-                    if(el) el.value = '';
-                });
-                
-                const selects = ['periodicity-r', 'periodicity-n', 'periodicity-i'];
-                selects.forEach(id => {
-                    const el = document.getElementById(id);
-                    if(el) el.selectedIndex = 0;
-                });
-            
-                if (typeof MAFICalc !== 'undefined') MAFICalc.updateRateHelper(document.getElementById('i-input'));
-            }
-            
-            const fResult = document.getElementById('f-result');
-            if(fResult) fResult.textContent = '¿?';
-            
-            const elements = ['n-converted', 'i-converted', 'n-period-text', 'i-period-text', 'sustitucion_linea1', 'sustitucion_linea2'];
-            elements.forEach(id => {
-                const el = document.getElementById(id);
-                if(el) el.textContent = '-';
-            });
-            
-            ['r', 'n', 'i'].forEach(type => {
-                const el = document.getElementById(`freq-${type}`);
-                if(el) el.textContent = '?';
-            });
-            
             currentCalculations = {};
-            amortizationTableCacheKey = '';
-            
-            const tableBody = document.getElementById('amortization-table-body');
-            if(tableBody) tableBody.innerHTML = '';
-            
-            const tableFooter = document.getElementById('amortization-table-footer');
-            if(tableFooter) tableFooter.innerHTML = '';
-            
-            const displayRate = document.getElementById('display-rate');
-            if(displayRate) displayRate.textContent = '-';
-            
-            const displayRatePeriod = document.getElementById('display-rate-period');
-            if(displayRatePeriod) displayRatePeriod.textContent = '-';
+            MAFICalc.resetCalculator(partial);
         }
 
         function populateConversionsPage() {
@@ -315,68 +269,8 @@ const periodicityMap = MAFICalc.PERIODICITY_SINGULAR;
         }
 
         function generateAmortizationTable() {
-            const tableBody = document.getElementById('amortization-table-body');
-            const tableFooter = document.getElementById('amortization-table-footer');
-            
-            if(!tableBody) return;
-            
             const { R, n_conv, i_conv, F, m_r } = currentCalculations;
-            const tableCacheKey = [R, n_conv, i_conv, F, m_r].join('|');
-
-            // Update rate info display
-            const displayRateEl = document.getElementById('display-rate');
-            const displayRatePeriodEl = document.getElementById('display-rate-period');
-            if (displayRateEl && displayRatePeriodEl) {
-                if (!isNaN(i_conv) && m_r && F > 0) {
-                    displayRateEl.textContent = (i_conv * 100).toFixed(4);
-                    displayRatePeriodEl.textContent = periodicityMap[m_r]?.toLowerCase() || '';
-                } else {
-                    displayRateEl.textContent = '-';
-                    displayRatePeriodEl.textContent = '-';
-                }
-            }
-
-            if (!F || F <= 0 || !R || !i_conv) {
-                amortizationTableCacheKey = '';
-                if(tableBody) tableBody.innerHTML = '<tr><td colspan="6">Ingrese datos válidos para generar la tabla</td></tr>';
-                if(tableFooter) tableFooter.innerHTML = '';
-                return;
-            }
-            
-            if (amortizationTableCacheKey === tableCacheKey && tableBody.children.length > 0) {
-                return;
-            }
-            
-            const n_int = Math.round(n_conv);
-            let saldoAnterior = 0;
-            let totalDepositos = 0;
-            let totalIntereses = 0;
-            const rows = new Array(n_int);
-            
-            const maxRows = MAFICalc.MAX_TABLE_ROWS;
-            const loopLimit = Math.min(n_int, maxRows);
-            for (let i = 1; i <= loopLimit; i++) {
-                const saldoInicial = saldoAnterior;
-                const interes = saldoInicial * i_conv;
-                const totalSumado = R + interes;
-                const saldoFinal = saldoInicial + totalSumado;
-                
-                totalDepositos += R;
-                totalIntereses += interes;
-                
-                // Orden correcto: Plazo, Saldo Inicial, Interés, Ahorro Vencido, Agregado al fondo, Saldo Final
-                rows[i - 1] = `<tr><td>${i}</td><td>${formatter.format(saldoInicial)}</td><td>${formatter.format(interes)}</td><td>${formatter.format(R)}</td><td>${formatter.format(totalSumado)}</td><td>${formatter.format(saldoFinal)}</td></tr>`;
-                saldoAnterior = saldoFinal;
-            }
-            const limitNotice = MAFICalc.tableLimitNoticeRow(n_int, 6, maxRows);
-            if (limitNotice) rows.push(limitNotice);
-            tableBody.innerHTML = rows.join('');
-            
-            // Add footer with totals
-            if(tableFooter) {
-                tableFooter.innerHTML = `<tr class="table-highlight-row"><td><strong>TOTALES</strong></td><td>-</td><td>${formatter.format(totalIntereses)}</td><td>${formatter.format(totalDepositos)}</td><td>${formatter.format(totalDepositos + totalIntereses)}</td><td>${formatter.format(saldoAnterior)}</td></tr>`;
-            }
-            amortizationTableCacheKey = tableCacheKey;
+            MAFICalc.renderFundRVTable({ F, R, n: n_conv, i: i_conv, m: m_r });
         }
 
         window.onload = function() {

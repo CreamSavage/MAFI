@@ -132,7 +132,6 @@ const formatter = MAFICalc.currencyFormatter;
             });
         }
 
-
         function calculate() {
             const M = MAFICalc.parseFormattedNumber(document.getElementById('m-input').value) || 0;
             const C = MAFICalc.parseFormattedNumber(document.getElementById('c-input').value) || 0;
@@ -166,24 +165,9 @@ const formatter = MAFICalc.currencyFormatter;
 
             document.getElementById('sustitucion_linea1').textContent = `d = (1 - (${formatter.format(C)} / ${formatter.format(M)})) / ${n_original}`;
             document.getElementById('sustitucion_linea2').textContent = `d ≈ ${(d_final * 100).toFixed(4)}% ${periodicityText[m_d_target]}`;
-            updateDiagram(n_original);
             populateConversionsPage();
         }
 
-        function updateDiagram(n) {
-            const container = document.getElementById('diagram-container');
-            if (!container) return;
-            container.innerHTML = '';
-            if (isNaN(n) || n <= 0) return;
-            const n_int = Math.round(n);
-             if (n_int <= 5) {
-                let boxes = '<div class="diagram-box">0</div>';
-                for (let i = 1; i <= n_int; i++) boxes += `<div class="diagram-box">${i}</div>`;
-                container.innerHTML = boxes;
-            } else {
-                container.innerHTML = `<div class="diagram-box">0</div><div class="diagram-box">1</div><div class="diagram-ellipsis">...</div><div class="diagram-box">${n_int}</div>`;
-            }
-        }
         
         function populateConversionsPage(){
             const { M, C, n_original, m_d_target, m_n, d_base, d_final } = currentCalculations;
@@ -207,23 +191,8 @@ const formatter = MAFICalc.currencyFormatter;
         }
 
         function limpiarFormulario(partial = false) {
-            if (!partial) {
-                ['m-input', 'c-input', 'n-input'].forEach(id => document.getElementById(id).value = '');
-                document.getElementById('periodicity-d').value = "";
-                document.getElementById('periodicity-n').value = "";
-            }
-            document.getElementById('d-result').textContent = '¿?';
-            document.getElementById('d-calc-result').textContent = '¿?';
-            document.getElementById('d-base').textContent = '-';
-            document.getElementById('d-base-period-text').textContent = '-';
-            document.getElementById('d-converted').textContent = '-';
-            document.getElementById('d-period-text').textContent = '-';
-            document.getElementById('n-converted').textContent = '-';
-            document.getElementById('n-period-text').textContent = '-';
-            document.getElementById('sustitucion_linea1').textContent = '-';
-            document.getElementById('sustitucion_linea2').textContent = '-';
             currentCalculations = {};
-            updateDiagram(0);
+            MAFICalc.resetCalculator(partial);
         }
 
         window.onload = function() {

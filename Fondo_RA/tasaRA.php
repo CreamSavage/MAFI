@@ -249,27 +249,10 @@ const periodicityMap = MAFICalc.PERIODICITY_SINGULAR;
             populateConversionsPage();
         }
 
-
         function limpiarFormulario(partial = false) {
-            if (!partial) {
-                ['f-input', 'ra-input', 'n-input'].forEach(id => document.getElementById(id).value = '');
-                ['periodicity-ra', 'periodicity-n'].forEach(id => document.getElementById(id).selectedIndex = 0);
-            }
-
-            document.getElementById('i-result').textContent = '¿?';
-            ['n-converted', 'i-converted', 'n-period-text', 'i-period-text', 'sustitucion_linea1', 'resultado-final', 'i-conv-display-result-c', 'period-conv-display-i-target-c', 'freq-conv-display-i-target-c', 'verification-substitution', 'verification-result'].forEach(id => {
-                const el = document.getElementById(id);
-                if (el) el.textContent = '-';
-            });
-            ['ra', 'n'].forEach(type => {
-                const el = document.getElementById(`freq-${type}`);
-                if (el) el.textContent = '?';
-            });
-
             currentCalculations = {};
+            MAFICalc.resetCalculator(partial);
             populateConversionsPage();
-            const tableBody = document.getElementById('fund-table-body');
-            if (tableBody) tableBody.innerHTML = '';
         }
 
         function populateConversionsPage() {
@@ -315,53 +298,8 @@ const periodicityMap = MAFICalc.PERIODICITY_SINGULAR;
         }
 
         function generateFundTable() {
-            const tableBody = document.getElementById('fund-table-body');
-            if (!tableBody) return;
-            const rows = [];
             const { F, Ra, n_conv, i_base, m_ra } = currentCalculations;
-
-            const displayRateEl = document.getElementById('display-rate');
-            const displayRatePeriodEl = document.getElementById('display-rate-period');
-            if (displayRateEl && displayRatePeriodEl) {
-                if (!isNaN(i_base) && m_ra && F > 0) {
-                    displayRateEl.textContent = (i_base * 100).toFixed(4);
-                    displayRatePeriodEl.textContent = periodicityMap[m_ra].toLowerCase();
-                } else {
-                    displayRateEl.textContent = '-';
-                    displayRatePeriodEl.textContent = '-';
-                }
-            }
-
-            if (!Ra || isNaN(n_conv) || n_conv <= 0 || isNaN(i_base)) {
-                tableBody.innerHTML = '<tr><td colspan="7">Ingrese datos válidos para generar la tabla</td></tr>';
-                return;
-            }
-
-            const n_int = MAFICalc.resolvePeriodCount(n_conv);
-            let saldoInicial = 0;
-
-            const maxRows = MAFICalc.MAX_TABLE_ROWS;
-            const loopLimit = Math.min(n_int, maxRows);
-            for (let i = 1; i <= loopLimit; i++) {
-                const saldoParcial = saldoInicial + Ra;
-                const interes = saldoParcial * i_base;
-                const agregadoAlFondo = Ra + interes;
-                const saldoFinal = saldoInicial + agregadoAlFondo;
-
-                rows.push(`<tr>
-                    <td>${i}</td>
-                    <td>${formatter.format(saldoInicial)}</td>
-                    <td>${formatter.format(Ra)}</td>
-                    <td>${formatter.format(saldoParcial)}</td>
-                    <td>${formatter.format(interes)}</td>
-                    <td>${formatter.format(agregadoAlFondo)}</td>
-                    <td>${formatter.format(saldoFinal)}</td>
-                </tr>`);
-                saldoInicial = saldoFinal;
-            }
-            const limitNotice = MAFICalc.tableLimitNoticeRow(n_int, 7, maxRows);
-            if (limitNotice) rows.push(limitNotice);
-            tableBody.innerHTML = rows.join('');
+            MAFICalc.renderFundRATable({ F, Ra, n: n_conv, i: i_base, m: m_ra });
         }
 
         window.onload = function() {

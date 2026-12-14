@@ -344,7 +344,6 @@ h1, h2, h3, h4,
     margin-right: 5px;
 }
 
-.unam-logo,
 .footer-logo-img {
     height: 88px;
     width: auto;
@@ -366,12 +365,7 @@ h1, h2, h3, h4,
     padding: 3px;
 }
 
-.footer-logo-fesc {
-    max-width: 72px;
-}
-
-.footer-logo-img:hover,
-.unam-logo:hover {
+.footer-logo-img:hover {
     transform: scale(1.04);
     border-color: var(--unam-oro-claro);
     box-shadow: 0 6px 20px rgba(183, 141, 45, 0.55);
@@ -408,8 +402,7 @@ h1, h2, h3, h4,
 }
 
 @media (max-width: 576px) {
-    .footer-logo-img,
-    .unam-logo {
+    .footer-logo-img {
         height: 68px;
         max-width: 76px;
         margin-right: 10px;
@@ -919,8 +912,7 @@ h1, h2, h3, h4,
 }
 
 /* Rejilla con índice lateral (Teoría / Ejemplos / Ejercicios) */
-.content-toc-grid,
-.content-layout {
+.content-toc-grid {
     display: grid;
     grid-template-columns: 1fr 280px;
     gap: 1.5rem;
@@ -1097,14 +1089,6 @@ h1, h2, h3, h4,
     border-bottom: 1px solid var(--borde-color);
 }
 
-.example-box {
-    background-color: #f8f9fc;
-    border-left: 4px solid var(--unam-oro);
-    padding: 1rem 1.25rem;
-    margin: 1.25rem 0;
-    border-radius: 0 8px 8px 0;
-}
-
 .back-to-top {
     position: fixed;
     right: 20px;
@@ -1130,8 +1114,7 @@ h1, h2, h3, h4,
 }
 
 @media (max-width: 992px) {
-    .content-toc-grid,
-    .content-layout {
+    .content-toc-grid {
         display: flex;
         flex-direction: column;
         width: 100%;
@@ -1508,11 +1491,6 @@ h1, h2, h3, h4,
     margin-top: 0.5rem;
 }
 
-.calc-note.is-left {
-    text-align: left;
-    padding: 0 0.75rem;
-}
-
 .calc-stat-wrap {
     text-align: center;
     padding: 0.45rem 0.25rem;
@@ -1550,7 +1528,6 @@ h1, h2, h3, h4,
     color: var(--gris-neutral);
 }
 
-#table-section,
 #conversions-section,
 #simulation-section,
 #amortization-section,
@@ -1561,7 +1538,6 @@ h1, h2, h3, h4,
 .calc-table-scroll,
 #amortization-table-container,
 #fund-table-container,
-#table-container,
 #simulation-container,
 #simulation-table-container {
     max-height: 520px;
@@ -1582,8 +1558,6 @@ h1, h2, h3, h4,
 #amortization-table thead,
 #fund-table thead,
 #simulation-table thead,
-#simple-interest-table thead,
-#compound-interest-table thead,
 .calc-table-scroll table thead {
     position: sticky;
     top: 0;
@@ -1605,57 +1579,6 @@ h1, h2, h3, h4,
     font-size: 1rem;
     line-height: 1.65;
     overflow-x: auto;
-}
-
-.diagram {
-    border: 1px solid var(--borde-color);
-    padding: 14px 10px;
-    position: relative;
-    text-align: center;
-    margin-top: 1.25rem;
-    min-height: 96px;
-    border-radius: 8px;
-    background: #fcfdff;
-}
-
-.diagram-title {
-    position: absolute;
-    top: -11px;
-    left: 50%;
-    transform: translateX(-50%);
-    background-color: var(--fondo-tarjeta);
-    padding: 0 8px;
-    font-size: 0.95rem;
-    font-weight: 700;
-    color: var(--unam-azul);
-}
-
-.diagram-content {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-around;
-    gap: 6px;
-    border: 2px solid #2b303a;
-    padding: 10px 6px;
-    position: relative;
-    margin-top: 10px;
-    min-height: 38px;
-    border-radius: 6px;
-    background: #fff;
-}
-
-.diagram-box {
-    border: 1px solid #2b303a;
-    padding: 4px 10px;
-    background-color: #e9ecef;
-    border-radius: 4px;
-    font-weight: 600;
-}
-
-.diagram-ellipsis {
-    padding: 4px 8px;
-    font-weight: 700;
 }
 
 .perpetuity-message {
@@ -1722,10 +1645,6 @@ h1, h2, h3, h4,
 
 .register-card {
     max-width: 560px;
-}
-
-.auth-card-wide {
-    max-width: 820px;
 }
 
 .login-card:hover,
@@ -2199,10 +2118,6 @@ h1, h2, h3, h4,
     background: #ffffff;
 }
 
-.grafica-placeholder .instruccion {
-    display: none;
-}
-
 .exercise-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -2416,18 +2331,7 @@ h1, h2, h3, h4,
     color: #fff;
 }
 
-.button-container {
-    text-align: center;
-    margin-top: 1.75rem;
-}
-
 /* Auxiliares específicos de calculadoras */
-.explanation-text {
-    font-size: 0.92rem;
-    text-align: justify;
-    margin-top: 0.75rem;
-    color: #495057;
-}
 
 .rate-info-box {
     background-color: #f0f4fa;
@@ -2803,17 +2707,6 @@ select:focus-visible {
     font-weight: 700;
 }
 
-.calc-bottom-nav {
-    margin-top: 2rem;
-    padding-top: 1.5rem;
-    border-top: 1px solid #e9ecef;
-    text-align: center;
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 12px;
-}
-
 /* --- Botón Limpiar en Calculadoras --- */
 .btn-limpiar {
     background-color: #f1f3f5;
@@ -2970,7 +2863,6 @@ select:focus-visible {
     .header-wrapper,
     .site-footer,
     .calc-top-nav,
-    .calc-bottom-nav,
     .calc-table-toolbar,
     .calc-action-top,
     .feature-arrow {
@@ -2996,11 +2888,9 @@ select:focus-visible {
     .feature-arrow,
     .campus-carousel-control,
     .campus-showcase-carousel .carousel-item,
-    .resultado-card,
-    .result-section,
-    #result-section,
     #amortization-section,
-    #capitalization-section,
+    #fund-section,
+    #simulation-section,
     .hoja-resultados,
     .reading-progress-bar {
         animation: none !important;
@@ -3020,11 +2910,9 @@ select:focus-visible {
     }
 }
 
-.resultado-card,
-.result-section,
-#result-section,
 #amortization-section,
-#capitalization-section,
+#fund-section,
+#simulation-section,
 .hoja-resultados {
     animation: mafiResultAppear 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
@@ -3032,15 +2920,18 @@ select:focus-visible {
 /* Números tabulares en tablas financieras */
 .amortization-table td,
 .amortization-table th,
-#capitalization-table td,
-#capitalization-table th,
+#simulation-table td,
+#simulation-table th,
+#fund-table td,
+#fund-table th,
 .tabla-datos td {
     font-variant-numeric: tabular-nums;
 }
 
 /* Resaltado sutil en filas de tablas */
 .amortization-table tbody tr:hover,
-#capitalization-table tbody tr:hover,
+#simulation-table tbody tr:hover,
+#fund-table tbody tr:hover,
 .table-hover tbody tr:hover {
     background-color: rgba(183, 141, 45, 0.08) !important;
     transition: background-color 0.15s ease-in-out;
@@ -3048,7 +2939,8 @@ select:focus-visible {
 
 /* Sombra refinada en cabeceras sticky */
 .amortization-table th,
-#capitalization-table thead th {
+#simulation-table thead th,
+#fund-table thead th {
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.06);
 }
 
@@ -3320,7 +3212,6 @@ html[data-theme="oscuro"] .card,
 html[data-theme="oscuro"] .content-card,
 html[data-theme="oscuro"] .feature-card,
 html[data-theme="oscuro"] .toc-sidebar,
-html[data-theme="oscuro"] .calc-card,
 html[data-theme="oscuro"] .empty-state-box,
 html[data-theme="oscuro"] .hoja-resultados,
 html[data-theme="oscuro"] .dropdown-menu {
@@ -3449,13 +3340,6 @@ html[data-theme="oscuro"] pre {
 .admin-hero-subtitle {
     color: rgba(255, 255, 255, 0.86);
     font-size: 0.98rem;
-}
-
-.admin-hero-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.65rem;
-    align-items: center;
 }
 
 .admin-section-heading {
@@ -3920,7 +3804,6 @@ body {
 .data-card,
 .data-card > *,
 .content-toc-grid > *,
-.content-layout > *,
 .hero-inner > *,
 .feature-grid > *,
 .variable-grid > *,
@@ -4035,31 +3918,7 @@ mjx-container[display="true"] {
     display: block !important;
 }
 
-/* Diagramas, barras de navegación y herramientas de tabla */
-.diagram {
-    max-width: 100%;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-    box-sizing: border-box;
-}
-
-.diagram-content {
-    max-width: 100%;
-    box-sizing: border-box;
-}
-
-.diagram-box {
-    max-width: 100%;
-    overflow-wrap: anywhere;
-}
-
-.diagram-title {
-    max-width: 90%;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-}
-
+/* Barras de navegación y herramientas de tabla */
 .calc-top-nav {
     max-width: 100%;
     box-sizing: border-box;
@@ -4561,12 +4420,6 @@ html[data-theme="oscuro"] .rate-helper-bar {
     color: #9db0ce !important;
 }
 
-html[data-theme="oscuro"] .rate-mode-toggle,
-html[data-theme="oscuro"] .rate-mode-group {
-    background-color: #0d1930 !important;
-    border-color: #2e456e !important;
-}
-
 html[data-theme="oscuro"] .rate-mode-btn {
     background-color: transparent !important;
     color: #c8d6ec !important;
@@ -4580,17 +4433,6 @@ html[data-theme="oscuro"] .rate-mode-btn.active {
 html[data-theme="oscuro"] .rate-info-box {
     background-color: #172744 !important;
     border-color: var(--borde-color) !important;
-    color: #e6edf7 !important;
-}
-
-html[data-theme="oscuro"] .diagram {
-    background-color: #0f1c33 !important;
-    border-color: var(--borde-color) !important;
-}
-
-html[data-theme="oscuro"] .diagram-box {
-    background-color: #1a2d4e !important;
-    border-color: #3b598a !important;
     color: #e6edf7 !important;
 }
 

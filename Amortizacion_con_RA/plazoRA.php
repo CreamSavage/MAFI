@@ -186,7 +186,6 @@ const periodicityMap = MAFICalc.PERIODICITY_SINGULAR;
         let currentCalculations = {};
         let isPerpetuity = false;
 
-
         function setupEventListeners() {
             document.getElementById('btn-calculate').addEventListener('click', updateCalculations);
 
@@ -297,39 +296,18 @@ const periodicityMap = MAFICalc.PERIODICITY_SINGULAR;
         }
         
         function limpiarFormulario(partial = false) {
-            if(!partial){
-                ['p-input', 'ra-input', 'i-input'].forEach(id => {
-                    const el = document.getElementById(id);
-                    if (el) el.value = '';
-                });
-                ['periodicity-ra', 'periodicity-i'].forEach(id => {
-                    const select = document.getElementById(id);
-                    if(select) select.selectedIndex = 0;
-                });
-            
-                if (typeof MAFICalc !== 'undefined') MAFICalc.updateRateHelper(document.getElementById('i-input'));
-            }
-            document.getElementById('n-result').textContent = '¿?';
-            ['n-converted', 'i-converted', 'n-period-text', 'i-period-text', 'sustitucion_linea1', 'sustitucion_linea2'].forEach(id => {
-                const el = document.getElementById(id);
-                if (el) el.textContent = '-';
-            });
-            ['ra', 'i'].forEach(type => {
-                const freqEl = document.getElementById(`freq-${type}`);
-                if (freqEl) freqEl.textContent = '?';
-            });
             currentCalculations = {};
             isPerpetuity = false;
-            
-            const warningDiv = document.getElementById('perpetuity-warning');
-            if (warningDiv) warningDiv.style.display = 'none';
-            
-            const perpetuitySection = document.getElementById('perpetuity-section');
-            const normalAmort = document.getElementById('normal-amortization');
-            if (perpetuitySection) perpetuitySection.style.display = 'none';
-            if (normalAmort) normalAmort.style.display = 'block';
-            
-            document.getElementById('amortization-table-body').innerHTML = '';
+            MAFICalc.resetCalculator(partial, {
+                onReset: () => {
+                    const warningDiv = document.getElementById('perpetuity-warning');
+                    if (warningDiv) warningDiv.style.display = 'none';
+                    const perpetuitySection = document.getElementById('perpetuity-section');
+                    const normalAmort = document.getElementById('normal-amortization');
+                    if (perpetuitySection) perpetuitySection.style.display = 'none';
+                    if (normalAmort) normalAmort.style.display = 'block';
+                }
+            });
         }
 
         function populateConversionsPage() {
@@ -463,18 +441,7 @@ const periodicityMap = MAFICalc.PERIODICITY_SINGULAR;
 
             const { Ra, n, i_conv, P, isPerpetuity, m_ra } = currentCalculations;
 
-            // Actualizar información de la tasa
-            const displayRateEl = document.getElementById('display-rate');
-            const displayRatePeriodEl = document.getElementById('display-rate-period');
-            if (displayRateEl && displayRatePeriodEl) {
-                if (!isNaN(i_conv) && m_ra && !isPerpetuity && isFinite(n) && n > 0) {
-                    displayRateEl.textContent = (i_conv * 100).toFixed(4);
-                    displayRatePeriodEl.textContent = periodicityMap[m_ra].toLowerCase();
-                } else {
-                    displayRateEl.textContent = '-';
-                    displayRatePeriodEl.textContent = '-';
-                }
-            }
+            MAFICalc.updateRateBanner(i_conv, m_ra, { valid: !isPerpetuity && isFinite(n) && n > 0 });
 
             // Gestionar visibilidad y datos inválidos
             const perpetuitySection = document.getElementById('perpetuity-section');

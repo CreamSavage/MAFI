@@ -110,29 +110,7 @@ mafi_page_start('Interés Compuesto - Capital (C)', [
             </div>
         </div>
 
-        <div id="table-section">
-            <div class="header-box">
-                <h1>CUADRO DE CAPITALIZACIÓN</h1>
-            </div>
-            <div id="table-container" class="calc-table-scroll">
-                 <table class="data-table" id="capitalization-table">
-                    <thead>
-                        <tr>
-                            <th>Periodo (n)</th>
-                            <th>Capital Inicial</th>
-                            <th>Interés Ganado</th>
-                            <th>Monto Final</th>
-                        </tr>
-                    </thead>
-                    <tbody id="table-body"></tbody>
-                </table>
-            </div>
-            <div class="button-grid button-grid-single">
-                 <button class="btn btn-navegacion" onclick="showSection('calculator-section')">REGRESAR AL CÁLCULO</button>
-            </div>
-        </div>
-
-        <div id="simulation-section">
+<div id="simulation-section">
             <div class="header-box">
                 <h1>CUADRO DE SIMULACIÓN</h1>
             </div>
@@ -168,11 +146,9 @@ const formatter = MAFICalc.currencyFormatter;
         function showSection(sectionId) {
             MAFICalc.showSection(sectionId, {
                 'conversions-section': populateConversionsPage,
-                'table-section': generateCompoundInterestTable,
                 'simulation-section': generateSimulationTable
             });
         }
-
 
         function calculate() {
             const M = MAFICalc.parseFormattedNumber(document.getElementById('m-input').value) || 0;
@@ -203,23 +179,8 @@ const formatter = MAFICalc.currencyFormatter;
             document.getElementById('sustitucion_linea1').textContent = `P = ${formatter.format(M)} / (1 + ${i_conv.toFixed(6)})^${n_original}`;
             document.getElementById('sustitucion_linea2').textContent = formatter.format(C);
             populateConversionsPage();
-            updateDiagram(n_original);
         }
 
-        function updateDiagram(n) {
-            const container = document.getElementById('diagram-container');
-            if (!container) return;
-            container.innerHTML = '';
-            if (isNaN(n) || n <= 0) return;
-            const n_int = Math.round(n);
-             if (n_int <= 5) {
-                let boxes = '<div class="diagram-box">0</div>';
-                for (let i = 1; i <= n_int; i++) boxes += `<div class="diagram-box">${i}</div>`;
-                container.innerHTML = boxes;
-            } else {
-                container.innerHTML = `<div class="diagram-box">0</div><div class="diagram-box">1</div><div class="diagram-ellipsis">...</div><div class="diagram-box">${n_int}</div>`;
-            }
-        }
         
         function populateConversionsPage(){
             const { C, M, i_original, n_original, m_i, m_n, i_conv } = currentCalculations;
@@ -242,87 +203,15 @@ const formatter = MAFICalc.currencyFormatter;
             document.getElementById('breakdown-step3').textContent = `M / (...) = ${formatter.format(M)} / ${step2_result.toFixed(6)} = ${formatter.format(C)}`;
         }
         
-        function generateCompoundInterestTable() {
-            const { C, n_original, i_conv } = currentCalculations;
-            const tableBody = document.getElementById('table-body');
-            const rows = [];
-
-            if (!C || !i_conv || !n_original) { tableBody.innerHTML = ''; return; }
-
-            const n_int = Math.round(n_original);
-            let capitalInicial = C;
-
-            const maxRows = MAFICalc.MAX_TABLE_ROWS;
-            const loopLimit = Math.min(n_int, maxRows);
-            for (let t = 1; t <= loopLimit; t++) {
-                const interesGanado = capitalInicial * i_conv;
-                const montoFinal = capitalInicial + interesGanado;
-                
-                const rowHTML = `
-                    <tr>
-                        <td>${t}</td>
-                        <td>${formatter.format(capitalInicial)}</td>
-                        <td>${formatter.format(interesGanado)}</td>
-                        <td>${formatter.format(montoFinal)}</td>
-                    </tr>
-                `;
-                rows.push(rowHTML);
-                capitalInicial = montoFinal; 
-            }
-            const limitNotice = MAFICalc.tableLimitNoticeRow(n_int, 4, maxRows);
-            if (limitNotice) rows.push(limitNotice);
-            tableBody.innerHTML = rows.join('');
-        }
 
         function generateSimulationTable() {
             const { C, n_original, i_conv } = currentCalculations;
-            const simulationBody = document.getElementById('simulation-body');
-            const rows = [];
-
-            if (!C || !i_conv || !n_original) { simulationBody.innerHTML = ''; return; }
-
-            const n_int = Math.round(n_original);
-            let saldoInicial = C;
-
-            const maxRows = MAFICalc.MAX_TABLE_ROWS;
-            const loopLimit = Math.min(n_int, maxRows);
-            for (let t = 1; t <= loopLimit; t++) {
-                const interes = saldoInicial * i_conv;
-                const saldoFinal = saldoInicial + interes;
-                const rowHTML = `
-                    <tr>
-                        <td>${formatter.format(saldoInicial)}</td>
-                        <td>${formatter.format(interes)}</td>
-                        <td>${formatter.format(saldoFinal)}</td>
-                    </tr>
-                `;
-                rows.push(rowHTML);
-                saldoInicial = saldoFinal;
-            }
-            const limitNotice = MAFICalc.tableLimitNoticeRow(n_int, 3, maxRows);
-            if (limitNotice) rows.push(limitNotice);
-            simulationBody.innerHTML = rows.join('');
+            MAFICalc.renderCompoundSimulationTable({ C, n: n_original, i: i_conv });
         }
 
         function limpiarFormulario(partial = false) {
-            if (!partial) {
-                ['m-input', 'i-input', 'n-input'].forEach(id => document.getElementById(id).value = '');
-                document.getElementById('periodicity-i').value = "";
-                document.getElementById('periodicity-n').value = "";
-            
-                if (typeof MAFICalc !== 'undefined') MAFICalc.updateRateHelper(document.getElementById('i-input'));
-            }
-            document.getElementById('c-result').textContent = '¿?';
-            document.getElementById('i-converted').textContent = '-';
-            document.getElementById('i-period-text').textContent = '-';
-            document.getElementById('n-converted').textContent = '-';
-            document.getElementById('n-period-text').textContent = '-';
-            document.getElementById('sustitucion_linea1').textContent = '-';
-            document.getElementById('sustitucion_linea2').textContent = '-';
             currentCalculations = {};
-            document.getElementById('table-body').innerHTML = '';
-            document.getElementById('simulation-body').innerHTML = '';
-            updateDiagram(0);
+            MAFICalc.resetCalculator(partial);
         }
 
         window.onload = function() {

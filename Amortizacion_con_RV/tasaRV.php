@@ -161,7 +161,7 @@ mafi_page_start('Amortización - Tasa (i) con Renta Vencida', [
                 <table class="data-table" id="amortization-table">
                     <thead>
                         <tr>
-                            <th>Plazo<br>n</th><th>Saldo incial<br>SI</th><th>Interés<br>I = SI * i</th><th>Pago vencido<br>Rv</th>
+                            <th>Plazo<br>n</th><th>Saldo Inicial<br>SI</th><th>Interés<br>I = SI * i</th><th>Pago vencido<br>Rv</th>
                             <th>Amortización<br>Am = Rv - I</th><th>Saldo Final<br>SF = SI - Am</th>
                         </tr>
                     </thead>
@@ -179,7 +179,6 @@ const periodicityMap = MAFICalc.PERIODICITY_SINGULAR;
         const periodicityMapPlural = MAFICalc.PERIODICITY_UNITS;
         const formatter = MAFICalc.currencyFormatter;
         let currentCalculations = {};
-
 
         function setupEventListeners() {
             document.getElementById('btn-calculate').addEventListener('click', updateCalculations);
@@ -310,47 +309,9 @@ const periodicityMap = MAFICalc.PERIODICITY_SINGULAR;
         }
         
         function limpiarFormulario(partial = false) {
-            if(!partial) {
-                const pInput = document.getElementById('p-input');
-                const rvInput = document.getElementById('rv-input');
-                const nInput = document.getElementById('n-input');
-                if (pInput) pInput.value = '';
-                if (rvInput) rvInput.value = '';
-                if (nInput) nInput.value = '';
-                
-                const periodicityRv = document.getElementById('periodicity-rv');
-                const periodicityN = document.getElementById('periodicity-n');
-                if (periodicityRv) periodicityRv.selectedIndex = 0;
-                if (periodicityN) periodicityN.selectedIndex = 0;
-            }
-            
-            const iResult = document.getElementById('i-result');
-            if (iResult) iResult.textContent = '¿?';
-            
-            const sustLinea1 = document.getElementById('sustitucion_linea1');
-            if (sustLinea1) sustLinea1.textContent = '-';
-            
-            const resultadoFinal = document.getElementById('resultado-final');
-            if (resultadoFinal) resultadoFinal.textContent = '-';
-            
-            ['n-converted', 'i-converted', 'n-period-text', 'i-period-text'].forEach(id => {
-                const el = document.getElementById(id);
-                if (el) el.textContent = '-';
-            });
-            ['rv', 'n'].forEach(type => {
-                const freqEl = document.getElementById(`freq-${type}`);
-                if (freqEl) freqEl.textContent = '?';
-            });
-            
             currentCalculations = {};
-            
-            const displayRate = document.getElementById('display-rate');
-            const displayRatePeriod = document.getElementById('display-rate-period');
-            if (displayRate) displayRate.textContent = '-';
-            if (displayRatePeriod) displayRatePeriod.textContent = '-';
-            
+            MAFICalc.resetCalculator(partial);
             populateConversionsPage();
-            const tableBody = document.getElementById('amortization-table-body'); if (tableBody) tableBody.innerHTML = '';
         }
 
         function populateConversionsPage() {

@@ -881,7 +881,7 @@
     }
 
     function attachTableEnhancements() {
-        const tableEls = document.querySelectorAll('#amortization-table, #capitalization-table, #simulation-table, table.amortization-table');
+        const tableEls = document.querySelectorAll('#amortization-table, #fund-table, #capitalization-table, #simulation-table, table.amortization-table');
         tableEls.forEach((table) => {
             const parentSection = table.closest('section') || table.parentElement;
             if (!parentSection || table.dataset.enhancedTable === '1' || parentSection.dataset.enhancedTable === '1') return;
@@ -903,9 +903,11 @@
                     </button>
                 </div>
             `;
-            const isAmort = (table.id || '').includes('amortization') || table.classList.contains('amortization-table');
-            const isSim = (table.id || '').includes('simulation');
-            const csvName = isSim ? 'tabla_simulacion.csv' : (isAmort ? 'tabla_amortizacion.csv' : 'tabla_fondo_ahorro.csv');
+            const tid = (table.id || '').toLowerCase();
+            const isFund = tid.includes('fund');
+            const isAmort = tid.includes('amortization') || table.classList.contains('amortization-table');
+            const isSim = tid.includes('simulation');
+            const csvName = isFund ? 'tabla_fondo_ahorro.csv' : (isSim ? 'tabla_simulacion.csv' : (isAmort ? 'tabla_amortizacion.csv' : 'tabla_capitalizacion.csv'));
             toolbar.querySelector('.btn-export-csv').addEventListener('click', () => {
                 exportTableToCSV(table, csvName);
             });
@@ -922,6 +924,7 @@
     }
 
     const activeCharts = new WeakMap();
+    const chartTablesSet = new Set();
 
     function parseMoneyCell(text) {
         if (!text) return NaN;
@@ -941,7 +944,11 @@
         const tbody = table.querySelector('tbody');
         if (!tbody) return;
 
-        const isFund = (table.id || '').includes('capitalization') || (tbody.id || '').includes('capitalization');
+        const tid = (table.id || '').toLowerCase();
+        const bid = (tbody.id || '').toLowerCase();
+        const headerBoxTxt = (document.querySelector('#calculator-section .header-box')?.textContent || '').toLowerCase();
+        const isFund = tid.includes('fund') || bid.includes('fund') || headerBoxTxt.includes('fondo');
+        const isCap = tid.includes('capitalization') || bid === 'table-body';
         const headerCells = Array.from(table.querySelectorAll('thead th')).map((th) => (th.textContent || '').toLowerCase());
         let interestIdx = headerCells.findIndex((h) => h.includes('inter'));
         if (interestIdx < 0) interestIdx = 2;
@@ -971,6 +978,13 @@
             return;
         }
 
+        const chartTitle = isFund
+            ? 'Evolución del Fondo de Ahorro'
+            : (isCap ? 'Evolución del Monto Acumulado e Intereses' : 'Evolución del Saldo Insoluto e Intereses');
+        const mainSeriesLabel = isFund
+            ? 'Saldo Acumulado'
+            : (isCap ? 'Monto Acumulado' : 'Saldo Insoluto');
+
         if (!chartCard) {
             chartCard = document.createElement('div');
             chartCard.className = 'calc-chart-card mt-4';
@@ -978,7 +992,7 @@
             chartCard.innerHTML =
                 '<div class="calc-chart-header">' +
                 '  <i class="fas fa-chart-area me-2"></i>' +
-                '  <span>' + (isFund ? 'Evolución del Fondo de Ahorro' : 'Evolución del Saldo Insoluto e Intereses') + '</span>' +
+                '  <span>' + chartTitle + '</span>' +
                 '</div>' +
                 '<div class="calc-chart-body"><canvas></canvas></div>';
             hostWrapper.insertAdjacentElement('afterend', chartCard);
@@ -1005,7 +1019,7 @@
                 labels,
                 datasets: [
                     {
-                        label: isFund ? 'Saldo Acumulado' : 'Saldo Insoluto',
+                        label: mainSeriesLabel,
                         data: balanceData,
                         borderColor: blueStroke,
                         backgroundColor: blueFill,
@@ -1059,10 +1073,11 @@
             }
         });
         activeCharts.set(canvas, chart);
+        chartTablesSet.add(table);
     }
 
     function attachScheduleCharts() {
-        const bodies = document.querySelectorAll('#amortization-table-body, #capitalization-table-body');
+        const bodies = document.querySelectorAll('#amortization-table-body, #fund-table-body, #capitalization-table-body, #table-body');
         bodies.forEach((tbody) => {
             const table = tbody.closest('table');
             if (!table || tbody.dataset.chartObserved === '1') return;
@@ -1080,6 +1095,15 @@
                 scheduleDraw();
             }
         });
+
+        // Redibujar gráficas activas si el usuario cambia entre modo claro y oscuro
+        if (!document.documentElement.dataset.chartThemeWatched) {
+            document.documentElement.dataset.chartThemeWatched = '1';
+            const themeObs = new MutationObserver(() => {
+                chartTablesSet.forEach((tbl) => renderScheduleChartForTable(tbl));
+            });
+            themeObs.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+        }
     }
 
     function wrapResponsiveCalculatorTables() {
@@ -1617,12 +1641,374 @@
         updateTimeDiagram();
     }
 
+    const MODULE_EXAMPLES_LINK = {
+        interes_simple: '../Ejemplos/ejemplos_IS.php',
+        interes_compuesto: '../Ejemplos/ejemplos_IC.php',
+        descuento: '../Ejemplos/ejemplos_D.php',
+        amort_ra: '../Ejemplos/ejemplos_amortizacionesra.php',
+        amort_rv: '../Ejemplos/ejemplos_amortizacionesrv.php',
+        fondo_ra: '../Ejemplos/ejemplos_fondora.php',
+        fondo_rv: '../Ejemplos/ejemplos_fondorv.php',
+    };
+
+    // Ejemplos reales tomados directamente de la sección Ejemplos de cada tema en MAFI
+    const THEME_EXAMPLES = {
+        'interes_simple:F': {
+            title: 'Ejemplo 2 (Interés Simple)',
+            desc: 'Inversión de $15,000 durante 6 bimestres a una tasa del 0.32% quincenal.',
+            inputs: { 'c-input': '15,000', 'i-input': '0.32%', 'n-input': '6' },
+            selects: { 'periodicity-i': '24', 'periodicity-n': '6' }
+        },
+        'interes_simple:P': {
+            title: 'Ejemplo 3 (Interés Simple)',
+            desc: 'Reunir $3,675 en 1 año con una tasa simple del 5% anual.',
+            inputs: { 'm-input': '3,675', 'i-input': '5%', 'n-input': '1' },
+            selects: { 'periodicity-i': '1', 'periodicity-n': '1' }
+        },
+        'interes_simple:i': {
+            title: 'Ejemplo 7 (Interés Simple)',
+            desc: 'Celular de $1,500 de contado o pago único de $1,615.20 a 3 meses (tasa anual).',
+            inputs: { 'm-input': '1,615.20', 'c-input': '1,500', 'n-input': '3' },
+            selects: { 'periodicity-i': '1', 'periodicity-n': '12' }
+        },
+        'interes_simple:n': {
+            title: 'Ejemplo 5 (Interés Simple)',
+            desc: 'Invertir $17,500 para retirar $19,670 con tasa del 3.1% cuatrimestral.',
+            inputs: { 'm-input': '19,670', 'c-input': '17,500', 'i-input': '3.1%' },
+            selects: { 'periodicity-i': '3', 'periodicity-n': '3' }
+        },
+        'interes_compuesto:F': {
+            title: 'Ejemplo 2 (Interés Compuesto)',
+            desc: 'Préstamo de $150,000 a 1 año con tasa del 5.5% trimestral.',
+            inputs: { 'c-input': '150,000', 'i-input': '5.5%', 'n-input': '1' },
+            selects: { 'periodicity-i': '4', 'periodicity-n': '1' }
+        },
+        'interes_compuesto:P': {
+            title: 'Ejemplo 3 (Interés Compuesto)',
+            desc: 'Retiro de $661.50 tras 4 meses de inversión a una tasa del 5% bimestral.',
+            inputs: { 'm-input': '661.50', 'i-input': '5%', 'n-input': '4' },
+            selects: { 'periodicity-i': '6', 'periodicity-n': '12' }
+        },
+        'interes_compuesto:i': {
+            title: 'Ejemplo 7 (Interés Compuesto)',
+            desc: 'Ayuntamiento: $2,100,000 hoy para obtener $2,308,320 en 6 meses (tasa semestral).',
+            inputs: { 'm-input': '2,308,320', 'c-input': '2,100,000', 'n-input': '6' },
+            selects: { 'periodicity-i': '2', 'periodicity-n': '12' }
+        },
+        'interes_compuesto:n': {
+            title: 'Ejemplo 6 (Interés Compuesto)',
+            desc: 'Reunir $25,000 partiendo de $21,000 al 0.58% quincenal.',
+            inputs: { 'm-input': '25,000', 'c-input': '21,000', 'i-input': '0.58%' },
+            selects: { 'periodicity-i': '24', 'periodicity-n': '24' }
+        },
+        'descuento:M': {
+            title: 'Ejemplo 5 (Descuento Bancario)',
+            desc: 'Préstamo bancario por $45,000 a 1 año con tasa de descuento del 7% semestral.',
+            inputs: { 'c-input': '45,000', 'd-input': '7%', 'n-input': '1' },
+            selects: { 'periodicity-d': '2', 'periodicity-n': '1' }
+        },
+        'descuento:P': {
+            title: 'Ejemplo 3 (Descuento Bancario)',
+            desc: 'Letra de cambio de $35,500 a 5 meses con descuento del 3.8% bimestral.',
+            inputs: { 'm-input': '35,500', 'd-input': '3.8%', 'n-input': '5' },
+            selects: { 'periodicity-d': '6', 'periodicity-n': '12' }
+        },
+        'descuento:d': {
+            title: 'Ejemplo 8 (Descuento Bancario)',
+            desc: 'Documento nominal de $44,520 por el que se recibieron $27,491.10, 9 meses antes.',
+            inputs: { 'm-input': '44,520', 'c-input': '27,491.10', 'n-input': '9' },
+            selects: { 'periodicity-d': '1', 'periodicity-n': '12' }
+        },
+        'descuento:n': {
+            title: 'Ejemplo 6 (Descuento Bancario)',
+            desc: 'Documento nominal de $250,000 negociado en $238,750 al 18% anual.',
+            inputs: { 'm-input': '250,000', 'c-input': '238,750', 'd-input': '18%' },
+            selects: { 'periodicity-d': '1', 'periodicity-n': '12' }
+        },
+        'amort_ra:P': {
+            title: 'Ejemplo 1 (Amortización con Renta Anticipada)',
+            desc: 'Serie de 3 rentas mensuales anticipadas de $100 c/u al 10% mensual.',
+            inputs: { 'ra-input': '100', 'n-input': '3', 'i-input': '10%' },
+            selects: { 'periodicity-ra': '12', 'periodicity-n': '12', 'periodicity-i': '12' }
+        },
+        'amort_ra:Ra': {
+            title: 'Ejemplo 2 (Amortización con Renta Anticipada)',
+            desc: 'Crédito de plóter ($31,500) a 8 meses con pagos anticipados al 1.35% mensual.',
+            inputs: { 'p-input': '31,500', 'n-input': '8', 'i-input': '1.35%' },
+            selects: { 'periodicity-ra': '12', 'periodicity-n': '12', 'periodicity-i': '12' }
+        },
+        'amort_ra:i': {
+            title: 'Ejemplo 8 (Amortización con Renta Anticipada)',
+            desc: 'Servicio industrial de $44,960 con pagos bimestrales anticipados de $8,510 por 1 año.',
+            inputs: { 'p-input': '44,960', 'ra-input': '8,510', 'n-input': '1' },
+            selects: { 'periodicity-ra': '6', 'periodicity-n': '1' }
+        },
+        'amort_ra:n': {
+            title: 'Ejemplo 6 (Amortización con Renta Anticipada)',
+            desc: 'Préstamo de $750,000 con pagos bimestrales anticipados de $71,259.60 al 2.48% bimestral.',
+            inputs: { 'p-input': '750,000', 'ra-input': '71,259.60', 'i-input': '2.48%' },
+            selects: { 'periodicity-ra': '6', 'periodicity-i': '6' }
+        },
+        'amort_rv:P': {
+            title: 'Ejemplo 1 (Amortización con Renta Vencida)',
+            desc: 'Préstamo con pagos cuatrimestrales vencidos de $42,200 durante 2 años al 15% anual.',
+            inputs: { 'rv-input': '42,200', 'n-input': '2', 'i-input': '15%' },
+            selects: { 'periodicity-rv': '3', 'periodicity-n': '1', 'periodicity-i': '1' }
+        },
+        'amort_rv:Rv': {
+            title: 'Ejemplo 7 (Amortización con Renta Vencida)',
+            desc: 'Préstamo de $150,000 a 5 años con pagos semestrales vencidos al 25% anual.',
+            inputs: { 'p-input': '150,000', 'n-input': '5', 'i-input': '25%' },
+            selects: { 'periodicity-rv': '2', 'periodicity-n': '1', 'periodicity-i': '1' }
+        },
+        'amort_rv:i': {
+            title: 'Basado en Ejemplo 1 (Amortización con Renta Vencida)',
+            desc: 'Préstamo de $215,000 con pagos cuatrimestrales vencidos de $42,200 durante 2 años.',
+            inputs: { 'p-input': '215,000', 'rv-input': '42,200', 'n-input': '2' },
+            selects: { 'periodicity-rv': '3', 'periodicity-n': '1' }
+        },
+        'amort_rv:n': {
+            title: 'Ejemplo 4 (Amortización con Renta Vencida)',
+            desc: 'Tablet de $4,950 a crédito con pagos mensuales vencidos de $350 al 3% mensual.',
+            inputs: { 'p-input': '4,950', 'rv-input': '350', 'i-input': '3%' },
+            selects: { 'periodicity-rv': '12', 'periodicity-i': '12' }
+        },
+        'fondo_ra:F': {
+            title: 'Ejemplo 2 (Fondo con Renta Anticipada)',
+            desc: 'Municipio invierte $375,000 semestrales anticipados durante 6 años al 7.75% semestral.',
+            inputs: { 'ra-input': '375,000', 'n-input': '6', 'i-input': '7.75%' },
+            selects: { 'periodicity-ra': '2', 'periodicity-n': '1', 'periodicity-i': '2' }
+        },
+        'fondo_ra:Ra': {
+            title: 'Ejemplo 3 (Fondo con Renta Anticipada)',
+            desc: 'Reunir $7,550,000 en 6 años con depósitos cuatrimestrales anticipados al 7.75% semestral.',
+            inputs: { 'f-input': '7,550,000', 'n-input': '6', 'i-input': '7.75%' },
+            selects: { 'periodicity-ra': '3', 'periodicity-n': '1', 'periodicity-i': '2' }
+        },
+        'fondo_ra:i': {
+            title: 'Basado en Ejemplo 2 (Fondo con Renta Anticipada)',
+            desc: 'Fondo de $7,553,240 con depósitos semestrales anticipados de $375,000 por 6 años.',
+            inputs: { 'f-input': '7,553,240', 'ra-input': '375,000', 'n-input': '6' },
+            selects: { 'periodicity-ra': '2', 'periodicity-n': '1' }
+        },
+        'fondo_ra:n': {
+            title: 'Ejemplo 5 (Fondo con Renta Anticipada)',
+            desc: 'Meta de $300,000 con aportes quincenales anticipados de $13,000 al 1.0417% quincenal.',
+            inputs: { 'f-input': '300,000', 'ra-input': '13,000', 'i-input': '1.0417%' },
+            selects: { 'periodicity-ra': '24', 'periodicity-i': '24' }
+        },
+        'fondo_rv:F': {
+            title: 'Ejemplo 9 (Fondo con Renta Vencida)',
+            desc: 'Alcaldía deposita $450,000 anuales vencidos durante 20 años al 5% anual.',
+            inputs: { 'r-input': '450,000', 'n-input': '20', 'i-input': '5%' },
+            selects: { 'periodicity-r': '1', 'periodicity-n': '1', 'periodicity-i': '1' }
+        },
+        'fondo_rv:Rv': {
+            title: 'Ejemplo 5 (Fondo con Renta Vencida)',
+            desc: 'Reunir $250,000 en 2 años con depósitos mensuales vencidos al 0.65% semanal.',
+            inputs: { 'f-input': '250,000', 'n-input': '2', 'i-input': '0.65%' },
+            selects: { 'periodicity-r': '12', 'periodicity-n': '1', 'periodicity-i': '52' }
+        },
+        'fondo_rv:i': {
+            title: 'Ejemplo 8 (Fondo con Renta Vencida)',
+            desc: 'Plan de ahorro: $21,190 al final de 1 año depositando $300 semanales.',
+            inputs: { 'f-input': '21,190', 'r-input': '300', 'n-input': '1' },
+            selects: { 'periodicity-r': '52', 'periodicity-n': '1' }
+        },
+        'fondo_rv:n': {
+            title: 'Ejemplo 7 (Fondo con Renta Vencida)',
+            desc: 'Reunir $50,000 ahorrando $4,000 quincenales al 14.58% semestral.',
+            inputs: { 'f-input': '50,000', 'r-input': '4,000', 'i-input': '14.58%' },
+            selects: { 'periodicity-r': '24', 'periodicity-i': '2' }
+        },
+    };
+
+    function getFieldFriendlyLabel(el) {
+        const row = el.closest('tr');
+        const firstCell = row ? row.querySelector('td:first-child') : null;
+        const label = firstCell ? firstCell.textContent.replace(/[:=]/g, '').trim() : '';
+        if (el.tagName === 'SELECT') {
+            return label ? `la periodicidad de ${label}` : 'una periodicidad';
+        }
+        return label || el.placeholder || 'el campo requerido';
+    }
+
+    function attachCalculatorValidation() {
+        const calcSection = document.getElementById('calculator-section');
+        const calcBtn = document.getElementById('btn-calculate');
+        if (!calcSection || !calcBtn || calcBtn.dataset.validationAttached === '1') return;
+        calcBtn.dataset.validationAttached = '1';
+
+        const inputCard = calcBtn.closest('.data-card');
+        if (!inputCard) return;
+
+        let alertBox = inputCard.querySelector('.calc-validation-alert');
+        if (!alertBox) {
+            alertBox = document.createElement('div');
+            alertBox.className = 'calc-validation-alert';
+            alertBox.setAttribute('role', 'alert');
+            const actionTop = calcBtn.closest('.calc-action-top') || calcBtn.parentElement;
+            actionTop.insertAdjacentElement('afterend', alertBox);
+        }
+
+        const clearErrors = () => {
+            calcSection.querySelectorAll('.calc-field-invalid').forEach((el) => el.classList.remove('calc-field-invalid'));
+            alertBox.classList.remove('show');
+            alertBox.innerHTML = '';
+        };
+
+        calcSection.querySelectorAll('input, select').forEach((el) => {
+            el.addEventListener('input', () => {
+                el.classList.remove('calc-field-invalid');
+                if (!calcSection.querySelector('.calc-field-invalid')) {
+                    alertBox.classList.remove('show');
+                }
+            });
+            el.addEventListener('change', () => {
+                el.classList.remove('calc-field-invalid');
+                if (!calcSection.querySelector('.calc-field-invalid')) {
+                    alertBox.classList.remove('show');
+                }
+            });
+        });
+
+        calcSection.querySelectorAll('.btn-limpiar').forEach((btn) => {
+            btn.addEventListener('click', clearErrors);
+        });
+
+        // Capture phase: valida antes del cálculo para mostrar feedback claro si falta algo
+        calcBtn.addEventListener('click', (e) => {
+            clearErrors();
+            const problems = [];
+            let firstInvalid = null;
+
+            const inputs = Array.from(inputCard.querySelectorAll('input:not([type="hidden"]):not(:disabled)'));
+            const selects = Array.from(inputCard.querySelectorAll('select:not(:disabled)'));
+
+            inputs.forEach((inp) => {
+                const raw = (inp.value || '').trim();
+                const isRate = inp.id === 'i-input' || inp.id === 'd-input' || inp.getAttribute('data-rate-input') === 'true';
+                if (raw === '') {
+                    inp.classList.add('calc-field-invalid');
+                    if (!firstInvalid) firstInvalid = inp;
+                    problems.push(`Ingresa <strong>${escapeSvgText(getFieldFriendlyLabel(inp))}</strong>.`);
+                    return;
+                }
+                if (isRate) {
+                    const parsed = parseRateDetailed(raw, inp.getAttribute('data-rate-mode') || 'auto');
+                    if (!parsed.valid || parsed.rate <= 0) {
+                        inp.classList.add('calc-field-invalid');
+                        if (!firstInvalid) firstInvalid = inp;
+                        problems.push(`<strong>${escapeSvgText(getFieldFriendlyLabel(inp))}</strong> debe ser una tasa válida mayor que 0.`);
+                    }
+                } else {
+                    const num = parseFormattedNumber(raw);
+                    if (!Number.isFinite(num) || num <= 0) {
+                        inp.classList.add('calc-field-invalid');
+                        if (!firstInvalid) firstInvalid = inp;
+                        problems.push(`<strong>${escapeSvgText(getFieldFriendlyLabel(inp))}</strong> debe ser un número mayor que 0.`);
+                    }
+                }
+            });
+
+            selects.forEach((sel) => {
+                if (!sel.value) {
+                    sel.classList.add('calc-field-invalid');
+                    if (!firstInvalid) firstInvalid = sel;
+                    problems.push(`Selecciona <strong>${escapeSvgText(getFieldFriendlyLabel(sel))}</strong>.`);
+                }
+            });
+
+            // Validación financiera específica: cuando existen Monto (M/F) y Capital (C/P), M debe ser > C
+            const mInp = document.getElementById('m-input');
+            const cInp = document.getElementById('c-input');
+            if (problems.length === 0 && mInp && cInp) {
+                const mVal = parseFormattedNumber(mInp.value);
+                const cVal = parseFormattedNumber(cInp.value);
+                if (mVal <= cVal) {
+                    mInp.classList.add('calc-field-invalid');
+                    cInp.classList.add('calc-field-invalid');
+                    firstInvalid = mInp;
+                    problems.push('El <strong>Monto / Valor Futuro</strong> debe ser mayor que el <strong>Capital / Principal</strong>.');
+                }
+            }
+
+            if (problems.length > 0) {
+                e.stopImmediatePropagation();
+                e.preventDefault();
+                alertBox.innerHTML =
+                    '<i class="fas fa-exclamation-circle mt-1" aria-hidden="true"></i>' +
+                    '<div><strong>Revisa los datos antes de calcular:</strong> ' + problems.slice(0, 3).join(' ') + '</div>';
+                alertBox.classList.add('show');
+                if (firstInvalid) firstInvalid.focus();
+            }
+        }, true);
+    }
+
+    function attachExampleLoader() {
+        const calcSection = document.getElementById('calculator-section');
+        if (!calcSection) return;
+        const meta = detectCalculatorMeta();
+        if (!meta) return;
+
+        const key = `${meta.moduleKey}:${meta.target}`;
+        const example = THEME_EXAMPLES[key];
+        if (!example) return;
+
+        const inputCard = calcSection.querySelector('.data-card');
+        if (!inputCard || inputCard.querySelector('.btn-cargar-ejemplo')) return;
+        const titleEl = inputCard.querySelector('.card-title');
+        if (!titleEl) return;
+
+        const titleText = titleEl.textContent.trim();
+        titleEl.classList.add('calc-input-header');
+        titleEl.innerHTML =
+            `<span>${escapeSvgText(titleText)}</span>` +
+            `<button type="button" class="btn-cargar-ejemplo" title="Cargar un ejemplo real de la sección Ejemplos de este tema">` +
+            `<i class="fas fa-lightbulb" aria-hidden="true"></i> Cargar ejemplo</button>`;
+
+        const banner = document.createElement('div');
+        banner.className = 'calc-example-banner';
+        const exHref = MODULE_EXAMPLES_LINK[meta.moduleKey] || '#';
+        banner.innerHTML =
+            `<span><strong>${escapeSvgText(example.title)}:</strong> ${escapeSvgText(example.desc)}</span>` +
+            `<a href="${exHref}">Ver ejemplos <i class="fas fa-arrow-right ms-1" aria-hidden="true"></i></a>`;
+        titleEl.insertAdjacentElement('afterend', banner);
+
+        const loadBtn = titleEl.querySelector('.btn-cargar-ejemplo');
+        loadBtn.addEventListener('click', () => {
+            Object.entries(example.inputs).forEach(([id, val]) => {
+                const el = document.getElementById(id);
+                if (el) {
+                    el.value = val;
+                    el.dispatchEvent(new Event('input', { bubbles: true }));
+                }
+            });
+            Object.entries(example.selects).forEach(([id, val]) => {
+                const el = document.getElementById(id);
+                if (el) {
+                    el.value = val;
+                    el.dispatchEvent(new Event('change', { bubbles: true }));
+                }
+            });
+            banner.classList.add('show');
+            const calcBtn = document.getElementById('btn-calculate');
+            if (calcBtn) calcBtn.click();
+        });
+
+        calcSection.querySelectorAll('.btn-limpiar').forEach((btn) => {
+            btn.addEventListener('click', () => banner.classList.remove('show'));
+        });
+    }
+
     function initCommonCalculators() {
         applyThousandFormatting();
         document.querySelectorAll('#i-input, #d-input, [data-rate-input="true"]').forEach((el) => {
             attachRateHelper(el);
         });
         wrapResponsiveCalculatorTables();
+        attachExampleLoader();
+        attachCalculatorValidation();
         attachTimeDiagram();
         attachEnterToCalculate();
         attachCalculatorNav();

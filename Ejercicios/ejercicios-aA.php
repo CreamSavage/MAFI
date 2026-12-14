@@ -22,68 +22,68 @@ mafi_page_start('Ejercicios: Anualidad Anticipada y Amortización', [
                     <h3>Ejercicio 1.</h3>
                     <p>Obtenga el valor presente de las siguientes series anticipadas:</p>
                     <ul>
-                        <li>a) 11 pagos anuales de $25,930 c/u, a una tasa del 3.54% mensual.</li>
-                        <li>b) 48 depósitos bimestrales de $31,152 c/u, a una tasa del 8.22% bimestral.</li>
-                        <li>c) 7 rentas trimestrales de $189,000 c/u, a una tasa del 7.72% semestral.</li>
-                        <li>d) 15 rentas anuales de $58,990 c/u, a una tasa del 21.40% anual proporcional semanal.</li>
-                        <li>e) 8 ahorros quincenales de $20,000 c/u, a una tasa anual proporcional quincenal del 12.25%.</li>
-                        <li>f) 52 abonos semanales de $2,111 c/u, a una tasa anual proporcional diaria del 43.18%.</li>
+                        <li>a) 11 pagos anuales de \$25,930 c/u, a una tasa del 3.54% mensual.</li>
+                        <li>b) 48 depósitos bimestrales de \$31,152 c/u, a una tasa del 8.22% bimestral.</li>
+                        <li>c) 7 rentas trimestrales de \$189,000 c/u, a una tasa del 7.72% semestral.</li>
+                        <li>d) 15 rentas anuales de \$58,990 c/u, a una tasa del 21.40% anual proporcional semanal.</li>
+                        <li>e) 8 ahorros quincenales de \$20,000 c/u, a una tasa anual proporcional quincenal del 12.25%.</li>
+                        <li>f) 52 abonos semanales de \$2,111 c/u, a una tasa anual proporcional diaria del 43.18%.</li>
                     </ul>
                 </div>
 
                 <div class="definition-block">
                     <h3>Ejercicio 2.</h3>
-                    <p>Determine el precio de contado de un kit de cerca electrificada con accesorios, que se vende en un plan a crédito de 6 pagos mensuales de $3,924 cada uno. Considere una tasa de interés del 23.16% anual proporcional cuatrimestral.</p>
+                    <p>Determine el precio de contado de un kit de cerca electrificada con accesorios, que se vende en un plan a crédito de 6 pagos mensuales de \$3,924 cada uno. Considere una tasa de interés del 23.16% anual proporcional cuatrimestral.</p>
                 </div>
 
                 <div class="definition-block">
                     <h3>Ejercicio 3.</h3>
-                    <p>Un coleccionista de libros clásicos muy antiguos ofrece un lote de 20 ejemplares valuado en $550,000, por el cual recibe las siguientes ofertas: a) pagos mensuales de $60,000 durante un año, el primero a la firma del contrato de compraventa; b) un enganche de $100,000 y 8 pagos bimestrales de $89,000. Determine cuál es la mejor opción si la tasa que rige en el mercado es del 7.13% mensual.</p>
+                    <p>Un coleccionista de libros clásicos muy antiguos ofrece un lote de 20 ejemplares valuado en \$550,000, por el cual recibe las siguientes ofertas: a) pagos mensuales de \$60,000 durante un año, el primero a la firma del contrato de compraventa; b) un enganche de \$100,000 y 8 pagos bimestrales de \$89,000. Determine cuál es la mejor opción si la tasa que rige en el mercado es del 7.13% mensual.</p>
                 </div>
 
                 <div class="definition-block">
                     <h3>Ejercicio 4.</h3>
-                    <p>Una máquina expendedora de comida caliente se ofrece al contado en $70,000. A plazo se ofrece a pagar en dos años con una tasa anual del 25%. Si se da a elegir la periodicidad de los pagos, ¿cuánto tendría que pagarse mensualmente para liquidarla? ¿Y si los pagos fueran quincenales? Considere en ambos casos que no hay enganche, pero se requiere realizar el primer pago de inmediato.</p>
+                    <p>Una máquina expendedora de comida caliente se ofrece al contado en \$70,000. A plazo se ofrece a pagar en dos años con una tasa anual del 25%. Si se da a elegir la periodicidad de los pagos, ¿cuánto tendría que pagarse mensualmente para liquidarla? ¿Y si los pagos fueran quincenales? Considere en ambos casos que no hay enganche, pero se requiere realizar el primer pago de inmediato.</p>
                 </div>
 
                 <div class="definition-block">
                     <h3>Ejercicio 5.</h3>
-                    <p>El gobierno de la CDMX compró equipos para detectar fugas de agua no visibles y repararlas en menos de 24 horas. Si el costo es de $20,000,000 pero le dan la facilidad de pagar a 3 años, determine la cantidad trimestral que deberá liquidar a partir del momento de la compra, si se sabe que le cobrarán una tasa de interés del 15.35% cuatrimestral.</p>
+                    <p>El gobierno de la CDMX compró equipos para detectar fugas de agua no visibles y repararlas en menos de 24 horas. Si el costo es de \$20,000,000 pero le dan la facilidad de pagar a 3 años, determine la cantidad trimestral que deberá liquidar a partir del momento de la compra, si se sabe que le cobrarán una tasa de interés del 15.35% cuatrimestral.</p>
                 </div>
 
                 <div class="definition-block">
                     <h3>Ejercicio 6.</h3>
-                    <p>Una compañía internacional ofrece casas prefabricadas plegables a un precio de contado de $268,750. A crédito se ofrece con pagos mensuales anticipados de $26,000. Si le cargan una tasa de interés anual del 40%, determine el número de pagos que deberá realizar, así como el pago final a realizar en el último periodo.</p>
+                    <p>Una compañía internacional ofrece casas prefabricadas plegables a un precio de contado de \$268,750. A crédito se ofrece con pagos mensuales anticipados de \$26,000. Si le cargan una tasa de interés anual del 40%, determine el número de pagos que deberá realizar, así como el pago final a realizar en el último periodo.</p>
                 </div>
 
                 <div class="definition-block">
                     <h3>Ejercicio 7.</h3>
-                    <p>Un estudiante de la carrera técnica en buceo deportivo desea adquirir una lancha usada para costear sus prácticas profesionales y realizar su mayor anhelo. Para ello requiere solicitar un préstamo por $85,000 a una institución que le cobra una tasa del 42.28% anual. Si puede pagar $550 semanales empezando de inmediato, determine en cuánto tiempo logrará liquidar su adeudo.</p>
+                    <p>Un estudiante de la carrera técnica en buceo deportivo desea adquirir una lancha usada para costear sus prácticas profesionales y realizar su mayor anhelo. Para ello requiere solicitar un préstamo por \$85,000 a una institución que le cobra una tasa del 42.28% anual. Si puede pagar \$550 semanales empezando de inmediato, determine en cuánto tiempo logrará liquidar su adeudo.</p>
                 </div>
 
                 <div class="definition-block">
                     <h3>Ejercicio 8.</h3>
-                    <p>Por un lote de 10,000 vacunas contra el covid 19 valuado en $4,496,000, se conviene en realizar pagos bimestrales iguales de $950,000 durante un año, empezando a pagar desde el día de hoy. Determine la tasa bimestral y su equivalente anual que se cobra en esta operación.</p>
+                    <p>Por un lote de 10,000 vacunas contra el covid 19 valuado en \$4,496,000, se conviene en realizar pagos bimestrales iguales de \$950,000 durante un año, empezando a pagar desde el día de hoy. Determine la tasa bimestral y su equivalente anual que se cobra en esta operación.</p>
                 </div>
 
                 <div class="definition-block">
                     <h3>Ejercicio 9.</h3>
-                    <p>En apoyo a sus grupos de estudiantes de licenciatura de escasos recursos, un profesor de matemáticas financieras solicita una cotización por un paquete de 15 calculadoras. Le informan que de contado se tendrá que pagar $5,000; a crédito se deberán realizar 6 pagos mensuales de $900 cada uno, sin enganche, pero empezando a pagar al momento de la firma del contrato. Determine la tasa de interés mensual y su equivalente anual que se cobra en esta operación.</p>
+                    <p>En apoyo a sus grupos de estudiantes de licenciatura de escasos recursos, un profesor de matemáticas financieras solicita una cotización por un paquete de 15 calculadoras. Le informan que de contado se tendrá que pagar \$5,000; a crédito se deberán realizar 6 pagos mensuales de \$900 cada uno, sin enganche, pero empezando a pagar al momento de la firma del contrato. Determine la tasa de interés mensual y su equivalente anual que se cobra en esta operación.</p>
                 </div>
 
                 <div class="definition-block">
                     <h3>Ejercicio 10.</h3>
-                    <p>Un analista tiene la labor de proponer un plan a crédito para la venta de un plan familiar anual de servicios dentales, cuyo precio de contado se encuentra en $21,895. Si se requiere cobrar una tasa de interés de 1.43% semanal para las ventas a crédito, determine el valor de los pagos mensuales, considerando que deberá empezar a pagar desde el día de la compra. Realice una tabla que muestre la situación.</p>
+                    <p>Un analista tiene la labor de proponer un plan a crédito para la venta de un plan familiar anual de servicios dentales, cuyo precio de contado se encuentra en \$21,895. Si se requiere cobrar una tasa de interés de 1.43% semanal para las ventas a crédito, determine el valor de los pagos mensuales, considerando que deberá empezar a pagar desde el día de la compra. Realice una tabla que muestre la situación.</p>
                 </div>
 
                 <div class="definition-block">
                     <h3>Ejercicio 11.</h3>
-                    <p>Una compañía de autos eléctricos de nueva generación requiere invertir en tecnología de punta. La inversión a realizar es de $31,500,000 y planea pagarlos en 2 años con pagos bimestrales iguales anticipados y una tasa variable. La tasa actual es del 1.25% semanal, y después de un año cambia a 1.73% semanal. Determine el valor de los pagos antes y después del cambio de tasa, y realice la tabla de amortización que muestre la situación.</p>
+                    <p>Una compañía de autos eléctricos de nueva generación requiere invertir en tecnología de punta. La inversión a realizar es de \$31,500,000 y planea pagarlos en 2 años con pagos bimestrales iguales anticipados y una tasa variable. La tasa actual es del 1.25% semanal, y después de un año cambia a 1.73% semanal. Determine el valor de los pagos antes y después del cambio de tasa, y realice la tabla de amortización que muestre la situación.</p>
                 </div>
 
                 <div class="definition-block">
                     <h3>Ejercicio 12.</h3>
-                    <p>Con la finalidad de ampliar una línea de producción, el día de hoy una siderúrgica solicita un préstamo por $7,500,000, con el plan de amortizar el 30% con pagos semestrales anticipados durante 2 años, y el resto durante 3 años más. Si la tasa que se acuerda es del 25.13% anual, determine el valor de los pagos y realice la tabla de amortización.</p>
+                    <p>Con la finalidad de ampliar una línea de producción, el día de hoy una siderúrgica solicita un préstamo por \$7,500,000, con el plan de amortizar el 30% con pagos semestrales anticipados durante 2 años, y el resto durante 3 años más. Si la tasa que se acuerda es del 25.13% anual, determine el valor de los pagos y realice la tabla de amortización.</p>
                 </div>
             </section>
 
@@ -96,43 +96,43 @@ mafi_page_start('Ejercicios: Anualidad Anticipada y Amortización', [
                     <div class="item-respuesta">
                         <span class="num">1. </span>
                         <div class="contenido-respuesta">
-                            a) P = $75,209.21 &nbsp;&nbsp;&nbsp; b) P = $400,879.71 &nbsp;&nbsp;&nbsp; c) P = $1,186,630.47<br>
-                            d) P = $294,303.24 &nbsp;&nbsp;&nbsp; e) P = $157,184.88 &nbsp;&nbsp;&nbsp; f) P = $89,525.98
+                            a) P = \$75,209.21 &nbsp;&nbsp;&nbsp; b) P = \$400,879.71 &nbsp;&nbsp;&nbsp; c) P = \$1,186,630.47<br>
+                            d) P = \$294,303.24 &nbsp;&nbsp;&nbsp; e) P = \$157,184.88 &nbsp;&nbsp;&nbsp; f) P = \$89,525.98
                         </div>
                     </div>
 
                     <div class="item-respuesta">
                         <span class="num">2. </span>
                         <div class="contenido-respuesta">
-                            P = $22,486.09
+                            P = \$22,486.09
                         </div>
                     </div>
 
                     <div class="item-respuesta">
                         <span class="num">3. </span>
                         <div class="contenido-respuesta">
-                            Oferta A: P = $507,021.49 (conviene más) &nbsp;&nbsp;&nbsp; Oferta B: E + P = $502,432.08
+                            Oferta A: P = \$507,021.49 (conviene más) &nbsp;&nbsp;&nbsp; Oferta B: E + P = \$502,432.08
                         </div>
                     </div>
 
                     <div class="item-respuesta">
                         <span class="num">4. </span>
                         <div class="contenido-respuesta">
-                            R<sub>A</sub> = $3,582.34 mensuales &nbsp;&nbsp;&nbsp; RA = $1,799.50 quincenales
+                            R<sub>A</sub> = \$3,582.34 mensuales &nbsp;&nbsp;&nbsp; RA = \$1,799.50 quincenales
                         </div>
                     </div>
 
                     <div class="item-respuesta">
                         <span class="num">5. </span>
                         <div class="contenido-respuesta">
-                            R<sub>A</sub>  = $2,807,956 trimestrales
+                            R<sub>A</sub>  = \$2,807,956 trimestrales
                         </div>
                     </div>
 
                     <div class="item-respuesta">
                         <span class="num">6. </span>
                         <div class="contenido-respuesta">
-                            n = 12 meses; logrará liquidar con 12 pagos mensuales anticipados de $26,000 y un último de $118.43 al inicio del mes 13.
+                            n = 12 meses; logrará liquidar con 12 pagos mensuales anticipados de \$26,000 y un último de \$118.43 al inicio del mes 13.
                         </div>
                     </div>
 
@@ -160,7 +160,7 @@ mafi_page_start('Ejercicios: Anualidad Anticipada y Amortización', [
                     <div class="item-respuesta">
                         <span class="num">10. </span>
                         <div class="contenido-respuesta">
-                            R<sub>A</sub> = $2,502.53 mensuales
+                            R<sub>A</sub> = \$2,502.53 mensuales
                             <p style="margin-top:1rem;"><strong>Tabla de amortización — i = 0.063...% mensual:</strong></p>
                             <div class="table-responsive">
                                 <table class="am-table">
@@ -188,7 +188,7 @@ mafi_page_start('Ejercicios: Anualidad Anticipada y Amortización', [
                     <div class="item-respuesta">
                         <span class="num">11. </span>
                         <div class="contenido-respuesta">
-                            R<sub>A</sub> = $4,433,103.88 bimestrales ; R<sub>A1</sub> = $4,837,551.69 bimestrales
+                            R<sub>A</sub> = \$4,433,103.88 bimestrales ; R<sub>A1</sub> = \$4,837,551.69 bimestrales
                             <p style="margin-top:1rem;"><strong>Tabla de amortización — tasa variable bimestral:</strong></p>
                             <div class="table-responsive">
                                 <table class="am-table">
@@ -216,7 +216,7 @@ mafi_page_start('Ejercicios: Anualidad Anticipada y Amortización', [
                     <div class="item-respuesta">
                         <span class="num">12. </span>
                         <div class="contenido-respuesta">
-                            R<sub>A</sub>  = $1,216,993.98 semestrales ; RA1 = $1,137,058.44 semestrales
+                            R<sub>A</sub>  = \$1,216,993.98 semestrales ; RA1 = \$1,137,058.44 semestrales
                             <div class="table-responsive">
                                 <table class="am-table">
                                     <thead><tr><th>n</th><th>Saldo inicial SI</th><th>Pago RA</th><th>Saldo parcial Sp</th><th>Interés I</th><th>Amortización Am</th><th>Saldo Final SF</th></tr></thead>

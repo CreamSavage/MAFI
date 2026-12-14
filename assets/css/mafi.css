@@ -4197,3 +4197,265 @@ mjx-container[display="true"] {
         word-break: break-word;
     }
 }
+
+/* ==========================================================================
+   Diagrama de Tiempo Financiero (SVG interactivo arriba de Fórmula)
+   ========================================================================== */
+:root {
+    --tl-axis: #334155;
+    --tl-tick: #475569;
+    --tl-label: #1e293b;
+    --tl-in: #002B7A;
+    --tl-in-bg: #e8f0fe;
+    --tl-in-border: #1e4ea8;
+    --tl-out: #0f766e;
+    --tl-out-bg: #e6f7f5;
+    --tl-out-border: #14968c;
+    --tl-rate-bg: #f1f5f9;
+    --tl-rate-border: #94a3b8;
+    --tl-rate-txt: #1e293b;
+    --tl-target: #b78d2d;
+    --tl-target-bg: #fef7e0;
+    --tl-target-border: #c59b27;
+    --tl-target-txt: #7c5806;
+    --tl-ellipsis-bg: #ffffff;
+}
+
+[data-theme="oscuro"] {
+    --tl-axis: #94a3b8;
+    --tl-tick: #cbd5e1;
+    --tl-label: #e2e8f0;
+    --tl-in: #60a5fa;
+    --tl-in-bg: rgba(59, 130, 246, 0.18);
+    --tl-in-border: #60a5fa;
+    --tl-out: #34d399;
+    --tl-out-bg: rgba(16, 185, 129, 0.16);
+    --tl-out-border: #34d399;
+    --tl-rate-bg: rgba(148, 163, 184, 0.14);
+    --tl-rate-border: #64748b;
+    --tl-rate-txt: #e2e8f0;
+    --tl-target: #f3c867;
+    --tl-target-bg: rgba(243, 200, 103, 0.18);
+    --tl-target-border: #f3c867;
+    --tl-target-txt: #fde68a;
+    --tl-ellipsis-bg: #132238;
+}
+
+.mafi-timeline-card {
+    overflow: hidden;
+}
+
+.mafi-timeline-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+}
+
+.mafi-timeline-badge {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+    background: var(--tl-in-bg);
+    color: var(--tl-in);
+    border: 1px solid var(--tl-in-border);
+    white-space: nowrap;
+}
+
+.mafi-timeline-svg-wrap {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 0.15rem 0;
+}
+
+.mafi-timeline-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    min-width: 310px;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+.mafi-timeline-svg .tl-axis {
+    stroke: var(--tl-axis);
+    stroke-width: 2.2;
+}
+.mafi-timeline-svg .tl-axis-head {
+    fill: var(--tl-axis);
+}
+.mafi-timeline-svg .tl-axis-unit {
+    fill: var(--tl-axis);
+    font-size: 12px;
+    font-weight: 700;
+    font-style: italic;
+}
+.mafi-timeline-svg .tl-tick {
+    stroke: var(--tl-tick);
+    stroke-width: 1.8;
+}
+.mafi-timeline-svg .tl-tick-target {
+    stroke: var(--tl-target);
+    stroke-width: 2.4;
+}
+.mafi-timeline-svg .tl-dot {
+    fill: var(--tl-in);
+}
+.mafi-timeline-svg .tl-dot-target {
+    fill: var(--tl-target);
+}
+.mafi-timeline-svg .tl-tick-lbl {
+    fill: var(--tl-label);
+    font-size: 11.5px;
+    font-weight: 600;
+}
+.mafi-timeline-svg .tl-ellipsis-bg {
+    fill: var(--tl-ellipsis-bg);
+}
+.mafi-timeline-svg .tl-ellipsis-txt {
+    fill: var(--tl-tick);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.mafi-timeline-svg .tl-vec-in {
+    stroke: var(--tl-in);
+    stroke-width: 2.5;
+}
+.mafi-timeline-svg .tl-in-head {
+    fill: var(--tl-in);
+}
+.mafi-timeline-svg .tl-vec-out {
+    stroke: var(--tl-out);
+    stroke-width: 2.3;
+}
+.mafi-timeline-svg .tl-out-head {
+    fill: var(--tl-out);
+}
+.mafi-timeline-svg .tl-vec-target {
+    stroke: var(--tl-target);
+    stroke-width: 2.8;
+    stroke-dasharray: 4 2.5;
+}
+.mafi-timeline-svg .tl-target-head {
+    fill: var(--tl-target);
+}
+
+.mafi-timeline-svg .tl-arc {
+    stroke: var(--tl-in);
+    stroke-width: 1.8;
+    stroke-dasharray: 5 3.5;
+}
+.mafi-timeline-svg .tl-arc-target {
+    stroke: var(--tl-target);
+    stroke-width: 2.2;
+    stroke-dasharray: 5 3.5;
+}
+
+.mafi-timeline-svg .tl-bracket {
+    stroke: var(--tl-out);
+    stroke-width: 1.6;
+}
+.mafi-timeline-svg .tl-bracket-target {
+    stroke: var(--tl-target);
+    stroke-width: 1.9;
+}
+
+.mafi-timeline-svg .tl-rent-lbl {
+    fill: var(--tl-out);
+    font-size: 11px;
+    font-weight: 700;
+}
+.mafi-timeline-svg .tl-rent-lbl-target {
+    fill: var(--tl-target);
+    font-size: 11.5px;
+    font-weight: 800;
+}
+
+.mafi-timeline-svg .tl-pill-in {
+    fill: var(--tl-in-bg);
+    stroke: var(--tl-in-border);
+    stroke-width: 1.2;
+}
+.mafi-timeline-svg .tl-pill-in-txt {
+    fill: var(--tl-in);
+    font-size: 11.5px;
+    font-weight: 700;
+}
+
+.mafi-timeline-svg .tl-pill-out {
+    fill: var(--tl-out-bg);
+    stroke: var(--tl-out-border);
+    stroke-width: 1.2;
+}
+.mafi-timeline-svg .tl-pill-out-txt {
+    fill: var(--tl-out);
+    font-size: 11.5px;
+    font-weight: 700;
+}
+
+.mafi-timeline-svg .tl-pill-rate {
+    fill: var(--tl-rate-bg);
+    stroke: var(--tl-rate-border);
+    stroke-width: 1.1;
+}
+.mafi-timeline-svg .tl-pill-rate-txt {
+    fill: var(--tl-rate-txt);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.mafi-timeline-svg .tl-pill-target {
+    fill: var(--tl-target-bg);
+    stroke: var(--tl-target-border);
+    stroke-width: 1.5;
+}
+.mafi-timeline-svg .tl-pill-target-txt {
+    fill: var(--tl-target-txt);
+    font-size: 11.5px;
+    font-weight: 800;
+}
+
+.mafi-timeline-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.4rem 0.9rem;
+    margin-top: 0.45rem;
+    padding-top: 0.5rem;
+    border-top: 1px dashed var(--borde-color, rgba(0, 43, 122, 0.14));
+    font-size: 0.78rem;
+    color: var(--texto-secundario, #475569);
+}
+
+.tl-meta-legend {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+}
+
+.tl-legend-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    vertical-align: middle;
+}
+.tl-dot-in { background: var(--tl-in); }
+.tl-dot-out { background: var(--tl-out); }
+.tl-dot-target { background: var(--tl-target); }
+
+@media (max-width: 576px) {
+    .mafi-timeline-badge {
+        font-size: 0.68rem;
+        padding: 0.16rem 0.5rem;
+    }
+    .mafi-timeline-meta {
+        font-size: 0.72rem;
+    }
+}

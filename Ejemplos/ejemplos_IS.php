@@ -56,8 +56,8 @@ mafi_page_start('Ejemplos: Interés Simple', [
                 <h2>Ejemplo 5: Plazo</h2>
                 <div class="example-block"><h3>Planteamiento</h3><p>Un estudiante necesita saber cuánto tiempo deberá mantener una inversión de \$17,500 efectuada el día de hoy, para poder retirar \$19,670; considere que el banco le paga una tasa de $I_s$, del 3.1% cuatrimestral. Ofrezca una solución al problema. </p></div>
                 <div class="example-block"><h3>Datos</h3><div class="variable-grid"><span>$P = 17,500$</span><span>$F = 19,670$</span><span>$i_s = 3.1\% \text{ cuatrimestral } (0.031)$</span><span>$n = ? \text{ cuatrimestres}$</span></div></div>
-                <div class="example-block"><h3>Solución</h3><div class="formula-display">$$ \begin{aligned} n &= \frac{\frac{F}{P} - 1}{i_s} = \frac{\frac{19,670}{17,500} - 1}{0.031} = \frac{0.124}{0.031} = 4.29 \end{aligned} $$</div><p style="font-style: italic; font-size: 1em; color: #555;">Observe que la periodicidad de la tasa determina la del plazo, y viceversa.</p></div>
-                <div class="example-block"><h3>Comprobación</h3><div class="formula-display">$$ \begin{aligned} I = 17,500 * 4 * 0.031 = 2,170 \text{en 4 cuatrimestres} \\ F = 17,500 + 2,170 = 19,670 \end{aligned} $$</div></div>
+                <div class="example-block"><h3>Solución</h3><div class="formula-display">$$ \begin{aligned} n &= \frac{\frac{F}{P} - 1}{i_s} = \frac{\frac{19,670}{17,500} - 1}{0.031} = \frac{0.124}{0.031} = 4 \text{ cuatrimestres} \end{aligned} $$</div><p style="font-style: italic; font-size: 1em; color: #555;">Observe que la periodicidad de la tasa determina la del plazo, y viceversa.</p></div>
+                <div class="example-block"><h3>Comprobación</h3><div class="formula-display">$$ \begin{aligned} I = 17,500 * 4 * 0.031 = 2,170 \text{ en 4 cuatrimestres} \\ F = 17,500 + 2,170 = 19,670 \end{aligned} $$</div></div>
             </section>
             <div class="section-divider"></div>
 

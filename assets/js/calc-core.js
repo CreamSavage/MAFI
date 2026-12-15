@@ -1642,9 +1642,9 @@
         },
         'interes_simple:i': {
             title: 'Ejemplo 7 (Interés Simple)',
-            desc: 'Celular de $1,500 de contado o pago único de $1,615.20 a 3 meses (tasa anual).',
+            desc: 'Celular de $1,500 de contado o pago único de $1,615.20 a 3 meses (tasa mensual).',
             inputs: { 'm-input': '1,615.20', 'c-input': '1,500', 'n-input': '3' },
-            selects: { 'periodicity-i': '1', 'periodicity-n': '12' }
+            selects: { 'periodicity-i': '12', 'periodicity-n': '12' }
         },
         'interes_simple:n': {
             title: 'Ejemplo 5 (Interés Simple)',
@@ -1690,9 +1690,9 @@
         },
         'descuento:d': {
             title: 'Ejemplo 8 (Descuento Bancario)',
-            desc: 'Documento nominal de $44,520 por el que se recibieron $27,491.10, 9 meses antes.',
+            desc: 'Documento nominal de $44,520 por el que se recibieron $27,491.10, 9 meses antes (tasa mensual).',
             inputs: { 'm-input': '44,520', 'c-input': '27,491.10', 'n-input': '9' },
-            selects: { 'periodicity-d': '1', 'periodicity-n': '12' }
+            selects: { 'periodicity-d': '12', 'periodicity-n': '12' }
         },
         'descuento:n': {
             title: 'Ejemplo 6 (Descuento Bancario)',
@@ -1707,7 +1707,7 @@
             selects: { 'periodicity-ra': '12', 'periodicity-n': '12', 'periodicity-i': '12' }
         },
         'amort_ra:Ra': {
-            title: 'Ejemplo 2 (Amortización con Renta Anticipada)',
+            title: 'Ejemplo 12 (Amortización con Renta Anticipada)',
             desc: 'Crédito de plóter ($31,500) a 8 meses con pagos anticipados al 1.35% mensual.',
             inputs: { 'p-input': '31,500', 'n-input': '8', 'i-input': '1.35%' },
             selects: { 'periodicity-ra': '12', 'periodicity-n': '12', 'periodicity-i': '12' }
@@ -1731,22 +1731,22 @@
             selects: { 'periodicity-rv': '3', 'periodicity-n': '1', 'periodicity-i': '1' }
         },
         'amort_rv:Rv': {
-            title: 'Ejemplo 7 (Amortización con Renta Vencida)',
-            desc: 'Préstamo de $150,000 a 5 años con pagos semestrales vencidos al 25% anual.',
-            inputs: { 'p-input': '150,000', 'n-input': '5', 'i-input': '25%' },
-            selects: { 'periodicity-rv': '2', 'periodicity-n': '1', 'periodicity-i': '1' }
+            title: 'Comprobación Ejemplo 1 (Amortización con Renta Vencida)',
+            desc: 'Préstamo de $215,785.99 a 2 años al 15% anual con pagos cuatrimestrales vencidos.',
+            inputs: { 'p-input': '215,785.99', 'n-input': '2', 'i-input': '15%' },
+            selects: { 'periodicity-rv': '3', 'periodicity-n': '1', 'periodicity-i': '1' }
         },
         'amort_rv:i': {
-            title: 'Basado en Ejemplo 1 (Amortización con Renta Vencida)',
-            desc: 'Préstamo de $215,000 con pagos cuatrimestrales vencidos de $42,200 durante 2 años.',
-            inputs: { 'p-input': '215,000', 'rv-input': '42,200', 'n-input': '2' },
+            title: 'Comprobación Ejemplo 1 (Amortización con Renta Vencida)',
+            desc: 'Préstamo de $215,785.99 con pagos cuatrimestrales vencidos de $42,200 durante 2 años.',
+            inputs: { 'p-input': '215,785.99', 'rv-input': '42,200', 'n-input': '2' },
             selects: { 'periodicity-rv': '3', 'periodicity-n': '1' }
         },
         'amort_rv:n': {
-            title: 'Ejemplo 4 (Amortización con Renta Vencida)',
-            desc: 'Tablet de $4,950 a crédito con pagos mensuales vencidos de $350 al 3% mensual.',
-            inputs: { 'p-input': '4,950', 'rv-input': '350', 'i-input': '3%' },
-            selects: { 'periodicity-rv': '12', 'periodicity-i': '12' }
+            title: 'Comprobación Ejemplo 1 (Amortización con Renta Vencida)',
+            desc: 'Préstamo de $215,785.99 con pagos cuatrimestrales vencidos de $42,200 al 15% anual.',
+            inputs: { 'p-input': '215,785.99', 'rv-input': '42,200', 'i-input': '15%' },
+            selects: { 'periodicity-rv': '3', 'periodicity-i': '1' }
         },
         'fondo_ra:F': {
             title: 'Ejemplo 2 (Fondo con Renta Anticipada)',
@@ -1756,21 +1756,21 @@
         },
         'fondo_ra:Ra': {
             title: 'Ejemplo 3 (Fondo con Renta Anticipada)',
-            desc: 'Reunir $7,550,000 en 6 años con depósitos cuatrimestrales anticipados al 7.75% semestral.',
-            inputs: { 'f-input': '7,550,000', 'n-input': '6', 'i-input': '7.75%' },
+            desc: 'Reunir $7,555,211.03 en 6 años con depósitos cuatrimestrales anticipados al 7.75% semestral.',
+            inputs: { 'f-input': '7,555,211.03', 'n-input': '6', 'i-input': '7.75%' },
             selects: { 'periodicity-ra': '3', 'periodicity-n': '1', 'periodicity-i': '2' }
         },
         'fondo_ra:i': {
-            title: 'Basado en Ejemplo 2 (Fondo con Renta Anticipada)',
-            desc: 'Fondo de $7,553,240 con depósitos semestrales anticipados de $375,000 por 6 años.',
-            inputs: { 'f-input': '7,553,240', 'ra-input': '375,000', 'n-input': '6' },
+            title: 'Comprobación Ejemplo 2 (Fondo con Renta Anticipada)',
+            desc: 'Fondo de $7,555,211.03 con depósitos semestrales anticipados de $375,000 por 6 años.',
+            inputs: { 'f-input': '7,555,211.03', 'ra-input': '375,000', 'n-input': '6' },
             selects: { 'periodicity-ra': '2', 'periodicity-n': '1' }
         },
         'fondo_ra:n': {
-            title: 'Ejemplo 5 (Fondo con Renta Anticipada)',
-            desc: 'Meta de $300,000 con aportes quincenales anticipados de $13,000 al 1.0417% quincenal.',
-            inputs: { 'f-input': '300,000', 'ra-input': '13,000', 'i-input': '1.0417%' },
-            selects: { 'periodicity-ra': '24', 'periodicity-i': '24' }
+            title: 'Comprobación Ejemplo 2 (Fondo con Renta Anticipada)',
+            desc: 'Meta de $7,555,211.03 con depósitos semestrales anticipados de $375,000 al 7.75% semestral.',
+            inputs: { 'f-input': '7,555,211.03', 'ra-input': '375,000', 'i-input': '7.75%' },
+            selects: { 'periodicity-ra': '2', 'periodicity-i': '2' }
         },
         'fondo_rv:F': {
             title: 'Ejemplo 9 (Fondo con Renta Vencida)',

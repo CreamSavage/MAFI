@@ -596,7 +596,8 @@
             return;
         }
 
-        const n_int = ceilN ? Math.ceil(n) : Math.round(n);
+        const n_int = ceilN ? resolvePeriodCount(n) : Math.round(n);
+        const isFractional = ceilN && Math.abs(n - Math.round(n)) >= 1e-5;
         const interesPorPeriodo = C * i;
         let saldoInicial = C;
         const rows = [];
@@ -604,9 +605,8 @@
         const loopLimit = Math.min(n_int, maxRows);
 
         for (let t = 1; t <= loopLimit; t++) {
-            const interes = ceilN
-                ? interesPorPeriodo * ((t === n_int && n % 1 !== 0) ? n : t)
-                : interesPorPeriodo;
+            const frac = (isFractional && t === n_int) ? (n - Math.floor(n)) : 1;
+            const interes = interesPorPeriodo * frac;
             const saldoFinal = saldoInicial + interes;
             rows.push(`<tr><td>${SAFE_CURRENCY_FORMATTER.format(saldoInicial)}</td><td>${SAFE_CURRENCY_FORMATTER.format(interes)}</td><td>${SAFE_CURRENCY_FORMATTER.format(saldoFinal)}</td></tr>`);
             saldoInicial = saldoFinal;
@@ -616,15 +616,18 @@
         simulationBody.innerHTML = rows.join('');
     }
 
-    function renderCompoundSimulationTable({ C, n, i, ceilN = false }) {
+    function renderCompoundSimulationTable({ C, n, i, m, ceilN = false }) {
         const simulationBody = document.getElementById('simulation-body');
         if (!simulationBody) return;
+        updateRateBanner(i, m, { decimals: 4, valid: !!C });
+
         if (!C || !i || !n || isNaN(n)) {
-            simulationBody.innerHTML = '';
+            simulationBody.innerHTML = '<tr><td colspan="3">Ingrese datos válidos para generar la tabla</td></tr>';
             return;
         }
 
-        const n_int = ceilN ? Math.ceil(n) : Math.round(n);
+        const n_int = ceilN ? resolvePeriodCount(n) : Math.round(n);
+        const isFractional = ceilN && Math.abs(n - Math.round(n)) >= 1e-5;
         let saldoInicial = C;
         const rows = [];
         const maxRows = MAX_TABLE_ROWS;
@@ -632,7 +635,7 @@
 
         for (let t = 1; t <= loopLimit; t++) {
             let current_i = i;
-            if (ceilN && t === n_int && n % 1 !== 0) {
+            if (isFractional && t === n_int) {
                 const partial_n = n - Math.floor(n);
                 current_i = Math.pow(1 + i, partial_n) - 1;
             }

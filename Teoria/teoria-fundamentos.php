@@ -218,14 +218,14 @@ mafi_page_start('Teoría: Fundamentos de Matemáticas Financieras', [
             <div class="definition-block">
                 <h3 id="comparacion-razon">Comparación, Razón matemática, Tanto por uno y Tanto por ciento</h3>
                 <p><strong>Comparación:</strong> En el mundo de los negocios y las finanzas es indispensable desear obtener el máximo rendimiento o utilidad, o el menor costo o pérdida posible. Por ello, desde tiempos inmemoriales se han realizado comparaciones de la riqueza propia en relación con la ajena. Existen varias formas de expresar lo mismo. La forma más simple de comparación es la razón matemática, de la cual se obtiene el tanto por uno.</p>
-                <p><strong>Razón matemática y tanto por uno:</strong> La forma más simple de comparar dos cantidades atiende a la interpretación de cada situación o problema dado. En la expresión: "tengo el doble de dinero que tú", se puede interpretar como "tengo \$2 por cada \$1 tuyo". El término "por cada uno" le da el carácter unitario. La forma de relacionar estos valores se conoce como razón matemática, la cual resulta en una cifra definida como tanto por uno.</p>
+                <p><strong>Razón matemática y tanto por uno:</strong> La forma más simple de comparar dos cantidades atiende a la interpretación de cada situación o problema dado. En la expresión: "tengo el doble de dinero que tú", se puede interpretar como "tengo $2 por cada $1 tuyo". El término "por cada uno" le da el carácter unitario. La forma de relacionar estos valores se conoce como razón matemática, la cual resulta en una cifra definida como tanto por uno.</p>
                 <p>La razón matemática se define como la comparación entre 2 números, mediante su cociente:</p>
                 <p>\[ \text{Razón} = \frac{\text{Numerador}}{\text{Denominador}} = \frac{\text{Número comparado}}{\text{Número por comparar}} = \text{Tanto por uno} \]</p>
                 <p>En nuestro ejemplo: \( \frac{2}{1} = 2 =\) tanto por uno.</p>
                 <p>Aunque también se puede expresar como 2:1 (se lee razón de 2 a 1), se adopta en este libro la expresión de división como fracción, que se permite relacionar con operadores de suma, resta, producto, potencia, etc.</p>
                 <p>El resultado o cociente 2 representa el tanto por uno, y en este caso significa el doble, ya que se comparó 2 respecto de 1. La expresión <em>"respecto de"</em> es fundamental, ya que nos indica qué se compara en relación con qué.</p>
-                <p>Aunque las cantidades del ejemplo son muy simples, el concepto es general, y también se puede decir que tengo el doble cuando se compara \$54,826 con respecto a \$27,413, ya que \( \frac{54,826}{27,413} = 2 \).</p>
-                <p>La proposición inicial se puede reexpresar sin incurrir en error, como sigue: "Tienes la mitad de dinero que yo". En este caso cambia el sentido de la comparación, quedando supeditada la interpretación del dinero ajeno respecto al propio, es decir "Por cada \$1 que tienes, yo tengo \$2"; en este caso la razón será:</p>
+                <p>Aunque las cantidades del ejemplo son muy simples, el concepto es general, y también se puede decir que tengo el doble cuando se compara $54,826 con respecto a $27,413, ya que \( \frac{54,826}{27,413} = 2 \).</p>
+                <p>La proposición inicial se puede reexpresar sin incurrir en error, como sigue: "Tienes la mitad de dinero que yo". En este caso cambia el sentido de la comparación, quedando supeditada la interpretación del dinero ajeno respecto al propio, es decir "Por cada $1 que tienes, yo tengo $2"; en este caso la razón será:</p>
                 <p>\[ \frac{\text{Número comparado}}{\text{Número por comparar}} = \frac{1}{2} \]</p>
                 <p>Resultado que debe interpretarse como un medio o la mitad.</p>
                 <p>En general podemos decir que una razón también se puede expresar como: ¿Qué representa el numerador respecto del denominador?</p>
@@ -338,18 +338,18 @@ mafi_page_start('Teoría: Fundamentos de Matemáticas Financieras', [
     </ul>
     <p>Analicemos el concepto en el primer ejemplo: La tasa de interés al 6% anual. Resulta de la razón del interés respecto a la inversión:</p>
     <p>\[ \text{Tasa de interés} = \frac{\text{Interés ganado}}{\text{Inversión inicial}} = \frac{6}{100} = 0.06\ \text{o}\ 6\% \]</p>
-    <p>Esto se interpreta que por cada \$100 que se inviertan nos pagarán \$6 de interés, es decir 6% anual, tal como se ilustra en la siguiente tabla de proporcionalidad.</p>
+    <p>Esto se interpreta que por cada $100 que se inviertan nos pagarán $6 de interés, es decir 6% anual, tal como se ilustra en la siguiente tabla de proporcionalidad.</p>
     <table class="info-table">
         <thead>
             <tr><th>Inversión inicial</th><th>Interés anual</th><th>Razón interés a inversión</th><th>Tanto por uno</th><th>Tasa expresada en %</th><th>Interpretación</th></tr>
         </thead>
         <tbody>
-            <tr><td>\$100</td><td>\$6</td><td>6/100</td><td>0.06</td><td>6%</td><td>\$6 por cada \$100</td></tr>
-            <tr><td>\$200</td><td>\$12</td><td>12/200</td><td>0.06</td><td>6%</td><td>El doble de inversión, el doble de interés</td></tr>
-            <tr><td>\$1,000</td><td>\$60</td><td>60/1,000</td><td>0.06</td><td>6%</td><td>Diez veces la inversión, diez veces el interés</td></tr>
-            <tr><td>\$50</td><td>\$3</td><td>3/50</td><td>0.06</td><td>6%</td><td>La mitad de la inversión, la mitad del interés</td></tr>
-            <tr><td>\$10</td><td>\$0.6</td><td>0.6/10</td><td>0.06</td><td>6%</td><td>La décima parte de la inversión, la décima parte del interés</td></tr>
-            <tr><td>\$1,360</td><td>x</td><td>x/1,360</td><td>0.06</td><td>6%</td><td>Determine el interés</td></tr>
+            <tr><td>$100</td><td>$6</td><td>6/100</td><td>0.06</td><td>6%</td><td>$6 por cada $100</td></tr>
+            <tr><td>$200</td><td>$12</td><td>12/200</td><td>0.06</td><td>6%</td><td>El doble de inversión, el doble de interés</td></tr>
+            <tr><td>$1,000</td><td>$60</td><td>60/1,000</td><td>0.06</td><td>6%</td><td>Diez veces la inversión, diez veces el interés</td></tr>
+            <tr><td>$50</td><td>$3</td><td>3/50</td><td>0.06</td><td>6%</td><td>La mitad de la inversión, la mitad del interés</td></tr>
+            <tr><td>$10</td><td>$0.6</td><td>0.6/10</td><td>0.06</td><td>6%</td><td>La décima parte de la inversión, la décima parte del interés</td></tr>
+            <tr><td>$1,360</td><td>x</td><td>x/1,360</td><td>0.06</td><td>6%</td><td>Determine el interés</td></tr>
         </tbody>
     </table>
     <p>Para dar solución al último ejemplo de la tabla, se explicará el concepto matemático de proporción, la cual era empleada y conocida antiguamente como regla de tres.</p>
@@ -364,7 +364,7 @@ mafi_page_start('Teoría: Fundamentos de Matemáticas Financieras', [
     <p>\[ \frac{x}{1,360} = \frac{3}{50} \]</p>
     <p>Despejar \( x \) equivale a la aplicación de la regla de 3, quedando:</p>
     <p>\[ x = \left( \frac{3}{50} \right) \cdot (1,360) = \frac{(1,360)(3)}{50} = 81.6 \]</p>
-    <p>Comprobar e interpretar este resultado es sencillo si tomamos en cuenta que los \$1,360 son la suma de los 5 primeros renglones de la columna inversión inicial de la tabla anterior:<br>
+    <p>Comprobar e interpretar este resultado es sencillo si tomamos en cuenta que los $1,360 son la suma de los 5 primeros renglones de la columna inversión inicial de la tabla anterior:<br>
     \(100 + 200 + 1,000 + 50 + 10 = 1,360\); asimismo el interés, resulta de la suma de los 5 primeros renglones de la columna interés anual:<br>
     \(6 + 12 + 60 + 3 + 0.6 = 81.6\).</p>
 </div>

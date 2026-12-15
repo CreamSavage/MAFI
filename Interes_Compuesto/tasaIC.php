@@ -114,9 +114,12 @@ mafi_page_start('Interés Compuesto - Tasa (i)', [
             </div>
         </div>
 
-<div id="simulation-section">
+        <div id="simulation-section">
             <div class="header-box">
                 <h1>CUADRO DE SIMULACIÓN</h1>
+            </div>
+            <div id="rate-info" class="rate-info-box">
+                <strong>Tasa i = </strong> <span id="display-rate">-</span> % <span id="display-rate-period">-</span>
             </div>
             <div id="simulation-container" class="calc-table-scroll">
                 <table class="data-table" id="simulation-table">
@@ -208,8 +211,8 @@ const formatter = MAFICalc.currencyFormatter;
         
 
         function generateSimulationTable() {
-            const { C, n_original, i_base } = currentCalculations;
-            MAFICalc.renderCompoundSimulationTable({ C, n: n_original, i: i_base, ceilN: true });
+            const { C, n_original, i_base, m_n } = currentCalculations;
+            MAFICalc.renderCompoundSimulationTable({ C, n: n_original, i: i_base, m: m_n, ceilN: true });
         }
 
         function limpiarFormulario(partial = false) {

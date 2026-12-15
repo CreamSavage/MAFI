@@ -20,7 +20,7 @@ mafi_page_start('Teoría: Progresiones Aritméticas y Geométricas', [
             
             <h3 id="introduccion">Introducción Progresiones</h3>
             <p>El tema de progresiones ilustra el comportamiento aritmético o lineal, y el comportamiento geométrico o exponencial, mismos que se equiparan al comportamiento del interés simple y el interés compuesto, base de la materia financiera.</p>
-            <p>Como idea intuitiva de la aplicación de las progresiones en la práctica, trate de determinar, qué opción le conviene más a un empleado que le ofrecen un sueldo mensual inicial de \$5,000, con la opción 1) de aumentarle \$150 mensuales, o la opción 2) de aumentarle el 2.7% mensual. Determine cuál opción le conviene en un año, y cuál dentro de 5 años.</p>
+            <p>Como idea intuitiva de la aplicación de las progresiones en la práctica, trate de determinar, qué opción le conviene más a un empleado que le ofrecen un sueldo mensual inicial de $5,000, con la opción 1) de aumentarle $150 mensuales, o la opción 2) de aumentarle el 2.7% mensual. Determine cuál opción le conviene en un año, y cuál dentro de 5 años.</p>
             
             <h3 id="definicion">Definición progresión</h3>
             <p>Es una sucesión de números llamados términos, ordenados de forma cardinal, denotados por una literal y un subíndice, el cual indica la posición o lugar que guarda en la serie. Las puede haber finitas o infinitas.</p>

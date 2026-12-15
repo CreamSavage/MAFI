@@ -177,14 +177,15 @@ const formatter = MAFICalc.currencyFormatter;
             
             currentCalculations = { C, M, i_original, n_final, m_i, m_n_target, i_conv };
 
-            document.getElementById('n-result').textContent = isNaN(n_final) ? "Error" : Math.ceil(n_final);
+            const n_display = isNaN(n_final) ? null : MAFICalc.resolvePeriodCount(n_final);
+            document.getElementById('n-result').textContent = n_display === null ? "Error" : n_display;
             document.getElementById('i-converted').textContent = (i_conv * 100).toFixed(4) + '%';
             document.getElementById('i-period-text').textContent = periodicityText[m_n_target];
             document.getElementById('n-converted').textContent = isNaN(n_final) ? '-' : MAFICalc.formatPeriodResult(n_final);
             document.getElementById('n-period-text').textContent = periodicityTextPlural[m_n_target] || periodicityText[m_n_target];
 
             document.getElementById('sustitucion_linea1').textContent = `n = ((${formatter.format(M)} / ${formatter.format(C)}) - 1) / ${i_conv}`;
-            document.getElementById('sustitucion_linea2').textContent = isNaN(n_final) ? "Error" : `n = ${Math.ceil(n_final)} ${periodicityTextPlural[m_n_target].toLowerCase()}`;
+            document.getElementById('sustitucion_linea2').textContent = n_display === null ? "Error" : `n = ${n_display} ${periodicityTextPlural[m_n_target].toLowerCase()}`;
             populateConversionsPage();
         }
 
@@ -211,7 +212,7 @@ const formatter = MAFICalc.currencyFormatter;
 
             document.getElementById('breakdown-step1').textContent = `M / C = ${formatter.format(M)} / ${formatter.format(C)} = ${step1_result.toFixed(4)}`;
             document.getElementById('breakdown-step2').textContent = `${step1_result.toFixed(4)} - 1 = ${step2_result.toFixed(4)}`;
-            document.getElementById('breakdown-step3').textContent = `${step2_result.toFixed(4)} / ${i_conv.toFixed(4)} = ${isNaN(step3_result) ? 'Error' : Math.ceil(step3_result)}`;
+            document.getElementById('breakdown-step3').textContent = `${step2_result.toFixed(4)} / ${i_conv.toFixed(4)} = ${isNaN(step3_result) ? 'Error' : MAFICalc.resolvePeriodCount(step3_result)}`;
         }
 
         function limpiarFormulario(partial = false) {

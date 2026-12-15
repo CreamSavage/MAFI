@@ -387,7 +387,7 @@ const periodicityMap = MAFICalc.PERIODICITY_SINGULAR;
                 return;
             }
             
-            const n_int = Math.ceil(n_conv);
+            const n_int = MAFICalc.resolvePeriodCount(n_conv);
             let saldoAnterior = P;
             const rows = [];
 

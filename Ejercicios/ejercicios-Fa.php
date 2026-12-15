@@ -117,7 +117,7 @@ mafi_page_start('Ejercicios: Fondo de Amortización (Renta Anticipada)', [
                         <p><strong>9.</strong> $n$= 7 meses, 9 días;	logrará reunirlos con 14 depósitos quincenales anticipados de \$5,000 y un último de \$3,255.61 al inicio de la quincena 15 </p>
                         <p><strong>10.</strong> $i$= 3.08% mensual 		$i$= 43.86% anual </p>
                         <p><strong>11.</strong> $i$= 1.29% quincenal  		$i$= 35.87% anual </p>
-                        <p><strong>12.</strong> $F$= \$73,869,191.59; 	$F_10$= \$35,334,850.58 <br>
+                        <p><strong>12.</strong> $F$= \$73,869,191.59; 	$F_{10}$= \$35,334,850.58 <br>
                         <div class="table-responsive"><table style="width: 100%; border-collapse: collapse; margin-top: 15px; font-family: Arial, sans-serif; font-size: 0.9em; text-align: right;"><thead><tr style="border-bottom: 2px solid #333; background-color: #f8f9fa;">
                 <th style="padding: 8px; text-align: center;">Plazo (n)</th><th style="padding: 8px;">Saldo inicial (SI)</th><th style="padding: 8px;">Ahorro Anticipado (R<sub>A</sub>)</th><th style="padding: 8px;">Saldo Parcial (Sp = SI + R<sub>A</sub>)</th><th style="padding: 8px;">Interés (I = Sp * i)</th><th style="padding: 8px;">Agregado al fondo (AF = I + R<sub>A</sub>)</th><th style="padding: 8px;">Saldo Final (SF = SI + AF)</th></tr></thead>
         <tbody><tr><td style="padding: 5px; text-align: center;">1</td><td>0.00</td><td>1,850,000.00</td><td>1,850,000.00</td><td>212,750.00</td><td>2,062,750.00</td><td>2,062,750.00</td></tr>

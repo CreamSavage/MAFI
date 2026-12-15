@@ -109,7 +109,7 @@ mafi_page_start('Ejercicios: Interés Simple', [
                         <li>$F = \$123,345$</li>
                         <li>$P = \$13,174.81$</li>
                         <li>$P = \$4,350.35$</li>
-                        <li>$n = 2$ meses, \$16$ días</li>
+                        <li>$n = 2$ meses, $16$ días</li>
                         <li>$n = 5$ años, $5$ meses</li>
                         <li>$i_s = 2.12% $ mensual o bien $ i_s = 25.40% $ anual</li>
                         <li>$i = 3.88% mensual$</li>
@@ -117,7 +117,7 @@ mafi_page_start('Ejercicios: Interés Simple', [
                         <li>$F = \$10,104.60$</li>
                         <li>$i_s = 7.86%$ anual en Tiempo Comercial;$ i = 7.87%$ anual en Tiempo Exacto</li>
                         <li>$M = \$21,615$ en Tiempo Comercial; $F = \$21,596.88$ en Tiempo Exacto</li>
-                        <li>$n = 1$ año, $6$ meses, \$24$ días</li>
+                        <li>$n = 1$ año, $6$ meses, $24$ días</li>
                         <li>Si invierte tendrá $F = \$4,434.89 $, no le alcanza para pagar $\$4,600$; le conviene al contado; o bien: Tasa que le pagan 22.3% anual es menor de la que le cobran 30.58% anual</li>
                         <li>Oferta 1: $P = \$5,150$; Oferta 2: $P = \$5,231.95$; Para comprar conviene más la oferta 2</li>
                         <li>Saldo promedio del mes $\$11,956.45$; $I = \$518.91$</li>

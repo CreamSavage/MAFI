@@ -207,7 +207,7 @@ const formatter = MAFICalc.currencyFormatter;
             const step3_result = Math.log(1 + i_conv);
             const step4_result = step2_result / step3_result;
             
-            document.getElementById('breakdown-step1').textContent = `M / C = ${formatter.format(M)} / ${formatter.format(C)} = ${step1_result.toFixed(6)}`;
+            document.getElementById('breakdown-step1').textContent = `F / P = ${formatter.format(M)} / ${formatter.format(C)} = ${step1_result.toFixed(6)}`;
             document.getElementById('breakdown-step2').textContent = `log(...) = log(${step1_result.toFixed(6)}) = ${step2_result.toFixed(6)}`;
             document.getElementById('breakdown-step3').textContent = `log(1+i) = log(1 + ${i_conv.toFixed(6)}) = ${step3_result.toFixed(6)}`;
             document.getElementById('breakdown-step4').textContent = `(...) / (...) = ${step2_result.toFixed(6)} / ${step3_result.toFixed(6)} = ${step4_result.toFixed(4)}`;

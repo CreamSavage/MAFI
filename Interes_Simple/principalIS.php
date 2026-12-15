@@ -94,7 +94,7 @@ mafi_page_start('Interés Simple - Capital (C)', [
             </div>
             <div class="data-card">
                 <h3 class="card-title">1. Conversión de Tasa</h3>
-                <p class="formula-content">iₑ = i * (p / m)</p>
+                <p class="formula-content">\[ i_e = i\left(\frac{p}{m}\right) \]</p>
                 <p class="substitution-text" id="rate-substitution-c">-</p>
             </div>
             <div class="data-card">

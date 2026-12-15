@@ -45,10 +45,10 @@ mafi_page_start('Ejemplos: Interés Simple', [
 
             <section>
                 <h2>Ejemplo 4: Principal</h2>
-                <div class="example-block"><h3>Planteamiento</h3><p>Un ama de casa sabe por experiencia que necesita reunir $3,000 para útiles y uniformes de sus hijos en el próximo ciclo escolar. Si el ciclo escolar inicia dentro de 3 meses ¿Cuánto debe depositar el día de hoy, en una institución que le paga el 3.44% de Is bimestral, para que obtenga el dinero suficiente y logre su propósito?</p></div>
+                <div class="example-block"><h3>Planteamiento</h3><p>Un ama de casa sabe por experiencia que necesita reunir \$3,000 para útiles y uniformes de sus hijos en el próximo ciclo escolar. Si el ciclo escolar inicia dentro de 3 meses ¿Cuánto debe depositar el día de hoy, en una institución que le paga el 3.44% de Is bimestral, para que obtenga el dinero suficiente y logre su propósito?</p></div>
                 <div class="example-block"><h3>Datos</h3><div class="variable-grid"><span>$P = ?$</span><span>$i_s = 3.44\% \text{ bimestral } (0.0344)$</span><span>$n = 3 \text{ meses} = 1.5 \text{ bimestres}$</span><span>$F = 3,000$</span></div></div>
-                <div class="example-block"><h3>Solución</h3><div class="formula-display">$$ \begin{aligned} P &= \frac{F}{1 + n \text{ } i_s} \\ \\ P &= \frac{3,000}{1 + 1.5 * 0.0344} = \frac{3,000}{1.0516} = 2,852.94 \end{aligned} $$</div></div>
-                <div class="example-block"><h3>Comprobación</h3><div class="formula-display">$$ \begin{aligned} I &= P \text{ } n \text{ } i_s = 2,852.94 * 1.5 * 0.0344 = 147.06 \text{ en bimestre y medio}\\ F &= P + I = 2,852.94 + 147.06 = 3,000 \end{aligned} $$</div></div>
+                <div class="example-block"><h3>Solución</h3><div class="formula-display">$$ \begin{aligned} P &= \frac{F}{1 + n \text{ } i_s} \\ \\ P &= \frac{3,000}{1 + 1.5 * 0.0344} = \frac{3,000}{1.0516} = 2,852.80 \end{aligned} $$</div></div>
+                <div class="example-block"><h3>Comprobación</h3><div class="formula-display">$$ \begin{aligned} I &= P \text{ } n \text{ } i_s = 2,852.80 * 1.5 * 0.0344 = 147.20 \text{ en bimestre y medio}\\ F &= P + I = 2,852.80 + 147.20 = 3,000 \end{aligned} $$</div></div>
             </section>
             <div class="section-divider"></div>
 
@@ -67,7 +67,7 @@ mafi_page_start('Ejemplos: Interés Simple', [
                 <p> En este problema podemos observar la independencia del Is respecto del Principal y del Monto Final. Para nuestro ejemplo tomaremos un valor de $P=4,850$ , siendo por consiguiente $F=9,700$ (el doble), pero el lector podrá emplear cualquier otro. </p>
                 <div class="example-block"><h3>Datos </h3><div class="variable-grid"><span>$P = 4,850$</span><span>$i_s = 5.35\% \text{ bimestral } (0.0535)$</span><span>$n = ? \text{ bimestres}$</span><span>$F = 9,700$</span></div></div>
                 <div class="example-block"><h3>Solución </h3><div class="formula-display">$$ \begin{aligned} n &= \frac{\frac{F}{P} - 1}{i_s} = \frac{\frac{9,700}{4,850} - 1}{0.0535} = \frac{1}{0.0535} = 18.69 \end{aligned} $$</div><p>Es decir, 3 años, 1 mes, 11 días. (refiérase al fundamento: conversión de tiempo).</p></div>
-                <div class="example-block"><h3>Comprobación</h3><div class="formula-display">$$ \begin{aligned} I &= 4,850 * 18.69 * 0.0535 = 4,850 \text{ en 18,691 bimestres..} \\ F &= P + I = 4,850 + 5,000 = 9,850 \end{aligned} $$</div></div>
+                <div class="example-block"><h3>Comprobación</h3><div class="formula-display">$$ \begin{aligned} I &= 4,850 * 18.6915... * 0.0535 = 4,850 \text{ en 18.6915... bimestres} \\ F &= P + I = 4,850 + 4,850 = 9,700 \end{aligned} $$</div></div>
             </section>
              <div class="section-divider"></div>
 
@@ -93,10 +93,10 @@ mafi_page_start('Ejemplos: Interés Simple', [
 
             <section>
                 <h2>Ejemplo 9: Tasas equivalentes </h2>
-                <div class="example-block"><h3>Planteamiento</h3><p>Demuestre que el 10% mensual durante un año, produce el mismo rendimiento que el 30% trimestral en el mismo plazo. Consideremos un Principal o capital de $2,920.</p></div>
+                <div class="example-block"><h3>Planteamiento</h3><p>Demuestre que el 10% mensual durante un año, produce el mismo rendimiento que el 30% trimestral en el mismo plazo. Consideremos un Principal o capital de \$2,920.</p></div>
                 <div class="example-block"><h3>Datos mensuales</h3><div class="variable-grid"><span>$P = 2,920$</span><span>$i_s = 10\% \text{ mensual } (0.10)$</span><span>$n = 1 \text{ año}= 12 \text{ meses}$</span><span>$I = ?$</span></div></div>
                 <div class="example-block"><h3>Solución</h3><div class="formula-display">$$ I = P  n  i_s = 2,920 * 12 * 0.10 = 2,920 * 1.2 = 3,504 $$</div></div>
-                <div class="example-block"><h3>Datos trimestrales</h3><div class="variable-grid"><span>$P = 2,920$</span><span>$i_s = 30\% \text{ trimestral } (0.30)$</span><span>$n = 1 \text{ año}= 4 \text{ trimestres}$</span><span>$F = ?$</span></div></div>
+                <div class="example-block"><h3>Datos trimestrales</h3><div class="variable-grid"><span>$P = 2,920$</span><span>$i_s = 30\% \text{ trimestral } (0.30)$</span><span>$n = 1 \text{ año}= 4 \text{ trimestres}$</span><span>$I = ?$</span></div></div>
                 <div class="example-block"><h3>Solución</h3><div class="formula-display">$$ I = P  n  i_s = 2,920 * 4 * 0.30 = 2,920 * 1.2 = 3,504 $$</div></div>
             </section>
 
@@ -157,7 +157,7 @@ mafi_page_start('Ejemplos: Interés Simple', [
                 <div class="example-block"><h3>Datos</h3><div class="variable-grid"><span>$P = 5,700$</span><span>$i_s = ? \text{ anual}$</span><span>$n = 4 \text{ meses} = \frac{1}{3} \text{ años}$</span><span>$F = 6,100$</span></div></div>
                 <div class="example-block"><h3>Solución</h3><div class="formula-display">$$ i_s = \frac{\frac{F}{P} - 1}{n} = \frac{\frac{6,100}{5,700} - 1}{\frac{1}{3}} = \frac{0.0701...}{0.333...} = 0.2105... \text{ o } 21.05\% \text{ anual} $$</div><p>Considerando que la tasa que se pagará a la tienda es del 21.05% y es mayor a la que cobrará del 16%, le conviene realizar la compra al contado</p><p>Con datos del banco resulta un problema de monto Final:</p></div>
                 <div class="example-block"><h3>Datos</h3><div class="variable-grid"><span>$P = 5,700$</span><span>$i_s = 16\% \text{ anual} (0.16)$</span><span>$n = 4 \text{ meses} = \frac{1}{3} \text{ año}$</span><span>$F = ?$</span></div></div>
-                <div class="example-block"><h3>Solución</h3><div class="formula-display">$$ F = P (1 + n \text{ } i_s) \\ F = 5,700 ( 1 + \frac{1}{3} * 0.16 ) = 5,700 (1.0533...) = 6,004 $$</div><p>En esta opción se aprecia que si ahorra su dinero en el banco, al término del plazo no le alcanzarán los \$6,004 para pagar los \$6,200 que tendrá que para a la tienda por la compra a crédito. La mejor opción por lo tanto es pagar de contado el artículo.</p></div>
+                <div class="example-block"><h3>Solución</h3><div class="formula-display">$$ F = P (1 + n \text{ } i_s) \\ F = 5,700 ( 1 + \frac{1}{3} * 0.16 ) = 5,700 (1.0533...) = 6,004 $$</div><p>En esta opción se aprecia que si ahorra su dinero en el banco, al término del plazo no le alcanzarán los \$6,004 para pagar los \$6,100 que tendrá que pagar a la tienda por la compra a crédito. La mejor opción por lo tanto es pagar de contado el artículo.</p></div>
             </section>
 
             <section>

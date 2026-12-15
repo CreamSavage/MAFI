@@ -5123,10 +5123,22 @@ html[data-theme="oscuro"] .content-card th[style*="background"] {
 
 /* Neutralizar estilos inline claros o de bajo contraste en cajas y subtítulos */
 html[data-theme="oscuro"] .content-card div[style*="background"],
-html[data-theme="oscuro"] .content-card p[style*="background"] {
+html[data-theme="oscuro"] .content-card p[style*="background"],
+html[data-theme="oscuro"] .content-card span[style*="background"],
+html[data-theme="oscuro"] .content-card li[style*="background"],
+html[data-theme="oscuro"] .content-card section[style*="background"],
+html[data-theme="oscuro"] .content-card pre[style*="background"],
+html[data-theme="oscuro"] .content-card [style*="#e1ecf4"],
+html[data-theme="oscuro"] .content-card [style*="#fff0cc"],
+html[data-theme="oscuro"] .content-card [style*="#f8f9fa"],
+html[data-theme="oscuro"] .content-card [style*="#f8fafc"] {
     background-color: #132440 !important;
     border-color: #2c4673 !important;
     color: #e6edf7 !important;
+}
+
+html[data-theme="oscuro"] .content-card [style*="#333"] {
+    border-color: #3b598a !important;
 }
 
 html[data-theme="oscuro"] .content-card [style*="color: #555"],

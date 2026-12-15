@@ -42,7 +42,7 @@ mafi_page_start('Teoría: Amortización y Anualidad Vencida', [
                             9 flujos de efectivo trimestral de $4,500 cada uno 
                         </lu>
                         <lu>
-                            52 flujos de efectivo semanalas de $3,500 cada uno, ubicando el primero al inicio de la semana
+                            52 flujos de efectivo semanales de $3,500 cada uno, ubicando el primero al inicio de la semana
                         </lu>
                     </li>
                 </div>

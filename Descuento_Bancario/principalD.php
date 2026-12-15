@@ -182,11 +182,11 @@ const formatter = MAFICalc.currencyFormatter;
             // Desglose de D
             const step_d1_result = M * d_conv;
             const step_d2_result = step_d1_result * n_original;
-            document.getElementById('breakdown-d-step1').textContent = `M * d = ${formatter.format(M)} * ${d_conv.toFixed(6)} = ${formatter.format(step_d1_result)}`;
+            document.getElementById('breakdown-d-step1').textContent = `F * d = ${formatter.format(M)} * ${d_conv.toFixed(6)} = ${formatter.format(step_d1_result)}`;
             document.getElementById('breakdown-d-step2').textContent = `(...) * n = ${formatter.format(step_d1_result)} * ${n_original} = ${formatter.format(step_d2_result)}`;
 
             // Desglose de C
-            document.getElementById('breakdown-c-step1').textContent = `M - D = ${formatter.format(M)} - ${formatter.format(D)} = ${formatter.format(C)}`;
+            document.getElementById('breakdown-c-step1').textContent = `F - D = ${formatter.format(M)} - ${formatter.format(D)} = ${formatter.format(C)}`;
         }
 
         function limpiarFormulario(partial = false) {

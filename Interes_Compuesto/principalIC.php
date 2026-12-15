@@ -203,7 +203,7 @@ const formatter = MAFICalc.currencyFormatter;
 
             document.getElementById('breakdown-step1').textContent = `1 + i = 1 + ${i_conv.toFixed(6)} = ${step1_result.toFixed(6)}`;
             document.getElementById('breakdown-step2').textContent = `(...) ^ n = ${step1_result.toFixed(6)} ^ ${n_original} = ${step2_result.toFixed(6)}`;
-            document.getElementById('breakdown-step3').textContent = `M / (...) = ${formatter.format(M)} / ${step2_result.toFixed(6)} = ${formatter.format(C)}`;
+            document.getElementById('breakdown-step3').textContent = `F / (...) = ${formatter.format(M)} / ${step2_result.toFixed(6)} = ${formatter.format(C)}`;
         }
         
 

@@ -50,7 +50,7 @@ CREATE TABLE IF NOT EXISTS usuarios (
     SessionToken VARCHAR(100) DEFAULT NULL,
     AccesoID INT DEFAULT NULL,
     Tema VARCHAR(20) DEFAULT 'claro',
-    TamanoFuente VARCHAR(20) DEFAULT 'medio',
+    TamanoFuente VARCHAR(20) DEFAULT 'normal',
     NotificarAnuncios TINYINT(1) DEFAULT 1,
     NotificarComentarios TINYINT(1) DEFAULT 1,
     FechaRegistro TIMESTAMP DEFAULT CURRENT_TIMESTAMP,

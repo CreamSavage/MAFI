@@ -94,7 +94,7 @@ mafi_page_start('Interés Simple - Plazo (n)', [
             </div>
             <div class="data-card">
                 <h3 class="card-title">1. Conversión de Tasa</h3>
-                <p class="formula-content">iₑ = i * (p / m)</p>
+                <p class="formula-content">\[ i_e = i\left(\frac{p}{m}\right) \]</p>
                 <p class="substitution-text" id="rate-substitution-c">-</p>
             </div>
             <div class="data-card">
@@ -210,7 +210,7 @@ const formatter = MAFICalc.currencyFormatter;
             const step2_result = step1_result - 1;
             const step3_result = (i_conv !== 0) ? step2_result / i_conv : NaN;
 
-            document.getElementById('breakdown-step1').textContent = `M / C = ${formatter.format(M)} / ${formatter.format(C)} = ${step1_result.toFixed(4)}`;
+            document.getElementById('breakdown-step1').textContent = `F / P = ${formatter.format(M)} / ${formatter.format(C)} = ${step1_result.toFixed(4)}`;
             document.getElementById('breakdown-step2').textContent = `${step1_result.toFixed(4)} - 1 = ${step2_result.toFixed(4)}`;
             document.getElementById('breakdown-step3').textContent = `${step2_result.toFixed(4)} / ${i_conv.toFixed(4)} = ${isNaN(step3_result) ? 'Error' : MAFICalc.resolvePeriodCount(step3_result)}`;
         }

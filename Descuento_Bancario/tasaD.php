@@ -183,7 +183,7 @@ const formatter = MAFICalc.currencyFormatter;
             const step2_result = 1 - step1_result;
             const step3_result = (n_original !== 0) ? step2_result / n_original : NaN;
 
-            document.getElementById('breakdown-step1').textContent = `C / M = ${formatter.format(C)} / ${formatter.format(M)} = ${step1_result.toFixed(6)}`;
+            document.getElementById('breakdown-step1').textContent = `P / F = ${formatter.format(C)} / ${formatter.format(M)} = ${step1_result.toFixed(6)}`;
             document.getElementById('breakdown-step2').textContent = `1 - (...) = 1 - ${step1_result.toFixed(6)} = ${step2_result.toFixed(6)}`;
             document.getElementById('breakdown-step3').textContent = `(...) / n = ${step2_result.toFixed(6)} / ${n_original} = ${step3_result.toFixed(6)}`;
             

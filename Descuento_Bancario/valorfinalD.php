@@ -168,7 +168,7 @@ const formatter = MAFICalc.currencyFormatter;
             document.getElementById('n-converted').textContent = MAFICalc.formatPeriodResult(n_original);
             document.getElementById('n-period-text').textContent = periodicityTextPlural[m_n] || periodicityText[m_n];
 
-            document.getElementById('sustitucion_linea1').textContent = `M = ${formatter.format(C)} / (1 - ${d_conv.toFixed(6)} * ${n_original})`;
+            document.getElementById('sustitucion_linea1').textContent = `F = ${formatter.format(C)} / (1 - ${d_conv.toFixed(6)} * ${n_original})`;
             document.getElementById('sustitucion_linea2').textContent = (M > 0) ? formatter.format(M) : "El descuento es >= 100%";
             populateConversionsPage();
         }
@@ -193,9 +193,9 @@ const formatter = MAFICalc.currencyFormatter;
 
             document.getElementById('breakdown-m-step1').textContent = `d * n = ${d_conv.toFixed(6)} * ${n_original} = ${step_m1_result.toFixed(6)}`;
             document.getElementById('breakdown-m-step2').textContent = `1 - (...) = 1 - ${step_m1_result.toFixed(6)} = ${step_m2_result.toFixed(6)}`;
-            document.getElementById('breakdown-m-step3').textContent = `C / (...) = ${formatter.format(C)} / ${step_m2_result.toFixed(6)} = ${formatter.format(M)}`;
+            document.getElementById('breakdown-m-step3').textContent = `P / (...) = ${formatter.format(C)} / ${step_m2_result.toFixed(6)} = ${formatter.format(M)}`;
             
-            document.getElementById('breakdown-d-step1').textContent = `M - C = ${formatter.format(M)} - ${formatter.format(C)} = ${formatter.format(D)}`;
+            document.getElementById('breakdown-d-step1').textContent = `F - P = ${formatter.format(M)} - ${formatter.format(C)} = ${formatter.format(D)}`;
         }
 
         function limpiarFormulario(partial = false) {

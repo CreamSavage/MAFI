@@ -101,6 +101,7 @@ if ($iniciales === '') $iniciales = 'U';
                         <ul class="dropdown-menu dropdown-menu-modulos dropdown-menu-end" aria-labelledby="navbarDropdownModulos">
                             <li><h6 class="dropdown-header text-uppercase fw-bold">Conceptos y Operaciones</h6></li>
                             <li><a class="dropdown-item" href="<?php echo e(app_path('Menus/fundamentos.php')); ?>"><i class="fas fa-book me-2 text-warning"></i>Fundamentos</a></li>
+                            <li><a class="dropdown-item" href="<?php echo e(app_path('Menus/progresiones.php')); ?>"><i class="fas fa-arrow-up-right-dots me-2 text-warning"></i>Progresiones</a></li>
                             <li><a class="dropdown-item" href="<?php echo e(app_path('Menus/interes_simple.php')); ?>"><i class="fas fa-calculator me-2 text-warning"></i>Interés Simple</a></li>
                             <li><a class="dropdown-item" href="<?php echo e(app_path('Menus/interes_compuesto.php')); ?>"><i class="fas fa-chart-line me-2 text-warning"></i>Interés Compuesto</a></li>
                             <li><a class="dropdown-item" href="<?php echo e(app_path('Menus/descuento_bancario.php')); ?>"><i class="fas fa-receipt me-2 text-warning"></i>Descuento Bancario</a></li>

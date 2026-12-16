@@ -134,10 +134,10 @@ mafi_page_start('Menú - Matemáticas Financieras');
         <div class="modules-toolbar mb-4">
             <div class="modules-filter-bar" role="tablist" aria-label="Filtrar temas">
                 <button type="button" class="filter-pill active" data-filter="all">
-                    <i class="fas fa-th-large me-1"></i> Todos <span class="filter-pill-count">8</span>
+                    <i class="fas fa-th-large me-1"></i> Todos <span class="filter-pill-count">9</span>
                 </button>
                 <button type="button" class="filter-pill" data-filter="base">
-                    <i class="fas fa-calculator me-1"></i> Básicos y Descuento <span class="filter-pill-count">4</span>
+                    <i class="fas fa-calculator me-1"></i> Básicos y Descuento <span class="filter-pill-count">5</span>
                 </button>
                 <button type="button" class="filter-pill" data-filter="amortizacion">
                     <i class="fas fa-file-invoice-dollar me-1"></i> Amortización <span class="filter-pill-count">2</span>
@@ -161,6 +161,16 @@ mafi_page_start('Menú - Matemáticas Financieras');
                 <h3>FUNDAMENTOS</h3>
                 <p>Conceptos base de Matemáticas Financieras.</p>
                 <span class="feature-tools-count"><i class="fas fa-book-open me-1"></i>Teoría y Conceptos</span>
+                <i class="fas fa-arrow-right feature-arrow"></i>
+            </a>
+            <a class="feature-card" data-category="base" href="<?php echo e(app_path('Menus/progresiones.php')); ?>">
+                <div class="feature-card-top">
+                    <span class="feature-icon"><i class="fas fa-arrow-up-right-dots"></i></span>
+                    <span class="feature-badge">Base</span>
+                </div>
+                <h3>PROGRESIONES</h3>
+                <p>Sucesiones aritméticas y geométricas aplicadas a finanzas.</p>
+                <span class="feature-tools-count"><i class="fas fa-list-check me-1"></i>Teoría, ejemplos y ejercicios</span>
                 <i class="fas fa-arrow-right feature-arrow"></i>
             </a>
             <a class="feature-card" data-category="base" href="<?php echo e(app_path('Menus/interes_simple.php')); ?>">

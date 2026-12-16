@@ -645,7 +645,6 @@ h1, h2, h3, h4,
 
 @media (min-width: 576px) { .feature-grid { grid-template-columns: repeat(2, 1fr); } }
 @media (min-width: 992px) { .feature-grid { grid-template-columns: repeat(3, 1fr); } }
-@media (min-width: 1200px) { .feature-grid { grid-template-columns: repeat(4, 1fr); } }
 
 .feature-card {
     position: relative;

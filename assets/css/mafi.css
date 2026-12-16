@@ -6318,13 +6318,13 @@ html[data-theme="oscuro"] {
 /* --- Navbar UNAM sobria, limpia y con escudo protagonista sin bordes --- */
 .header-wrapper {
     background: var(--unam-azul) !important;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+    border-bottom: 2px solid rgba(212, 175, 55, 0.55) !important;
     box-shadow: 0 2px 12px rgba(0, 20, 60, 0.1) !important;
 }
 
 html[data-theme="oscuro"] .header-wrapper {
     background: #0D182C !important;
-    border-bottom: 1px solid rgba(148, 163, 184, 0.14) !important;
+    border-bottom: 2px solid rgba(212, 175, 55, 0.42) !important;
 }
 
 .navbar-fixed {
@@ -6360,7 +6360,7 @@ html[data-theme="oscuro"] .header-wrapper {
 
 .header-brand-text {
     padding-left: 1.05rem;
-    border-left: 1px solid rgba(255, 255, 255, 0.24);
+    border-left: 1.5px solid rgba(212, 175, 55, 0.72);
 }
 
 .header-brand-fac,
@@ -6402,9 +6402,11 @@ html[data-theme="oscuro"] .header-wrapper {
 }
 
 .header-wrapper .navbar-nav .nav-link.active {
-    background: rgba(255, 255, 255, 0.14) !important;
+    background: transparent !important;
     color: #ffffff !important;
     font-weight: 600;
+    box-shadow: inset 0 -2px 0 rgba(212, 175, 55, 0.88);
+    border-radius: 6px 6px 0 0;
 }
 
 .header-wrapper .navbar-nav .nav-link.active::before {
@@ -6414,8 +6416,8 @@ html[data-theme="oscuro"] .header-wrapper {
 .header-nav-sep {
     display: block;
     width: 1px;
-    height: 22px;
-    background: rgba(255, 255, 255, 0.2);
+    height: 20px;
+    background: rgba(212, 175, 55, 0.35);
     margin: 0 0.45rem;
 }
 
@@ -6431,8 +6433,8 @@ html[data-theme="oscuro"] .header-wrapper {
 }
 
 .header-icon-btn:hover {
-    color: #ffffff !important;
-    background: rgba(255, 255, 255, 0.12) !important;
+    color: #e8cc7c !important;
+    background: rgba(255, 255, 255, 0.08) !important;
 }
 
 .header-user-trigger {
@@ -6445,9 +6447,9 @@ html[data-theme="oscuro"] .header-wrapper {
     width: 30px;
     height: 30px;
     font-size: 0.76rem;
-    background: rgba(255, 255, 255, 0.16);
-    border: 1px solid rgba(255, 255, 255, 0.28);
-    color: #ffffff;
+    background: rgba(212, 175, 55, 0.14);
+    border: 1px solid rgba(212, 175, 55, 0.55);
+    color: #f3d78a;
 }
 
 @media (max-width: 768px) {
@@ -7142,7 +7144,7 @@ html[data-theme="oscuro"] .sim-hub-eyebrow {
 /* --- Footer Minimalista UNAM (a juego con el Header) --- */
 .site-footer {
     background-color: var(--unam-azul) !important;
-    border-top: 1px solid rgba(255, 255, 255, 0.1) !important;
+    border-top: 2px solid rgba(212, 175, 55, 0.5) !important;
     color: rgba(255, 255, 255, 0.8) !important;
     padding: 1.5rem 0 1.15rem !important;
     font-size: 0.86rem !important;
@@ -7150,7 +7152,7 @@ html[data-theme="oscuro"] .sim-hub-eyebrow {
 
 html[data-theme="oscuro"] .site-footer {
     background-color: #0D182C !important;
-    border-top-color: rgba(148, 163, 184, 0.14) !important;
+    border-top: 2px solid rgba(212, 175, 55, 0.38) !important;
 }
 
 .footer-minimal-inner {
@@ -7185,7 +7187,7 @@ html[data-theme="oscuro"] .site-footer {
     display: flex;
     flex-direction: column;
     padding-left: 0.9rem;
-    border-left: 1px solid rgba(255, 255, 255, 0.2);
+    border-left: 1.5px solid rgba(212, 175, 55, 0.65);
 }
 
 .footer-minimal-title {
@@ -7217,7 +7219,7 @@ html[data-theme="oscuro"] .site-footer {
 }
 
 .site-footer .footer-minimal-links a:hover {
-    color: #ffffff;
+    color: #e8cc7c;
     text-decoration: none;
 }
 
@@ -7236,7 +7238,7 @@ html[data-theme="oscuro"] .site-footer {
     font-weight: 600;
     letter-spacing: 0.06em;
     text-transform: uppercase;
-    color: rgba(255, 255, 255, 0.88);
+    color: #e2c26b;
     margin-bottom: 0.3rem;
 }
 

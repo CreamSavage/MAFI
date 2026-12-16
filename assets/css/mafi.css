@@ -6945,3 +6945,58 @@ html[data-theme="oscuro"] .sim-hub-eyebrow {
     border-color: var(--borde-color) !important;
     color: #cbd5e1 !important;
 }
+
+/* --- Eliminación de "burbujas" decorativas redundantes --- */
+.sim-calc-sym-inline {
+    font-weight: 600;
+    color: var(--texto-secundario);
+    margin-left: 0.12rem;
+}
+
+.sim-study-pill {
+    border: none !important;
+    border-radius: 6px !important;
+    padding: 0.35rem 0.65rem !important;
+}
+
+.sim-study-pill:hover {
+    background: var(--fondo-suave) !important;
+}
+
+.mafi-timeline-badge {
+    background: transparent !important;
+    border: none !important;
+    padding: 0 !important;
+    color: var(--texto-secundario) !important;
+    font-weight: 500 !important;
+    font-size: 0.78rem !important;
+}
+
+.clases-hero-stats {
+    gap: 1.15rem !important;
+}
+
+.clases-stat-pill,
+.clases-stat-pill.is-amber {
+    background: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+}
+
+.filter-pill {
+    border-radius: 8px !important;
+    padding: 0.45rem 0.9rem !important;
+    font-size: 0.85rem !important;
+    box-shadow: none !important;
+}
+
+.filter-pill-count {
+    background: transparent !important;
+    padding: 0 0 0 0.25rem !important;
+    opacity: 0.72;
+}
+
+.campus-showcase-tag-pill {
+    display: none !important;
+}

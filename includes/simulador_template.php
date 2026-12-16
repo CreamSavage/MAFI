@@ -45,10 +45,7 @@ if (!function_exists('render_simulador_hub')) {
                         </span>
                         <span class="sim-calc-body">
                             <span class="sim-calc-title-row">
-                                <span class="sim-calc-title"><?php echo e($label); ?></span>
-                                <?php if ($symbol !== ''): ?>
-                                    <span class="sim-calc-symbol"><?php echo e($symbol); ?></span>
-                                <?php endif; ?>
+                                <span class="sim-calc-title"><?php echo e($label); ?><?php if ($symbol !== ''): ?> <span class="sim-calc-sym-inline">(<?php echo e($symbol); ?>)</span><?php endif; ?></span>
                             </span>
                             <?php if ($desc !== ''): ?>
                                 <span class="sim-calc-desc"><?php echo e($desc); ?></span>

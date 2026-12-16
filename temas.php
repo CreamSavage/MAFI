@@ -156,91 +156,73 @@ mafi_page_start('Menú - Matemáticas Financieras');
             <a class="feature-card" data-category="base" href="<?php echo e(app_path('Menus/fundamentos.php')); ?>">
                 <div class="feature-card-top">
                     <span class="feature-icon"><i class="fas fa-book"></i></span>
-                    <span class="feature-badge">Base</span>
                 </div>
                 <h3>FUNDAMENTOS</h3>
                 <p>Conceptos base de Matemáticas Financieras.</p>
-                <span class="feature-tools-count"><i class="fas fa-book-open me-1"></i>Teoría y Conceptos</span>
                 <i class="fas fa-arrow-right feature-arrow"></i>
             </a>
             <a class="feature-card" data-category="base" href="<?php echo e(app_path('Menus/progresiones.php')); ?>">
                 <div class="feature-card-top">
                     <span class="feature-icon"><i class="fas fa-arrow-up-right-dots"></i></span>
-                    <span class="feature-badge">Base</span>
                 </div>
                 <h3>PROGRESIONES</h3>
                 <p>Sucesiones aritméticas y geométricas aplicadas a finanzas.</p>
-                <span class="feature-tools-count"><i class="fas fa-list-check me-1"></i>Teoría, ejemplos y ejercicios</span>
                 <i class="fas fa-arrow-right feature-arrow"></i>
             </a>
             <a class="feature-card" data-category="base" href="<?php echo e(app_path('Menus/interes_simple.php')); ?>">
                 <div class="feature-card-top">
                     <span class="feature-icon"><i class="fas fa-calculator"></i></span>
-                    <span class="feature-badge">Base</span>
                 </div>
                 <h3>INTERÉS SIMPLE</h3>
                 <p>Cálculo de valor final, principal, tasa y plazo.</p>
-                <span class="feature-tools-count"><i class="fas fa-layer-group me-1"></i>4 calculadoras + simulador</span>
                 <i class="fas fa-arrow-right feature-arrow"></i>
             </a>
             <a class="feature-card" data-category="base" href="<?php echo e(app_path('Menus/interes_compuesto.php')); ?>">
                 <div class="feature-card-top">
                     <span class="feature-icon"><i class="fas fa-chart-line"></i></span>
-                    <span class="feature-badge">Base</span>
                 </div>
                 <h3>INTERÉS COMPUESTO</h3>
                 <p>Capitalización y conversión de tasas por periodo.</p>
-                <span class="feature-tools-count"><i class="fas fa-layer-group me-1"></i>4 calculadoras + simulador</span>
                 <i class="fas fa-arrow-right feature-arrow"></i>
             </a>
             <a class="feature-card" data-category="base" href="<?php echo e(app_path('Menus/descuento_bancario.php')); ?>">
                 <div class="feature-card-top">
                     <span class="feature-icon"><i class="fas fa-receipt"></i></span>
-                    <span class="feature-badge">Base</span>
                 </div>
                 <h3>DESCUENTO BANCARIO</h3>
                 <p>Descuento, monto, capital, tasa y plazo.</p>
-                <span class="feature-tools-count"><i class="fas fa-layer-group me-1"></i>4 calculadoras + simulador</span>
                 <i class="fas fa-arrow-right feature-arrow"></i>
             </a>
             <a class="feature-card" data-category="amortizacion" href="<?php echo e(app_path('Menus/amortizacion_con_rv.php')); ?>">
                 <div class="feature-card-top">
                     <span class="feature-icon"><i class="fas fa-file-invoice-dollar"></i></span>
-                    <span class="feature-badge">Valor Presente</span>
                 </div>
-                <h3>VALOR PRESENTE CON RENTA VENCIDA (AMORTIZACIÓN)</h3>
+                <h3>AMORTIZACIÓN (RENTA VENCIDA)</h3>
                 <p>Valor presente, renta, tasa, plazo y tablas.</p>
-                <span class="feature-tools-count"><i class="fas fa-table-list me-1"></i>4 calculadoras + tablas</span>
                 <i class="fas fa-arrow-right feature-arrow"></i>
             </a>
             <a class="feature-card" data-category="amortizacion" href="<?php echo e(app_path('Menus/amortizacion_con_ra.php')); ?>">
                 <div class="feature-card-top">
                     <span class="feature-icon"><i class="fas fa-hand-holding-dollar"></i></span>
-                    <span class="feature-badge">Valor Presente</span>
                 </div>
-                <h3>VALOR PRESENTE CON RENTA ANTICIPADA (AMORTIZACIÓN)</h3>
+                <h3>AMORTIZACIÓN (RENTA ANTICIPADA)</h3>
                 <p>Valor presente, renta, tasa, plazo y tablas.</p>
-                <span class="feature-tools-count"><i class="fas fa-table-list me-1"></i>4 calculadoras + tablas</span>
                 <i class="fas fa-arrow-right feature-arrow"></i>
             </a>
             <a class="feature-card" data-category="fondos" href="<?php echo e(app_path('Menus/fondo_rv.php')); ?>">
                 <div class="feature-card-top">
                     <span class="feature-icon"><i class="fas fa-piggy-bank"></i></span>
-                    <span class="feature-badge">Valor Futuro</span>
                 </div>
-                <h3>VALOR FUTURO CON RENTA VENCIDA (FONDO DE AMORTIZACIÓN)</h3>
+                <h3>FONDO (RENTA VENCIDA)</h3>
                 <p>Valor futuro, renta, tasa, plazo y tablas.</p>
-                <span class="feature-tools-count"><i class="fas fa-table-list me-1"></i>4 calculadoras + tablas</span>
                 <i class="fas fa-arrow-right feature-arrow"></i>
             </a>
             <a class="feature-card" data-category="fondos" href="<?php echo e(app_path('Menus/fondo_ra.php')); ?>">
                 <div class="feature-card-top">
                     <span class="feature-icon"><i class="fas fa-piggy-bank"></i></span>
-                    <span class="feature-badge">Valor Futuro</span>
                 </div>
-                <h3>VALOR FUTURO CON RENTA ANTICIPADA (FONDO DE AMORTIZACIÓN)</h3>
+                <h3>FONDO (RENTA ANTICIPADA)</h3>
                 <p>Valor futuro, renta, tasa, plazo y tablas.</p>
-                <span class="feature-tools-count"><i class="fas fa-table-list me-1"></i>4 calculadoras + tablas</span>
                 <i class="fas fa-arrow-right feature-arrow"></i>
             </a>
         </div>

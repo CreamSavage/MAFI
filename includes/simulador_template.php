@@ -23,10 +23,6 @@ if (!function_exists('render_simulador_hub')) {
 <div class="module-shell sim-hub-shell">
     <section class="module-panel sim-hub-panel" aria-labelledby="sim-hub-title">
         <header class="module-header-banner sim-hub-banner">
-            <span class="sim-hub-eyebrow">
-                <i class="fas fa-calculator" aria-hidden="true"></i>
-                <?php echo e($eyebrow); ?>
-            </span>
             <h1 id="sim-hub-title"><?php echo e($heading); ?></h1>
             <?php if ($subtitle !== ''): ?>
                 <p><?php echo e($subtitle); ?></p>
@@ -34,11 +30,6 @@ if (!function_exists('render_simulador_hub')) {
         </header>
 
         <main>
-            <div class="sim-hub-section-label">
-                <i class="fas fa-sliders" aria-hidden="true"></i>
-                <span>¿Qué variable deseas calcular?</span>
-            </div>
-
             <div class="sim-card-grid">
                 <?php foreach ($buttons as $btn): ?>
                     <?php

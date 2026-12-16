@@ -6288,3 +6288,660 @@ html[data-theme="oscuro"] .alert .btn-close {
 html[data-theme="oscuro"] .form-control::placeholder {
     color: #7d93b8 !important;
 }
+
+/* ==========================================================================
+   MINIMALISMO INSTITUCIONAL UNAM (Capa Global Unificada · Claro y Oscuro)
+   Fondos limpios, encabezados sobrios, sin degradados pesados y más aire.
+   ========================================================================== */
+:root {
+    --fondo-claro: #F7F8FA;
+    --fondo-suave: #F3F5F9;
+    --fondo-tarjeta: #FFFFFF;
+    --texto-principal: #1E293B;
+    --texto-secundario: #5B677A;
+    --borde-color: #E4E8F0;
+    --sombra-suave: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 12px rgba(15, 23, 42, 0.03);
+    --sombra-hover: 0 6px 18px rgba(0, 43, 122, 0.07);
+}
+
+html[data-theme="oscuro"] {
+    --fondo-claro: #0B1220;
+    --fondo-suave: #121C30;
+    --fondo-tarjeta: #111B2E;
+    --texto-principal: #E6EDF7;
+    --texto-secundario: #9BAAC2;
+    --borde-color: rgba(148, 163, 184, 0.16);
+    --sombra-suave: 0 1px 3px rgba(0, 0, 0, 0.22);
+    --sombra-hover: 0 8px 20px rgba(0, 0, 0, 0.32);
+}
+
+/* --- Navbar UNAM sobria y compacta --- */
+.header-wrapper {
+    background: var(--unam-azul) !important;
+    border-bottom: 2px solid var(--unam-oro) !important;
+    box-shadow: 0 1px 10px rgba(0, 20, 60, 0.12) !important;
+}
+
+html[data-theme="oscuro"] .header-wrapper {
+    background: #0D182C !important;
+    border-bottom-color: rgba(212, 175, 55, 0.55) !important;
+}
+
+.navbar-fixed {
+    padding: 0.45rem 0 !important;
+}
+
+.navbar-brand img,
+.header-logo-fesc {
+    height: 48px !important;
+    max-width: 44px !important;
+    margin-right: 12px !important;
+    border-width: 1.5px !important;
+    border-radius: 9px !important;
+    padding: 3px 4px !important;
+    box-shadow: none !important;
+}
+
+.navbar-brand:hover img,
+.navbar-brand:hover .header-logo-fesc {
+    transform: none !important;
+    box-shadow: none !important;
+}
+
+.header-brand-inst,
+.navbar-brand .d-flex span:first-child {
+    font-size: 0.72rem !important;
+    opacity: 0.84;
+}
+
+.header-brand-fac,
+.navbar-brand .d-flex span:last-child {
+    font-size: 1.12rem !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.2px !important;
+}
+
+/* --- Botones limpios y sólidos (sin degradados llamativos ni brillos) --- */
+.btn-unam-primary,
+.btn-action.btn-calcular,
+.btn-action.btn-primary-calc {
+    background: var(--unam-azul) !important;
+    border: 1px solid var(--unam-azul) !important;
+    color: #ffffff !important;
+    box-shadow: none !important;
+}
+
+.btn-unam-primary:hover,
+.btn-action.btn-calcular:hover,
+.btn-action.btn-primary-calc:hover {
+    background: var(--unam-azul-oscuro) !important;
+    border-color: var(--unam-azul-oscuro) !important;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 10px rgba(0, 43, 122, 0.16) !important;
+}
+
+.btn-gold,
+.btn-gold-solid,
+.btn-action.btn-gold-calc {
+    background: var(--unam-oro) !important;
+    border: 1px solid var(--unam-oro) !important;
+    color: #ffffff !important;
+    box-shadow: none !important;
+}
+
+.btn-gold:hover,
+.btn-gold-solid:hover,
+.btn-action.btn-gold-calc:hover {
+    background: var(--unam-oro-oscuro) !important;
+    border-color: var(--unam-oro-oscuro) !important;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 10px rgba(152, 115, 38, 0.2) !important;
+}
+
+.btn-action::after,
+.module-btn::after {
+    display: none !important;
+}
+
+/* --- Encabezados editoriales sobrios UNAM (sin degradados azul→oro) --- */
+.header-box,
+.module-header-banner,
+.sim-hub-banner,
+.clases-hero,
+.admin-hero-card {
+    background: var(--fondo-tarjeta) !important;
+    color: var(--texto-principal) !important;
+    border: 1px solid var(--borde-color) !important;
+    border-top: 3px solid var(--unam-oro) !important;
+    box-shadow: var(--sombra-suave) !important;
+    text-transform: none !important;
+}
+
+.header-box {
+    text-align: left !important;
+    padding: 1.5rem 1.75rem !important;
+    border-radius: var(--radio-md) !important;
+    margin-bottom: 1.5rem !important;
+}
+
+.header-box h1,
+.module-header-banner h1,
+.sim-hub-banner h1,
+.clases-hero-title,
+.admin-hero-title {
+    color: var(--unam-azul) !important;
+    text-transform: none !important;
+    letter-spacing: -0.02em !important;
+    font-weight: 800 !important;
+}
+
+.header-box p,
+.module-header-banner p,
+.sim-hub-banner p,
+.clases-hero-subtitle,
+.admin-hero-card p {
+    color: var(--texto-secundario) !important;
+    opacity: 1 !important;
+    font-weight: 400 !important;
+}
+
+html[data-theme="oscuro"] .header-box,
+html[data-theme="oscuro"] .module-header-banner,
+html[data-theme="oscuro"] .sim-hub-banner,
+html[data-theme="oscuro"] .clases-hero,
+html[data-theme="oscuro"] .admin-hero-card {
+    background: var(--fondo-tarjeta) !important;
+    border-color: var(--borde-color) !important;
+    border-top-color: #d4af37 !important;
+}
+
+html[data-theme="oscuro"] .header-box h1,
+html[data-theme="oscuro"] .module-header-banner h1,
+html[data-theme="oscuro"] .sim-hub-banner h1,
+html[data-theme="oscuro"] .clases-hero-title,
+html[data-theme="oscuro"] .admin-hero-title {
+    color: #f8fafc !important;
+}
+
+html[data-theme="oscuro"] .header-box p,
+html[data-theme="oscuro"] .module-header-banner p,
+html[data-theme="oscuro"] .sim-hub-banner p,
+html[data-theme="oscuro"] .clases-hero-subtitle,
+html[data-theme="oscuro"] .admin-hero-card p {
+    color: #9baac2 !important;
+}
+
+/* --- Menús de tema y Simuladores: aireados, limpios y sin adornos excesivos --- */
+.sim-hub-shell {
+    padding: 2.25rem 1rem !important;
+    align-items: flex-start !important;
+}
+
+.sim-hub-panel {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    max-width: 940px !important;
+}
+
+.sim-hub-panel:hover {
+    box-shadow: none !important;
+}
+
+.sim-hub-banner {
+    text-align: left !important;
+    padding: 1.65rem 1.85rem !important;
+    margin-bottom: 1.45rem !important;
+    border-radius: var(--radio-md) !important;
+}
+
+.sim-hub-banner h1 {
+    font-size: clamp(1.35rem, 2.2vw, 1.7rem) !important;
+    margin-bottom: 0.35rem !important;
+}
+
+.sim-hub-banner p {
+    font-size: 0.94rem !important;
+}
+
+.sim-card-grid {
+    gap: 0.95rem !important;
+}
+
+.sim-calc-card {
+    border: 1px solid var(--borde-color) !important;
+    border-radius: var(--radio-md) !important;
+    padding: 1.2rem 1.3rem !important;
+    box-shadow: var(--sombra-suave) !important;
+    background: var(--fondo-tarjeta) !important;
+}
+
+.sim-calc-card::before {
+    display: none !important;
+}
+
+.sim-calc-card:hover {
+    transform: translateY(-2px) !important;
+    border-color: rgba(0, 43, 122, 0.35) !important;
+    box-shadow: var(--sombra-hover) !important;
+}
+
+.sim-calc-icon {
+    flex: 0 0 44px !important;
+    width: 44px !important;
+    height: 44px !important;
+    border-radius: 10px !important;
+    font-size: 1.05rem !important;
+    background: #F1F5FB !important;
+    border: 1px solid transparent !important;
+    color: var(--unam-azul) !important;
+}
+
+.sim-calc-card:hover .sim-calc-icon {
+    background: var(--unam-azul) !important;
+    color: #ffffff !important;
+    transform: none !important;
+}
+
+.sim-calc-title {
+    font-size: 1rem !important;
+    font-weight: 700 !important;
+    color: var(--texto-principal) !important;
+}
+
+.sim-calc-symbol {
+    background: var(--fondo-suave) !important;
+    color: var(--unam-azul) !important;
+    border: 1px solid var(--borde-color) !important;
+    font-weight: 700 !important;
+    font-size: 0.74rem !important;
+}
+
+.sim-calc-desc {
+    font-size: 0.85rem !important;
+    color: var(--texto-secundario) !important;
+}
+
+.sim-calc-arrow {
+    background: transparent !important;
+    color: #94a3b8 !important;
+    width: 24px !important;
+    height: 24px !important;
+}
+
+.sim-calc-card:hover .sim-calc-arrow {
+    background: transparent !important;
+    color: var(--unam-azul) !important;
+    transform: translateX(3px) !important;
+}
+
+.sim-calc-card.is-gold {
+    background: #FFFDF7 !important;
+    border-color: #E6D49F !important;
+}
+
+.sim-calc-card.is-gold:hover {
+    border-color: var(--unam-oro) !important;
+    box-shadow: 0 6px 18px rgba(183, 141, 45, 0.12) !important;
+}
+
+.sim-calc-card.is-gold .sim-calc-icon {
+    background: rgba(183, 141, 45, 0.12) !important;
+    color: var(--unam-oro-oscuro) !important;
+}
+
+.sim-calc-card.is-gold:hover .sim-calc-icon {
+    background: var(--unam-oro) !important;
+    color: #ffffff !important;
+}
+
+.sim-calc-card.is-gold .sim-calc-title {
+    color: var(--unam-oro-oscuro) !important;
+}
+
+.sim-calc-card.is-gold .sim-calc-symbol {
+    background: rgba(183, 141, 45, 0.12) !important;
+    color: var(--unam-oro-oscuro) !important;
+    border-color: rgba(183, 141, 45, 0.3) !important;
+}
+
+.sim-hub-footer {
+    margin-top: 1.5rem !important;
+    padding-top: 1.1rem !important;
+    border-top: 1px solid var(--borde-color) !important;
+}
+
+.sim-return-btn {
+    background: transparent !important;
+    border: 1px solid var(--borde-color) !important;
+    color: var(--texto-secundario) !important;
+    font-weight: 600 !important;
+    padding: 0.52rem 1rem !important;
+}
+
+.sim-return-btn:hover {
+    background: var(--fondo-tarjeta) !important;
+    border-color: var(--unam-azul) !important;
+    color: var(--unam-azul) !important;
+}
+
+.sim-study-pill {
+    background: transparent !important;
+    border: 1px solid var(--borde-color) !important;
+    color: var(--texto-secundario) !important;
+    padding: 0.45rem 0.85rem !important;
+}
+
+.sim-study-pill:hover {
+    background: var(--fondo-tarjeta) !important;
+    border-color: var(--unam-azul) !important;
+    color: var(--unam-azul) !important;
+    transform: none !important;
+}
+
+html[data-theme="oscuro"] .sim-calc-card {
+    background: var(--fondo-tarjeta) !important;
+    border-color: var(--borde-color) !important;
+}
+
+html[data-theme="oscuro"] .sim-calc-card:hover {
+    background: #152238 !important;
+    border-color: rgba(96, 165, 250, 0.45) !important;
+}
+
+html[data-theme="oscuro"] .sim-calc-icon {
+    background: rgba(96, 165, 250, 0.12) !important;
+    color: #93c5fd !important;
+}
+
+html[data-theme="oscuro"] .sim-calc-card:hover .sim-calc-icon {
+    background: #2563eb !important;
+    color: #ffffff !important;
+}
+
+html[data-theme="oscuro"] .sim-calc-title {
+    color: #f1f5f9 !important;
+}
+
+html[data-theme="oscuro"] .sim-calc-symbol {
+    background: rgba(148, 163, 184, 0.12) !important;
+    color: #cbd5e1 !important;
+    border-color: rgba(148, 163, 184, 0.22) !important;
+}
+
+html[data-theme="oscuro"] .sim-calc-card:hover .sim-calc-arrow {
+    color: #93c5fd !important;
+}
+
+html[data-theme="oscuro"] .sim-calc-card.is-gold {
+    background: rgba(212, 175, 55, 0.06) !important;
+    border-color: rgba(212, 175, 55, 0.3) !important;
+}
+
+html[data-theme="oscuro"] .sim-calc-card.is-gold:hover {
+    background: rgba(212, 175, 55, 0.11) !important;
+    border-color: rgba(243, 200, 103, 0.55) !important;
+}
+
+html[data-theme="oscuro"] .sim-calc-card.is-gold .sim-calc-icon {
+    background: rgba(243, 200, 103, 0.14) !important;
+    color: #f3c867 !important;
+}
+
+html[data-theme="oscuro"] .sim-calc-card.is-gold:hover .sim-calc-icon {
+    background: #d4af37 !important;
+    color: #0b1220 !important;
+}
+
+html[data-theme="oscuro"] .sim-calc-card.is-gold .sim-calc-title,
+html[data-theme="oscuro"] .sim-calc-card.is-gold .sim-calc-symbol {
+    color: #f3c867 !important;
+}
+
+html[data-theme="oscuro"] .sim-return-btn,
+html[data-theme="oscuro"] .sim-study-pill {
+    background: transparent !important;
+    border-color: var(--borde-color) !important;
+    color: #cbd5e1 !important;
+}
+
+html[data-theme="oscuro"] .sim-return-btn:hover,
+html[data-theme="oscuro"] .sim-study-pill:hover {
+    background: rgba(96, 165, 250, 0.12) !important;
+    border-color: #60a5fa !important;
+    color: #ffffff !important;
+}
+
+/* --- Portada (temas.php): tarjetas más serenas y con aire --- */
+.feature-card {
+    border: 1px solid var(--borde-color) !important;
+    box-shadow: var(--sombra-suave) !important;
+    padding: 1.35rem !important;
+}
+
+.feature-card::before {
+    display: none !important;
+}
+
+.feature-card:hover {
+    transform: translateY(-2px) !important;
+    border-color: rgba(0, 43, 122, 0.35) !important;
+    box-shadow: var(--sombra-hover) !important;
+}
+
+.feature-badge {
+    background: var(--fondo-suave) !important;
+    color: var(--texto-secundario) !important;
+    border: 1px solid var(--borde-color) !important;
+    font-weight: 600 !important;
+}
+
+/* --- Calculadoras: quitar sensación de cajas pesadas anidadas --- */
+.calc-shell {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0.5rem 0 1.5rem !important;
+}
+
+html[data-theme="oscuro"] .calc-shell {
+    background: transparent !important;
+    border: none !important;
+}
+
+.data-card {
+    border: 1px solid var(--borde-color) !important;
+    border-radius: var(--radio-md) !important;
+    box-shadow: var(--sombra-suave) !important;
+    padding: 1.45rem 1.55rem !important;
+}
+
+.calc-var-switcher {
+    background: var(--fondo-tarjeta) !important;
+    border: 1px solid var(--borde-color) !important;
+    box-shadow: var(--sombra-suave) !important;
+}
+
+/* --- Gestión de Clases y Tarjetas Bootstrap: encabezados sobrios sin bloques saturados --- */
+.clases-hero {
+    padding: 1.5rem 1.7rem !important;
+    border-radius: var(--radio-md) !important;
+}
+
+.clases-hero-stats {
+    border-top: 1px solid var(--borde-color) !important;
+    margin-top: 1rem !important;
+    padding-top: 0.85rem !important;
+    gap: 0.5rem !important;
+}
+
+.clases-stat-pill {
+    background: var(--fondo-suave) !important;
+    border: 1px solid var(--borde-color) !important;
+    color: var(--texto-principal) !important;
+    backdrop-filter: none !important;
+    font-size: 0.82rem !important;
+    padding: 0.32rem 0.78rem !important;
+}
+
+.clases-stat-pill i {
+    color: var(--unam-azul);
+}
+
+.clases-stat-pill.is-amber {
+    background: rgba(183, 141, 45, 0.1) !important;
+    border-color: rgba(183, 141, 45, 0.32) !important;
+    color: #7c5806 !important;
+}
+
+.clases-stat-pill.is-amber i {
+    color: var(--unam-oro-oscuro);
+}
+
+html[data-theme="oscuro"] .clases-stat-pill {
+    background: rgba(148, 163, 184, 0.1) !important;
+    border-color: var(--borde-color) !important;
+    color: #e2e8f0 !important;
+}
+
+html[data-theme="oscuro"] .clases-stat-pill i {
+    color: #93c5fd;
+}
+
+html[data-theme="oscuro"] .clases-stat-pill.is-amber {
+    background: rgba(243, 200, 103, 0.14) !important;
+    border-color: rgba(243, 200, 103, 0.38) !important;
+    color: #fde68a !important;
+}
+
+html[data-theme="oscuro"] .clases-stat-pill.is-amber i {
+    color: #f3c867;
+}
+
+.card-elevated {
+    border: 1px solid var(--borde-color) !important;
+    box-shadow: var(--sombra-suave) !important;
+    border-radius: var(--radio-md) !important;
+}
+
+.card-header-azul,
+.card-header-oro {
+    background: var(--fondo-tarjeta) !important;
+    border-bottom: 1px solid var(--borde-color) !important;
+    padding: 1rem 1.25rem !important;
+}
+
+.card-header-azul {
+    border-top: 3px solid var(--unam-azul) !important;
+    color: var(--unam-azul) !important;
+}
+
+.card-header-oro {
+    border-top: 3px solid var(--unam-oro) !important;
+    color: var(--unam-oro-oscuro) !important;
+}
+
+.card-header-azul h4,
+.card-header-azul h5 {
+    color: var(--unam-azul) !important;
+    font-size: 1.05rem !important;
+    font-weight: 700 !important;
+}
+
+.card-header-oro h4,
+.card-header-oro h5 {
+    color: var(--unam-oro-oscuro) !important;
+    font-size: 1.05rem !important;
+    font-weight: 700 !important;
+}
+
+.clases-header-count {
+    background: var(--fondo-suave) !important;
+    color: var(--texto-principal) !important;
+    border: 1px solid var(--borde-color) !important;
+}
+
+html[data-theme="oscuro"] .card-header-azul,
+html[data-theme="oscuro"] .card-header-oro {
+    background: var(--fondo-tarjeta) !important;
+    border-bottom-color: var(--borde-color) !important;
+}
+
+html[data-theme="oscuro"] .card-header-azul {
+    border-top-color: #60a5fa !important;
+}
+
+html[data-theme="oscuro"] .card-header-oro {
+    border-top-color: #d4af37 !important;
+}
+
+html[data-theme="oscuro"] .card-header-azul h4,
+html[data-theme="oscuro"] .card-header-azul h5 {
+    color: #f1f5f9 !important;
+}
+
+html[data-theme="oscuro"] .card-header-oro h4,
+html[data-theme="oscuro"] .card-header-oro h5 {
+    color: #f3c867 !important;
+}
+
+html[data-theme="oscuro"] .clases-header-count {
+    background: rgba(148, 163, 184, 0.14) !important;
+    color: #e2e8f0 !important;
+    border-color: var(--borde-color) !important;
+}
+
+.clase-card-modern {
+    border: 1px solid var(--borde-color) !important;
+    box-shadow: none !important;
+}
+
+.clase-card-modern::before {
+    width: 3px !important;
+    opacity: 0.75;
+}
+
+.clase-card-modern:hover {
+    box-shadow: var(--sombra-suave) !important;
+}
+
+/* --- Teoría, Ejemplos y Ejercicios: lectura más cómoda y menos ruido --- */
+.content-card {
+    border: 1px solid var(--borde-color) !important;
+    box-shadow: var(--sombra-suave) !important;
+    border-radius: var(--radio-md) !important;
+}
+
+.definition-block {
+    background: var(--fondo-tarjeta) !important;
+    border: 1px solid var(--borde-color) !important;
+    border-left: 3px solid var(--unam-azul) !important;
+    border-radius: var(--radio-md) !important;
+    box-shadow: none !important;
+    padding: 1.35rem 1.5rem !important;
+}
+
+html[data-theme="oscuro"] .definition-block {
+    background: #132037 !important;
+    border-color: var(--borde-color) !important;
+    border-left-color: #60a5fa !important;
+}
+
+.toc-sidebar {
+    border: 1px solid var(--borde-color) !important;
+    box-shadow: var(--sombra-suave) !important;
+    border-radius: var(--radio-md) !important;
+}
+
+.sim-hub-eyebrow {
+    background: var(--fondo-suave) !important;
+    border-color: var(--borde-color) !important;
+    color: var(--unam-azul) !important;
+}
+
+html[data-theme="oscuro"] .sim-hub-eyebrow {
+    background: rgba(148, 163, 184, 0.12) !important;
+    border-color: var(--borde-color) !important;
+    color: #cbd5e1 !important;
+}

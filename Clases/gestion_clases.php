@@ -90,15 +90,11 @@ mafi_page_start('Gestionar Clases - MAFI');
             <section class="clases-hero mb-4" aria-labelledby="clases-hero-title">
                 <div class="clases-hero-top">
                     <div>
-                        <span class="sim-hub-eyebrow mb-2">
-                            <i class="fas fa-chalkboard-user" aria-hidden="true"></i>
-                            Aula Virtual · Sistema MAFI
-                        </span>
                         <h1 id="clases-hero-title" class="clases-hero-title">Gestión de Clases</h1>
-                        <p class="clases-hero-subtitle mb-0">Administra tus grupos, publica anuncios en el tablón o únete a una clase con su código.</p>
+                        <p class="clases-hero-subtitle mb-0">Administra tus grupos, publica anuncios en el tablón o únete con un código.</p>
                     </div>
                     <span class="badge <?php echo e($claseRolBadge); ?> clases-role-badge">
-                        <i class="fas fa-id-badge me-1" aria-hidden="true"></i>Rol actual: <?php echo e($textoRol); ?>
+                        <i class="fas fa-id-badge me-1" aria-hidden="true"></i>Rol: <?php echo e($textoRol); ?>
                     </span>
                 </div>
 

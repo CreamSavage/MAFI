@@ -39,10 +39,6 @@ if (!function_exists('render_module_hub')) {
 <div class="module-shell sim-hub-shell">
     <section class="module-panel sim-hub-panel" aria-labelledby="module-hub-title">
         <header class="module-header-banner sim-hub-banner">
-            <span class="sim-hub-eyebrow">
-                <i class="fas fa-graduation-cap" aria-hidden="true"></i>
-                <?php echo e($eyebrow); ?>
-            </span>
             <h1 id="module-hub-title"><?php echo e($heading); ?></h1>
             <?php if ($subtitle !== ''): ?>
                 <p><?php echo e($subtitle); ?></p>
@@ -50,11 +46,6 @@ if (!function_exists('render_module_hub')) {
         </header>
 
         <main>
-            <div class="sim-hub-section-label">
-                <i class="fas fa-compass" aria-hidden="true"></i>
-                <span><?php echo e($sectionLbl); ?></span>
-            </div>
-
             <div class="<?php echo e($gridClass); ?>">
                 <?php foreach ($buttons as $index => $btn): ?>
                     <?php
@@ -93,13 +84,6 @@ if (!function_exists('render_module_hub')) {
                     <i class="fas fa-arrow-left" aria-hidden="true"></i>
                     <span><?php echo e($returnLabel); ?></span>
                 </a>
-
-                <?php if ($routeHint !== ''): ?>
-                    <div class="sim-route-hint" aria-label="Ruta sugerida de estudio">
-                        <i class="fas fa-route" aria-hidden="true"></i>
-                        <span>Ruta sugerida: <strong><?php echo e($routeHint); ?></strong></span>
-                    </div>
-                <?php endif; ?>
             </footer>
         </main>
     </section>

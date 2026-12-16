@@ -806,23 +806,6 @@ h1, h2, h3, h4,
     margin: 0 auto;
 }
 
-.module-button-grid.is-grid-2x2 {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    max-width: 720px;
-}
-
-.module-button-grid.is-grid-3 {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    max-width: 820px;
-}
-
-@media (max-width: 640px) {
-    .module-button-grid.is-grid-2x2,
-    .module-button-grid.is-grid-3 {
-        grid-template-columns: 1fr;
-    }
-}
-
 /* --- Hub Profesional de Simuladores (2x2 simétrico + tarjetas interactivas) --- */
 .sim-hub-shell,
 .sim-hub-panel,
@@ -833,6 +816,7 @@ h1, h2, h3, h4,
 
 .sim-hub-panel {
     max-width: 960px;
+    min-width: 0;
     padding: 2.1rem;
 }
 
@@ -883,6 +867,28 @@ h1, h2, h3, h4,
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1.1rem;
+}
+
+.sim-card-grid.is-cols-1 {
+    grid-template-columns: 1fr;
+    max-width: 560px;
+    margin: 0 auto;
+}
+
+.sim-card-grid.is-cols-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.sim-card-grid.is-cols-3 .sim-calc-card {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1.3rem 1.25rem;
+    gap: 0.85rem;
+}
+
+.sim-card-grid.is-cols-3 .sim-calc-arrow {
+    align-self: flex-end;
+    margin-top: auto;
 }
 
 .sim-calc-card {
@@ -1007,6 +1013,70 @@ h1, h2, h3, h4,
     transform: translateX(4px);
     background: var(--unam-oro, #D4AF37);
     color: #0b2559;
+}
+
+/* Variante dorada UNAM para destacar el acceso al Simulador en los menús de tema */
+.sim-calc-card.is-gold {
+    background: linear-gradient(135deg, #fffdf5 0%, #fef7e0 100%);
+    border-color: rgba(183, 141, 45, 0.45);
+}
+
+.sim-calc-card.is-gold::before {
+    background: linear-gradient(180deg, var(--unam-oro, #D4AF37), var(--unam-oro-oscuro, #b78d2d));
+}
+
+.sim-calc-card.is-gold:hover {
+    border-color: var(--unam-oro-oscuro, #b78d2d);
+    box-shadow: 0 12px 26px rgba(183, 141, 45, 0.22);
+}
+
+.sim-calc-card.is-gold .sim-calc-icon {
+    background: linear-gradient(135deg, #fef3c7, #fde68a);
+    border-color: rgba(183, 141, 45, 0.38);
+    color: #7c5806;
+}
+
+.sim-calc-card.is-gold:hover .sim-calc-icon {
+    background: linear-gradient(135deg, var(--unam-oro, #D4AF37), var(--unam-oro-oscuro, #b78d2d));
+    color: #ffffff;
+}
+
+.sim-calc-card.is-gold .sim-calc-title {
+    color: #7c5806;
+}
+
+.sim-calc-card.is-gold .sim-calc-arrow {
+    background: rgba(183, 141, 45, 0.16);
+    color: #7c5806;
+}
+
+.sim-calc-card.is-gold:hover .sim-calc-arrow {
+    background: var(--unam-azul, #002B7A);
+    color: #ffffff;
+}
+
+.sim-route-hint {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.35rem 0.48rem;
+    max-width: 100%;
+    font-size: 0.8rem;
+    line-height: 1.35;
+    color: var(--texto-secundario, #475569);
+    background: var(--fondo-suave, #f8fafc);
+    border: 1px solid var(--borde-color, #e2e8f0);
+    padding: 0.48rem 0.9rem;
+    border-radius: 999px;
+}
+
+.sim-route-hint i {
+    color: var(--unam-oro-oscuro, #b78d2d);
+}
+
+.sim-route-hint strong {
+    color: var(--unam-azul, #002B7A);
+    font-weight: 700;
 }
 
 .sim-hub-footer {
@@ -1139,10 +1209,67 @@ h1, h2, h3, h4,
     border-color: #60a5fa;
     color: #ffffff;
 }
+[data-theme="oscuro"] .sim-calc-card.is-gold {
+    background: linear-gradient(135deg, rgba(243, 200, 103, 0.13) 0%, rgba(183, 141, 45, 0.18) 100%);
+    border-color: rgba(243, 200, 103, 0.45);
+}
+[data-theme="oscuro"] .sim-calc-card.is-gold:hover {
+    background: linear-gradient(135deg, rgba(243, 200, 103, 0.2) 0%, rgba(183, 141, 45, 0.26) 100%);
+    border-color: #f3c867;
+    box-shadow: 0 12px 26px rgba(0, 0, 0, 0.45);
+}
+[data-theme="oscuro"] .sim-calc-card.is-gold .sim-calc-icon {
+    background: rgba(243, 200, 103, 0.2);
+    border-color: rgba(243, 200, 103, 0.45);
+    color: #fde68a;
+}
+[data-theme="oscuro"] .sim-calc-card.is-gold:hover .sim-calc-icon {
+    background: linear-gradient(135deg, #f3c867, #d4af37);
+    color: #0b1426;
+}
+[data-theme="oscuro"] .sim-calc-card.is-gold .sim-calc-title {
+    color: #fde68a;
+}
+[data-theme="oscuro"] .sim-calc-card.is-gold .sim-calc-arrow {
+    background: rgba(243, 200, 103, 0.18);
+    color: #fde68a;
+}
+[data-theme="oscuro"] .sim-calc-card.is-gold:hover .sim-calc-arrow {
+    background: #f3c867;
+    color: #0b1426;
+}
+[data-theme="oscuro"] .sim-route-hint {
+    background: rgba(148, 163, 184, 0.1);
+    border-color: rgba(148, 163, 184, 0.24);
+    color: #cbd5e1;
+}
+[data-theme="oscuro"] .sim-route-hint i {
+    color: #f3c867;
+}
+[data-theme="oscuro"] .sim-route-hint strong {
+    color: #f1f5f9;
+}
+
+@media (max-width: 820px) {
+    .sim-card-grid.is-cols-3 {
+        grid-template-columns: 1fr;
+    }
+    .sim-card-grid.is-cols-3 .sim-calc-card {
+        flex-direction: row;
+        align-items: center;
+    }
+    .sim-card-grid.is-cols-3 .sim-calc-arrow {
+        align-self: center;
+        margin-top: 0;
+    }
+}
 
 @media (max-width: 720px) {
+    .sim-hub-shell {
+        padding: 1.25rem 0.75rem;
+    }
     .sim-hub-panel {
-        padding: 1.35rem;
+        padding: 1.2rem;
     }
     .sim-card-grid {
         grid-template-columns: 1fr;
@@ -1154,8 +1281,11 @@ h1, h2, h3, h4,
     .sim-return-btn {
         justify-content: center;
     }
-    .sim-study-links {
+    .sim-study-links,
+    .sim-route-hint {
         justify-content: center;
+        text-align: center;
+        border-radius: 12px;
     }
 }
 

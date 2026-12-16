@@ -7281,94 +7281,166 @@ html[data-theme="oscuro"] .site-footer {
     }
 }
 
-/* --- Calculadoras: Header Unificado Centrado + Resultado Visible Sin Scroll --- */
+/* --- Calculadoras: Sub-barra integrada en el Header + Título con fondo UNAM + Fórmula y Resultado visibles --- */
+.header-wrapper.has-calc-subbar {
+    border-bottom: none !important;
+}
+
+.calc-header-subbar {
+    background: #001f5b;
+    border-top: 1px solid rgba(212, 175, 55, 0.35);
+    border-bottom: 2px solid rgba(212, 175, 55, 0.52);
+    width: 100%;
+}
+
+html[data-theme="oscuro"] .calc-header-subbar {
+    background: #091224;
+    border-top-color: rgba(212, 175, 55, 0.25);
+    border-bottom-color: rgba(212, 175, 55, 0.38);
+}
+
+.calc-header-subbar-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+    padding: 0.42rem 1.5rem;
+    max-width: 100%;
+}
+
+.calc-subbar-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #f3d78a;
+    text-decoration: none;
+    padding: 0.2rem 0.55rem;
+    border-radius: 6px;
+    transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.calc-subbar-back:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+}
+
+.calc-subbar-crumbs {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.38rem;
+    font-size: 0.78rem;
+}
+
+.calc-subbar-link {
+    color: rgba(255, 255, 255, 0.76);
+    text-decoration: none;
+    transition: color 0.18s ease;
+}
+
+.calc-subbar-link:hover {
+    color: #f3d78a;
+}
+
+.calc-subbar-sep {
+    color: rgba(212, 175, 55, 0.55);
+}
+
+.calc-subbar-current {
+    color: #ffffff;
+    font-weight: 600;
+}
+
 .calc-shell .header-box.calc-header-unified {
     padding: 0 !important;
     overflow: hidden;
-    margin-bottom: 1.2rem !important;
-    border-top: 3px solid var(--unam-oro) !important;
-}
-
-.calc-top-nav.is-integrated {
-    margin: 0 !important;
-    padding: 0.55rem 1.25rem !important;
-    border: none !important;
-    border-bottom: 1px solid var(--borde-color) !important;
-    border-radius: 0 !important;
-    box-shadow: none !important;
-    background: var(--fondo-suave) !important;
+    margin-bottom: 1rem !important;
+    border: 1px solid var(--borde-color) !important;
+    border-top: none !important;
 }
 
 .calc-header-title-wrap {
     text-align: center;
-    padding: 1.05rem 1.5rem 0.95rem;
+    padding: 1rem 1.5rem 0.95rem;
+    background: var(--unam-azul) !important;
+    border-bottom: 2px solid rgba(212, 175, 55, 0.65);
 }
 
 .calc-header-unified .calc-header-title-wrap h1 {
     margin: 0 !important;
-    font-size: clamp(1.38rem, 2.3vw, 1.82rem) !important;
+    font-size: clamp(1.3rem, 2.1vw, 1.68rem) !important;
     font-weight: 800 !important;
-    letter-spacing: -0.015em !important;
-    color: var(--unam-azul) !important;
+    letter-spacing: 0.01em !important;
+    color: #ffffff !important;
     text-transform: uppercase !important;
 }
 
 .calc-header-unified .calc-header-title-wrap p {
     display: inline-block;
-    margin: 0.35rem 0 0 !important;
-    font-size: 0.9rem !important;
-    font-weight: 700 !important;
-    letter-spacing: 0.08em !important;
+    margin: 0.28rem 0 0 !important;
+    font-size: 0.84rem !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.09em !important;
     text-transform: uppercase !important;
-    color: var(--unam-oro-oscuro) !important;
-    padding-bottom: 0.28rem;
-    border-bottom: 2px solid rgba(183, 141, 45, 0.45);
+    color: #f3d78a !important;
+    padding-bottom: 0;
+    border-bottom: none;
 }
 
 .calc-var-switcher.is-integrated {
     margin: 0 !important;
-    padding: 0.6rem 1.25rem !important;
+    padding: 0.55rem 1.2rem !important;
     border: none !important;
-    border-top: 1px solid var(--borde-color) !important;
     border-radius: 0 !important;
     box-shadow: none !important;
-    background: var(--fondo-suave) !important;
+    background: var(--fondo-tarjeta) !important;
 }
 
-html[data-theme="oscuro"] .calc-top-nav.is-integrated,
+html[data-theme="oscuro"] .calc-header-title-wrap {
+    background: #132340 !important;
+    border-bottom-color: rgba(212, 175, 55, 0.5);
+}
+
 html[data-theme="oscuro"] .calc-var-switcher.is-integrated {
-    background: rgba(15, 23, 42, 0.45) !important;
-    border-color: var(--borde-color) !important;
+    background: var(--fondo-tarjeta) !important;
 }
 
 html[data-theme="oscuro"] .calc-header-unified .calc-header-title-wrap h1 {
-    color: #f8fafc !important;
+    color: #ffffff !important;
 }
 
 html[data-theme="oscuro"] .calc-header-unified .calc-header-title-wrap p {
-    color: #f3c867 !important;
-    border-bottom-color: rgba(243, 200, 103, 0.5);
+    color: #f3d78a !important;
 }
 
-/* Distribución compacta en 2 columnas para ver Datos y Resultado juntos arriba */
+/* Distribución compacta en 2 columnas: Fórmula + Resultado juntos arriba sin scroll */
 .calc-shell .main-grid {
-    gap: 1.15rem !important;
+    gap: 1.05rem !important;
     align-items: start;
 }
 
 .calc-shell .data-card {
-    padding: 1.15rem 1.3rem !important;
-    margin-bottom: 1rem !important;
+    padding: 0.95rem 1.2rem !important;
+    margin-bottom: 0.85rem !important;
 }
 
 .calc-shell .card-title {
-    margin-bottom: 0.75rem !important;
-    padding-bottom: 0.45rem !important;
-    font-size: 0.98rem !important;
+    margin-bottom: 0.6rem !important;
+    padding-bottom: 0.38rem !important;
+    font-size: 0.94rem !important;
+}
+
+.calc-shell .calc-formula-card .formula-main,
+.calc-shell .calc-formula-card .formula-content {
+    margin: 0.15rem 0 0 !important;
+    font-size: 1.02rem !important;
 }
 
 .calc-shell .calc-result-card {
-    border-top: 3px solid var(--unam-azul) !important;
+    border-top: 3px solid var(--unam-oro) !important;
     background: var(--fondo-tarjeta) !important;
 }
 
@@ -7376,9 +7448,13 @@ html[data-theme="oscuro"] .calc-shell .calc-result-card {
     border-top-color: #f3c867 !important;
 }
 
+.calc-shell .calc-result-card .substitution-text {
+    margin: 0.2rem 0 0.3rem !important;
+}
+
 .calc-shell .calc-result-card .output-final {
-    font-size: clamp(1.35rem, 2.2vw, 1.75rem) !important;
-    margin: 0.45rem 0 0.2rem !important;
+    font-size: clamp(1.3rem, 2.1vw, 1.68rem) !important;
+    margin: 0.25rem 0 0.15rem !important;
 }
 
 .calc-shell .calc-result-card .btn-copy-result {

@@ -474,36 +474,44 @@
         }
 
         const topNav = document.createElement('div');
-        topNav.className = 'calc-top-nav is-integrated';
+        topNav.className = 'calc-header-subbar';
         topNav.innerHTML = `
-            <a href="${backHref}" class="calc-back-btn">
-                <i class="fas fa-arrow-left me-1"></i> ${backLabel}
-            </a>
-            <nav class="calc-breadcrumbs" aria-label="Ruta de navegación">
-                <a href="../temas.php" class="calc-crumb-link"><i class="fas fa-home me-1"></i>Inicio</a>
-                <span class="calc-crumb-sep">/</span>
-                <a href="../Menus/${meta.menu}" class="calc-crumb-link">${meta.name}</a>
-                ${simCrumb}
-                <span class="calc-crumb-sep">/</span>
-                <span class="calc-crumb-current">${calcTitle}</span>
-            </nav>
+            <div class="calc-header-subbar-inner">
+                <a href="${backHref}" class="calc-subbar-back">
+                    <i class="fas fa-arrow-left me-1" aria-hidden="true"></i>${backLabel}
+                </a>
+                <nav class="calc-subbar-crumbs" aria-label="Ruta de navegación">
+                    <a href="../temas.php" class="calc-subbar-link"><i class="fas fa-home me-1" aria-hidden="true"></i>Inicio</a>
+                    <span class="calc-subbar-sep">/</span>
+                    <a href="../Menus/${meta.menu}" class="calc-subbar-link">${meta.name}</a>
+                    ${simCrumb.replace(/calc-crumb-sep/g, 'calc-subbar-sep').replace(/calc-crumb-link/g, 'calc-subbar-link')}
+                    <span class="calc-subbar-sep">/</span>
+                    <span class="calc-subbar-current">${calcTitle}</span>
+                </nav>
+            </div>
         `;
+
+        // Integrar la barra directamente como parte del header principal únicamente en calculadoras
+        const siteHeader = document.querySelector('header.header-wrapper');
+        if (siteHeader) {
+            siteHeader.classList.add('has-calc-subbar');
+            siteHeader.appendChild(topNav);
+        } else {
+            calcSection.prepend(topNav);
+        }
+
         const headerBox = calcSection.querySelector('.header-box');
         if (headerBox) {
             headerBox.classList.add('calc-header-unified');
-            // Wrap title elements (h1, p) cleanly if not yet wrapped
             if (!headerBox.querySelector('.calc-header-title-wrap')) {
                 const titleWrap = document.createElement('div');
                 titleWrap.className = 'calc-header-title-wrap';
                 const existingTitleEls = Array.from(headerBox.children).filter(
-                    (el) => !el.classList.contains('calc-top-nav') && !el.classList.contains('calc-var-switcher')
+                    (el) => !el.classList.contains('calc-var-switcher')
                 );
                 existingTitleEls.forEach((el) => titleWrap.appendChild(el));
                 headerBox.prepend(titleWrap);
             }
-            headerBox.prepend(topNav);
-        } else {
-            calcSection.prepend(topNav);
         }
     }
 
@@ -1727,7 +1735,6 @@
         if (!mainGrid || mainGrid.children.length < 2) return;
 
         calcSection.dataset.layoutOrganized = '1';
-        const leftCol = mainGrid.children[0];
         const rightCol = mainGrid.children[1];
 
         let formulaCard = null;
@@ -1741,15 +1748,12 @@
             }
         });
 
-        // Mover Fórmula a la columna izquierda (debajo de Conversiones) para equilibrar alturas
+        // Mantener Fórmula arriba y Sustitución y Resultado justo debajo en la columna derecha (ambos visibles sin scroll)
         if (formulaCard) {
-            leftCol.appendChild(formulaCard);
+            formulaCard.classList.add('calc-formula-card');
         }
-
-        // Destacar Sustitución y Resultado arriba de la columna derecha (visible sin hacer scroll)
         if (resultCard) {
             resultCard.classList.add('calc-result-card');
-            rightCol.prepend(resultCard);
         }
     }
 

@@ -7138,3 +7138,110 @@ html[data-theme="oscuro"] .sim-hub-eyebrow {
     width: 3px !important;
     background: var(--unam-oro) !important;
 }
+
+/* --- Footer Minimalista UNAM (a juego con el Header) --- */
+.site-footer {
+    background-color: var(--unam-azul) !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.1) !important;
+    color: rgba(255, 255, 255, 0.8) !important;
+    padding: 1.5rem 0 1.15rem !important;
+    font-size: 0.86rem !important;
+}
+
+html[data-theme="oscuro"] .site-footer {
+    background-color: #0D182C !important;
+    border-top-color: rgba(148, 163, 184, 0.14) !important;
+}
+
+.footer-minimal-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1.25rem;
+}
+
+.footer-minimal-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+}
+
+.footer-minimal-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+}
+
+.footer-minimal-logo {
+    height: 58px;
+    width: auto;
+    display: block;
+    object-fit: contain;
+    opacity: 0.95;
+}
+
+.footer-minimal-titles {
+    display: flex;
+    flex-direction: column;
+    padding-left: 0.9rem;
+    border-left: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.footer-minimal-title {
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1.25;
+}
+
+.footer-minimal-sub {
+    font-size: 0.78rem;
+    color: rgba(255, 255, 255, 0.72);
+    line-height: 1.3;
+}
+
+.footer-minimal-links {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.65rem 1.4rem;
+}
+
+.site-footer .footer-minimal-links a {
+    color: rgba(255, 255, 255, 0.8);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.85rem;
+    transition: color 0.18s ease;
+}
+
+.site-footer .footer-minimal-links a:hover {
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.footer-minimal-bottom {
+    margin-top: 1.15rem;
+    padding-top: 0.85rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    font-size: 0.78rem;
+    color: rgba(255, 255, 255, 0.6);
+    text-align: center;
+}
+
+@media (max-width: 768px) {
+    .footer-minimal-top {
+        flex-direction: column;
+        text-align: center;
+    }
+    .footer-minimal-brand {
+        justify-content: center;
+    }
+    .footer-minimal-titles {
+        text-align: left;
+    }
+    .footer-minimal-links {
+        justify-content: center;
+    }
+}

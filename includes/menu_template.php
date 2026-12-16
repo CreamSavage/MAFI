@@ -14,6 +14,15 @@ if (!function_exists('render_module_hub')) {
         $returnHref  = (string) ($config['returnHref'] ?? '../temas.php');
         $returnLabel = (string) ($config['returnLabel'] ?? 'Regresar');
         $gridStyle   = !empty($config['singleColumn']) ? ' style="grid-template-columns: 1fr; max-width: 520px;"' : '';
+        $btnCount    = count($buttons);
+        $gridClass   = 'module-button-grid';
+        if (empty($config['singleColumn'])) {
+            if ($btnCount === 4) {
+                $gridClass .= ' is-grid-2x2';
+            } elseif ($btnCount === 3) {
+                $gridClass .= ' is-grid-3';
+            }
+        }
 
         mafi_page_start($pageTitle);
         ?>
@@ -27,7 +36,7 @@ if (!function_exists('render_module_hub')) {
         </header>
 
         <main>
-            <div class="module-button-grid"<?php echo $gridStyle; ?>>
+            <div class="<?php echo e($gridClass); ?>"<?php echo $gridStyle; ?>>
                 <?php foreach ($buttons as $btn): ?>
                     <?php
                     $extraCls = trim((string) ($btn['class'] ?? ''));

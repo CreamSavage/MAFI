@@ -2146,9 +2146,9 @@
             ejercicios: '../Ejercicios/ejercicios-is.php',
             items: [
                 { target: 'F', label: 'Valor Final (F)', href: 'valorfinalIS.php', icon: 'fa-arrow-trend-up' },
-                { target: 'P', label: 'Capital (P)', href: 'principalIS.php', icon: 'fa-coins' },
-                { target: 'i', label: 'Tasa (iₛ)', href: 'tasaIS.php', icon: 'fa-percent' },
-                { target: 'n', label: 'Plazo (n)', href: 'plazoIS.php', icon: 'fa-clock' }
+                { target: 'P', label: 'Principal (P)', href: 'principalIS.php', icon: 'fa-coins' },
+                { target: 'n', label: 'Plazo (n)', href: 'plazoIS.php', icon: 'fa-clock' },
+                { target: 'i', label: 'Tasa (iₛ)', href: 'tasaIS.php', icon: 'fa-percent' }
             ]
         },
         interes_compuesto: {
@@ -2157,9 +2157,9 @@
             ejercicios: '../Ejercicios/ejercicios-ic.php',
             items: [
                 { target: 'F', label: 'Valor Final (F)', href: 'valorfinalIC.php', icon: 'fa-arrow-trend-up' },
-                { target: 'P', label: 'Capital (P)', href: 'principalIC.php', icon: 'fa-coins' },
-                { target: 'i', label: 'Tasa (i)', href: 'tasaIC.php', icon: 'fa-percent' },
-                { target: 'n', label: 'Plazo (n)', href: 'plazoIC.php', icon: 'fa-clock' }
+                { target: 'P', label: 'Principal (P)', href: 'principalIC.php', icon: 'fa-coins' },
+                { target: 'n', label: 'Plazo (n)', href: 'plazoIC.php', icon: 'fa-clock' },
+                { target: 'i', label: 'Tasa (i)', href: 'tasaIC.php', icon: 'fa-percent' }
             ]
         },
         descuento: {
@@ -2167,10 +2167,10 @@
             ejemplos: '../Ejemplos/ejemplos_D.php',
             ejercicios: '../Ejercicios/ejercicios-db.php',
             items: [
-                { target: 'M', label: 'Valor Final (M)', href: 'valorfinalD.php', icon: 'fa-file-invoice-dollar' },
-                { target: 'P', label: 'Capital (P)', href: 'principalD.php', icon: 'fa-coins' },
-                { target: 'd', label: 'Tasa (d)', href: 'tasaD.php', icon: 'fa-percent' },
-                { target: 'n', label: 'Plazo (n)', href: 'plazoD.php', icon: 'fa-clock' }
+                { target: 'M', label: 'Valor Final (F)', href: 'valorfinalD.php', icon: 'fa-file-invoice-dollar' },
+                { target: 'P', label: 'Principal (P)', href: 'principalD.php', icon: 'fa-coins' },
+                { target: 'n', label: 'Plazo (n)', href: 'plazoD.php', icon: 'fa-clock' },
+                { target: 'd', label: 'Tasa (d)', href: 'tasaD.php', icon: 'fa-percent' }
             ]
         },
         amort_ra: {
@@ -2179,9 +2179,9 @@
             ejercicios: '../Ejercicios/ejercicios-aA.php',
             items: [
                 { target: 'P', label: 'Valor Presente (P)', href: 'valorpresenteRA.php', icon: 'fa-landmark' },
-                { target: 'Ra', label: 'Renta (Rₐ)', href: 'rentaanticipadaA.php', icon: 'fa-money-bill-wave' },
-                { target: 'i', label: 'Tasa (i)', href: 'tasaRA.php', icon: 'fa-percent' },
-                { target: 'n', label: 'Plazo (n)', href: 'plazoRA.php', icon: 'fa-clock' }
+                { target: 'Ra', label: 'Renta Anticipada (Rₐ)', href: 'rentaanticipadaA.php', icon: 'fa-money-bill-wave' },
+                { target: 'n', label: 'Plazo (n)', href: 'plazoRA.php', icon: 'fa-clock' },
+                { target: 'i', label: 'Tasa (i)', href: 'tasaRA.php', icon: 'fa-percent' }
             ]
         },
         amort_rv: {
@@ -2190,9 +2190,9 @@
             ejercicios: '../Ejercicios/ejercicios-aV.php',
             items: [
                 { target: 'P', label: 'Valor Presente (P)', href: 'valorpresenteRV.php', icon: 'fa-landmark' },
-                { target: 'Rv', label: 'Renta (Rᵥ)', href: 'rentavencidaA.php', icon: 'fa-money-bill-wave' },
-                { target: 'i', label: 'Tasa (i)', href: 'tasaRV.php', icon: 'fa-percent' },
-                { target: 'n', label: 'Plazo (n)', href: 'plazoRV.php', icon: 'fa-clock' }
+                { target: 'Rv', label: 'Renta Vencida (Rᵥ)', href: 'rentavencidaA.php', icon: 'fa-money-bill-wave' },
+                { target: 'n', label: 'Plazo (n)', href: 'plazoRV.php', icon: 'fa-clock' },
+                { target: 'i', label: 'Tasa (i)', href: 'tasaRV.php', icon: 'fa-percent' }
             ]
         },
         fondo_ra: {
@@ -2201,9 +2201,9 @@
             ejercicios: '../Ejercicios/ejercicios-Fa.php',
             items: [
                 { target: 'F', label: 'Valor Futuro (F)', href: 'valorfuturoRA.php', icon: 'fa-piggy-bank' },
-                { target: 'Ra', label: 'Renta (Rₐ)', href: 'rentaanticipadaF.php', icon: 'fa-money-bill-wave' },
-                { target: 'i', label: 'Tasa (i)', href: 'tasaRA.php', icon: 'fa-percent' },
-                { target: 'n', label: 'Plazo (n)', href: 'plazoRA.php', icon: 'fa-clock' }
+                { target: 'Ra', label: 'Renta Anticipada (Rₐ)', href: 'rentaanticipadaF.php', icon: 'fa-money-bill-wave' },
+                { target: 'n', label: 'Plazo (n)', href: 'plazoRA.php', icon: 'fa-clock' },
+                { target: 'i', label: 'Tasa (i)', href: 'tasaRA.php', icon: 'fa-percent' }
             ]
         },
         fondo_rv: {
@@ -2212,9 +2212,9 @@
             ejercicios: '../Ejercicios/ejercicios-Fv.php',
             items: [
                 { target: 'F', label: 'Valor Futuro (F)', href: 'valorfuturoRV.php', icon: 'fa-piggy-bank' },
-                { target: 'Rv', label: 'Renta (Rᵥ)', href: 'rentavencidaF.php', icon: 'fa-money-bill-wave' },
-                { target: 'i', label: 'Tasa (i)', href: 'tasaRV.php', icon: 'fa-percent' },
-                { target: 'n', label: 'Plazo (n)', href: 'plazoRV.php', icon: 'fa-clock' }
+                { target: 'Rv', label: 'Renta Vencida (Rᵥ)', href: 'rentavencidaF.php', icon: 'fa-money-bill-wave' },
+                { target: 'n', label: 'Plazo (n)', href: 'plazoRV.php', icon: 'fa-clock' },
+                { target: 'i', label: 'Tasa (i)', href: 'tasaRV.php', icon: 'fa-percent' }
             ]
         }
     };

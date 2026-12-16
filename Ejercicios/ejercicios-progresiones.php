@@ -21,23 +21,23 @@ mafi_page_start('Ejercicios: Progresiones Aritméticas y Geométricas', [
                 <div class="definition-block">
                     <h3 id="ejercicio1">Ejercicio 1. Aplicación de fórmulas de Progresiones</h3>
                     <p>Con base a la información proporcionada obtenga los datos faltantes:</p>
-                    <ul class="exercise-grid">
-                        <li>a) \(a_7 = 7;\ a_8 = 7.75;\ a_9 = 8.5;\ n = 18;\ a_n = ?\)</li>
-                        <li>b) \(a_n = 85;\ d = -3.25;\ n = 21;\ a_1 = ?\)</li>
-                        <li>c) \(a_1 = 28;\ a_n = 665;\ d = 13;\ n = ?\)</li>
-                        <li>d) \(a_{11} = 38;\ a_{41} = 5;\ d = ?\)</li>
-                        <li>e) \(a_1 = 550;\ a_2 = 545;\ a_3 = 540;\ n = 50;\ S_n = ?\)</li>
-                        <li>f) \(S_{21} = 63,798;\ d = -9;\ a_1 = ?\)</li>
-                        <li>g) \(a_1 = 116;\ S_{44} = -18,546;\ d = ?\)</li>
-                        <li>h) \(a_1 = -36;\ S_n = -286;\ d = 2;\ n = ?\)</li>
-                        <li>i) \(a_{14} = 9,011.2;\ a_{25} = 18,454,937.6;\ r = ?;\ a_1 = ?;\ S_{25} = ?\)</li>
-                        <li>j) \(a_1 = -500,000;\ S_n = -24,628,906.25;\ r = 1.5;\ a_n = ?;\ n = ?\)</li>
-                        <li>k) \(a_{10} = 20,132.6592;\ r = 0.8;\ a_1 = ?;\ S_{10} = ?\)</li>
-                        <li>l) \(a_1 = -36;\ S_{93} = -359.98;\ r = ?\)</li>
-                        <li>m) \(a_1 = 14,718;\ S_n = 77,511,717.9929;\ r = 1.2;\ n = ?\)</li>
-                        <li>n) \(a_1 = 1,370,000;\ S_n = 2,490,893.44;\ r = 0.45;\ n = ?\)</li>
-                        <li>o) \(a_1 = -80;\ S_n = -63,772,880;\ a_n = -42,515,280;\ r = ?;\ n = ?\)</li>
-                        <li>p) \(a_1 = 1;\ a_2 = 5;\ a_3 = 25;\ S_n = 61,035,156;\ r = ?;\ n = ?;\ a_n = ?\)</li>
+                    <ul class="exercise-grid-formulas">
+                        <li><span class="ex-letter">a)</span><span class="ex-math">\(a_7 = 7\); &nbsp;\(a_8 = 7.75\); &nbsp;\(a_9 = 8.5\); &nbsp;\(n = 18\); &nbsp;\(a_n = ?\)</span></li>
+                        <li><span class="ex-letter">b)</span><span class="ex-math">\(a_n = 85\); &nbsp;\(d = -3.25\); &nbsp;\(n = 21\); &nbsp;\(a_1 = ?\)</span></li>
+                        <li><span class="ex-letter">c)</span><span class="ex-math">\(a_1 = 28\); &nbsp;\(a_n = 665\); &nbsp;\(d = 13\); &nbsp;\(n = ?\)</span></li>
+                        <li><span class="ex-letter">d)</span><span class="ex-math">\(a_{11} = 38\); &nbsp;\(a_{41} = 5\); &nbsp;\(d = ?\)</span></li>
+                        <li><span class="ex-letter">e)</span><span class="ex-math">\(a_1 = 550\); &nbsp;\(a_2 = 545\); &nbsp;\(a_3 = 540\); &nbsp;\(n = 50\); &nbsp;\(S_n = ?\)</span></li>
+                        <li><span class="ex-letter">f)</span><span class="ex-math">\(S_{21} = 63,798\); &nbsp;\(d = -9\); &nbsp;\(a_1 = ?\)</span></li>
+                        <li><span class="ex-letter">g)</span><span class="ex-math">\(a_1 = 116\); &nbsp;\(S_{44} = -18,546\); &nbsp;\(d = ?\)</span></li>
+                        <li><span class="ex-letter">h)</span><span class="ex-math">\(a_1 = -36\); &nbsp;\(S_n = -286\); &nbsp;\(d = 2\); &nbsp;\(n = ?\)</span></li>
+                        <li><span class="ex-letter">i)</span><span class="ex-math">\(a_{14} = 9,011.2\); &nbsp;\(a_{25} = 18,454,937.6\); &nbsp;\(r = ?\); &nbsp;\(a_1 = ?\); &nbsp;\(S_{25} = ?\)</span></li>
+                        <li><span class="ex-letter">j)</span><span class="ex-math">\(a_1 = -500,000\); &nbsp;\(S_n = -24,628,906.25\); &nbsp;\(r = 1.5\); &nbsp;\(a_n = ?\); &nbsp;\(n = ?\)</span></li>
+                        <li><span class="ex-letter">k)</span><span class="ex-math">\(a_{10} = 20,132.6592\); &nbsp;\(r = 0.8\); &nbsp;\(a_1 = ?\); &nbsp;\(S_{10} = ?\)</span></li>
+                        <li><span class="ex-letter">l)</span><span class="ex-math">\(a_1 = -36\); &nbsp;\(S_{93} = -359.98\); &nbsp;\(r = ?\)</span></li>
+                        <li><span class="ex-letter">m)</span><span class="ex-math">\(a_1 = 14,718\); &nbsp;\(S_n = 77,511,717.9929\); &nbsp;\(r = 1.2\); &nbsp;\(n = ?\)</span></li>
+                        <li><span class="ex-letter">n)</span><span class="ex-math">\(a_1 = 1,370,000\); &nbsp;\(S_n = 2,490,893.44\); &nbsp;\(r = 0.45\); &nbsp;\(n = ?\)</span></li>
+                        <li><span class="ex-letter">o)</span><span class="ex-math">\(a_1 = -80\); &nbsp;\(S_n = -63,772,880\); &nbsp;\(a_n = -42,515,280\); &nbsp;\(r = ?\); &nbsp;\(n = ?\)</span></li>
+                        <li><span class="ex-letter">p)</span><span class="ex-math">\(a_1 = 1\); &nbsp;\(a_2 = 5\); &nbsp;\(a_3 = 25\); &nbsp;\(S_n = 61,035,156\); &nbsp;\(r = ?\); &nbsp;\(n = ?\); &nbsp;\(a_n = ?\)</span></li>
                     </ul>
                 </div>
 
@@ -95,23 +95,23 @@ mafi_page_start('Ejercicios: Progresiones Aritméticas y Geométricas', [
             <section id="respuestas-seccion">
                 <h2 id="respuestas">Respuestas de los Ejercicios Propuestos</h2>
                 <div class="definition-block">
-                    <ul class="exercise-grid">
-                        <li><strong>1. a)</strong> \(a_n = 19.75\)</li>
-                        <li><strong>b)</strong> \(a_1 = 150\)</li>
-                        <li><strong>c)</strong> \(n = 50\)</li>
-                        <li><strong>d)</strong> \(d = -1.1\)</li>
-                        <li><strong>e)</strong> \(S_n = 21,375\)</li>
-                        <li><strong>f)</strong> \(a_1 = 3,128\)</li>
-                        <li><strong>g)</strong> \(d = -25\)</li>
-                        <li><strong>h)</strong> \(n = 11;\ n = 26\)</li>
-                        <li><strong>i)</strong> \(r = 2;\ a_1 = 1.1;\ S_{25} = 36,909,874.10\)</li>
-                        <li><strong>j)</strong> \(a_n = -8,542,968.75;\ n = 8\)</li>
-                        <li><strong>k)</strong> \(a_1 = 150,000;\ S_{10} = 669,469.3632\)</li>
-                        <li><strong>l)</strong> \(r = 0.9\)</li>
-                        <li><strong>m)</strong> \(n = 48\)</li>
-                        <li><strong>n)</strong> \(n = 15\)</li>
-                        <li><strong>o)</strong> \(r = 3;\ n = 13\)</li>
-                        <li><strong>p)</strong> \(r = 5;\ n = 12;\ a_n = 48,828,125\)</li>
+                    <ul class="exercise-grid-answers">
+                        <li><span class="ex-letter">1. a)</span><span class="ex-math">\(a_n = 19.75\)</span></li>
+                        <li><span class="ex-letter">b)</span><span class="ex-math">\(a_1 = 150\)</span></li>
+                        <li><span class="ex-letter">c)</span><span class="ex-math">\(n = 50\)</span></li>
+                        <li><span class="ex-letter">d)</span><span class="ex-math">\(d = -1.1\)</span></li>
+                        <li><span class="ex-letter">e)</span><span class="ex-math">\(S_n = 21,375\)</span></li>
+                        <li><span class="ex-letter">f)</span><span class="ex-math">\(a_1 = 3,128\)</span></li>
+                        <li><span class="ex-letter">g)</span><span class="ex-math">\(d = -25\)</span></li>
+                        <li><span class="ex-letter">h)</span><span class="ex-math">\(n = 11\); &nbsp;\(n = 26\)</span></li>
+                        <li><span class="ex-letter">i)</span><span class="ex-math">\(r = 2\); &nbsp;\(a_1 = 1.1\); &nbsp;\(S_{25} = 36,909,874.10\)</span></li>
+                        <li><span class="ex-letter">j)</span><span class="ex-math">\(a_n = -8,542,968.75\); &nbsp;\(n = 8\)</span></li>
+                        <li><span class="ex-letter">k)</span><span class="ex-math">\(a_1 = 150,000\); &nbsp;\(S_{10} = 669,469.3632\)</span></li>
+                        <li><span class="ex-letter">l)</span><span class="ex-math">\(r = 0.9\)</span></li>
+                        <li><span class="ex-letter">m)</span><span class="ex-math">\(n = 48\)</span></li>
+                        <li><span class="ex-letter">n)</span><span class="ex-math">\(n = 15\)</span></li>
+                        <li><span class="ex-letter">o)</span><span class="ex-math">\(r = 3\); &nbsp;\(n = 13\)</span></li>
+                        <li><span class="ex-letter">p)</span><span class="ex-math">\(r = 5\); &nbsp;\(n = 12\); &nbsp;\(a_n = 48,828,125\)</span></li>
                     </ul>
                     <p><strong>2.</strong> \(n = 81\) piezas; \(a_{81} = 240\) segundos \(= 4\) minutos</p>
                     <p><strong>3.</strong> \(a_1 = \$350;\ a_{20} = \$825\)</p>

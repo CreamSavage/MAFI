@@ -2850,9 +2850,73 @@ h1, h2, h3, h4,
     margin-top: 1rem;
 }
 
+.exercise-grid > li {
+    overflow-x: auto;
+    overflow-wrap: break-word;
+}
+
+.exercise-grid-formulas,
+.exercise-grid-answers {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.6rem;
+    list-style: none;
+    padding-left: 0;
+    margin: 1rem 0 1.25rem;
+}
+
+.exercise-grid-answers {
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 0.6rem 0.9rem;
+}
+
+.exercise-grid-formulas > li,
+.exercise-grid-answers > li {
+    display: flex;
+    align-items: baseline;
+    gap: 0.65rem;
+    padding: 0.62rem 0.9rem;
+    border-radius: 10px;
+    background: var(--fondo-suave, #f8fafc);
+    border: 1px solid var(--borde-color, #dce5f2);
+    line-height: 1.65;
+    min-width: 0;
+}
+
+.exercise-grid-formulas .ex-letter,
+.exercise-grid-answers .ex-letter {
+    flex: 0 0 auto;
+    font-weight: 800;
+    color: var(--unam-azul, #002B7A);
+    min-width: 1.8rem;
+}
+
+.exercise-grid-formulas .ex-math,
+.exercise-grid-answers .ex-math {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow-wrap: break-word;
+    overflow-x: auto;
+}
+
+html[data-theme="oscuro"] .exercise-grid-formulas > li,
+html[data-theme="oscuro"] .exercise-grid-answers > li {
+    background: rgba(19, 34, 59, 0.85);
+    border-color: rgba(96, 165, 250, 0.22);
+    color: #e6edf7;
+}
+
+html[data-theme="oscuro"] .exercise-grid-formulas .ex-letter,
+html[data-theme="oscuro"] .exercise-grid-answers .ex-letter {
+    color: #f3c867;
+}
+
 @media (max-width: 768px) {
     .exercise-grid {
         grid-template-columns: repeat(2, 1fr);
+    }
+    .exercise-grid-answers {
+        grid-template-columns: 1fr;
     }
 }
 

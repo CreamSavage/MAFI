@@ -73,15 +73,16 @@ $partesNombre = preg_split('/\s+/', trim($nombreMostrar));
 if (!empty($partesNombre[0])) $iniciales .= mb_strtoupper(mb_substr($partesNombre[0], 0, 1));
 if (!empty($partesNombre[1])) $iniciales .= mb_strtoupper(mb_substr($partesNombre[1], 0, 1));
 if ($iniciales === '') $iniciales = 'U';
+$primerNombre = !empty($partesNombre[0]) ? $partesNombre[0] : 'Usuario';
 ?>
 <header class="header-wrapper">
     <nav class="navbar navbar-expand-lg navbar-dark navbar-fixed">
         <div class="container-fluid px-3 px-lg-4">
             <a class="navbar-brand d-flex align-items-center" href="<?php echo e(app_path('temas.php')); ?>">
-                <img src="<?php echo e(app_path('img/logo_fes.png?v=' . (defined('MAFI_ASSET_VERSION') ? MAFI_ASSET_VERSION : '20261117c'))); ?>" alt="Logo FES Cuautitlán" class="header-logo-fesc">
-                <div class="d-flex flex-column align-items-start">
-                    <span class="header-brand-inst">Universidad Nacional Autónoma de México</span>
-                    <span class="header-brand-fac">FES Cuautitlán · Sistema MAFI</span>
+                <img src="<?php echo e(app_path('img/logo_fes_blanco.png?v=' . (defined('MAFI_ASSET_VERSION') ? MAFI_ASSET_VERSION : '20261216i'))); ?>" alt="UNAM FES Cuautitlán" class="header-logo-fesc">
+                <div class="header-brand-text d-flex flex-column align-items-start">
+                    <span class="header-brand-fac">Sistema MAFI</span>
+                    <span class="header-brand-inst">Matemáticas Financieras</span>
                 </div>
             </a>
 
@@ -96,7 +97,7 @@ if ($iniciales === '') $iniciales = 'U';
                     </li>
                     <li class="nav-item dropdown">
                         <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownModulos" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                            <i class="fas fa-th-large me-1"></i>Módulos
+                            Módulos
                         </a>
                         <ul class="dropdown-menu dropdown-menu-modulos dropdown-menu-end" aria-labelledby="navbarDropdownModulos">
                             <li><h6 class="dropdown-header text-uppercase fw-bold">Conceptos y Operaciones</h6></li>
@@ -120,14 +121,18 @@ if ($iniciales === '') $iniciales = 'U';
                     <?php if ($rolActual === 'administrador'): ?>
                     <li class="nav-item">
                         <a class="nav-link <?php echo (strpos($currentPath, '/admin/') !== false) ? 'active' : ''; ?>" href="<?php echo e(app_path('admin/dashboard.php')); ?>" title="Panel de Administración">
-                            <i class="fas fa-shield-alt me-1"></i>Admin
+                            Admin
                         </a>
                     </li>
                     <?php endif; ?>
 
+                    <li class="nav-item d-none d-lg-block" aria-hidden="true">
+                        <span class="header-nav-sep"></span>
+                    </li>
+
                     <li class="nav-item d-flex align-items-center">
                         <button type="button"
-                                class="nav-link btn btn-link nav-theme-toggle px-2"
+                                class="nav-link btn btn-link nav-theme-toggle header-icon-btn"
                                 data-theme-toggle
                                 data-endpoint="<?php echo e(app_path('Perfil/toggle_tema.php')); ?>"
                                 data-csrf="<?php echo e(csrf_token()); ?>"
@@ -138,7 +143,7 @@ if ($iniciales === '') $iniciales = 'U';
                     </li>
 
                     <li class="nav-item dropdown nav-item-notificacion">
-                        <a class="nav-link dropdown-toggle nav-link-oro" href="#" id="navbarDropdownNotif" role="button" data-bs-toggle="dropdown" aria-expanded="false" title="Notificaciones">
+                        <a class="nav-link header-icon-btn" href="#" id="navbarDropdownNotif" role="button" data-bs-toggle="dropdown" aria-expanded="false" title="Notificaciones">
                             <i class="fas fa-bell"></i>
                             <?php if ($conteo_notificaciones_nuevas > 0): ?>
                                 <span class="notificacion-punto" aria-label="Notificaciones nuevas"></span>
@@ -179,10 +184,9 @@ if ($iniciales === '') $iniciales = 'U';
                     </li>
 
                     <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle nav-link-oro d-flex align-items-center" href="#" id="navbarDropdownMenuLink" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                            <span class="mafi-user-avatar me-1"><?php echo e($iniciales); ?></span>
-                            <span class="d-none d-sm-inline"><?php echo e($nombreMostrar); ?></span>
-                            <span class="badge <?php echo e($claseBadge); ?> ms-1 mafi-role-pill"><?php echo e($textoBadge); ?></span>
+                        <a class="nav-link dropdown-toggle header-user-trigger d-flex align-items-center" href="#" id="navbarDropdownMenuLink" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <span class="mafi-user-avatar me-2"><?php echo e($iniciales); ?></span>
+                            <span class="d-none d-sm-inline"><?php echo e($primerNombre); ?></span>
                         </a>
                         <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdownMenuLink">
                             <li class="px-3 py-2 text-muted small border-bottom">

@@ -6315,50 +6315,170 @@ html[data-theme="oscuro"] {
     --sombra-hover: 0 8px 20px rgba(0, 0, 0, 0.32);
 }
 
-/* --- Navbar UNAM sobria y compacta --- */
+/* --- Navbar UNAM sobria, limpia y con escudo protagonista sin bordes --- */
 .header-wrapper {
     background: var(--unam-azul) !important;
-    border-bottom: 2px solid var(--unam-oro) !important;
-    box-shadow: 0 1px 10px rgba(0, 20, 60, 0.12) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+    box-shadow: 0 2px 12px rgba(0, 20, 60, 0.1) !important;
 }
 
 html[data-theme="oscuro"] .header-wrapper {
     background: #0D182C !important;
-    border-bottom-color: rgba(212, 175, 55, 0.55) !important;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.14) !important;
 }
 
 .navbar-fixed {
-    padding: 0.45rem 0 !important;
+    padding: 0.55rem 0 !important;
+}
+
+.navbar-brand {
+    padding: 0 !important;
+    gap: 0.9rem;
 }
 
 .navbar-brand img,
 .header-logo-fesc {
-    height: 48px !important;
-    max-width: 44px !important;
-    margin-right: 12px !important;
-    border-width: 1.5px !important;
-    border-radius: 9px !important;
-    padding: 3px 4px !important;
+    height: 76px !important;
+    width: auto !important;
+    max-width: none !important;
+    margin-right: 0 !important;
+    border: none !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
     box-shadow: none !important;
+    object-fit: contain;
+    display: block;
 }
 
 .navbar-brand:hover img,
 .navbar-brand:hover .header-logo-fesc {
     transform: none !important;
     box-shadow: none !important;
+    opacity: 0.94;
 }
 
-.header-brand-inst,
-.navbar-brand .d-flex span:first-child {
-    font-size: 0.72rem !important;
-    opacity: 0.84;
+.header-brand-text {
+    padding-left: 0.9rem;
+    border-left: 1px solid rgba(255, 255, 255, 0.22);
 }
 
 .header-brand-fac,
-.navbar-brand .d-flex span:last-child {
-    font-size: 1.12rem !important;
+.navbar-brand .header-brand-text .header-brand-fac {
+    font-size: 1.2rem !important;
     font-weight: 700 !important;
-    letter-spacing: 0.2px !important;
+    letter-spacing: -0.01em !important;
+    color: #ffffff !important;
+    line-height: 1.2 !important;
+    text-shadow: none !important;
+}
+
+.header-brand-inst,
+.navbar-brand .header-brand-text .header-brand-inst {
+    font-size: 0.78rem !important;
+    font-weight: 400 !important;
+    letter-spacing: 0.01em !important;
+    color: rgba(255, 255, 255, 0.76) !important;
+    line-height: 1.25 !important;
+}
+
+.header-wrapper .navbar-nav {
+    gap: 0.25rem;
+}
+
+.header-wrapper .navbar-nav .nav-link {
+    font-size: 0.92rem;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.86) !important;
+    padding: 0.45rem 0.8rem !important;
+    border-radius: 8px;
+    margin: 0;
+}
+
+.header-wrapper .navbar-nav .nav-link:hover {
+    color: #ffffff !important;
+    background: rgba(255, 255, 255, 0.1) !important;
+    transform: none !important;
+}
+
+.header-wrapper .navbar-nav .nav-link.active {
+    background: rgba(255, 255, 255, 0.14) !important;
+    color: #ffffff !important;
+    font-weight: 600;
+}
+
+.header-wrapper .navbar-nav .nav-link.active::before {
+    display: none !important;
+}
+
+.header-nav-sep {
+    display: block;
+    width: 1px;
+    height: 22px;
+    background: rgba(255, 255, 255, 0.2);
+    margin: 0 0.45rem;
+}
+
+.header-icon-btn {
+    width: 36px;
+    height: 36px;
+    padding: 0 !important;
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    color: rgba(255, 255, 255, 0.84) !important;
+    border-radius: 8px !important;
+}
+
+.header-icon-btn:hover {
+    color: #ffffff !important;
+    background: rgba(255, 255, 255, 0.12) !important;
+}
+
+.header-user-trigger {
+    color: rgba(255, 255, 255, 0.92) !important;
+    font-weight: 500 !important;
+    padding: 0.32rem 0.65rem !important;
+}
+
+.header-user-trigger .mafi-user-avatar {
+    width: 30px;
+    height: 30px;
+    font-size: 0.76rem;
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    color: #ffffff;
+}
+
+@media (max-width: 768px) {
+    .navbar-brand img,
+    .header-logo-fesc {
+        height: 62px !important;
+    }
+    .header-brand-text {
+        padding-left: 0.7rem;
+    }
+    .header-brand-fac,
+    .navbar-brand .header-brand-text .header-brand-fac {
+        font-size: 1.05rem !important;
+    }
+    .header-brand-inst,
+    .navbar-brand .header-brand-text .header-brand-inst {
+        font-size: 0.72rem !important;
+    }
+}
+
+@media (max-width: 576px) {
+    .navbar-brand {
+        gap: 0.65rem;
+    }
+    .navbar-brand img,
+    .header-logo-fesc {
+        height: 54px !important;
+    }
+    .header-brand-text {
+        padding-left: 0.65rem;
+    }
 }
 
 /* --- Botones limpios y sólidos (sin degradados llamativos ni brillos) --- */

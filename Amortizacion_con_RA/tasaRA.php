@@ -271,8 +271,8 @@ const periodicityMap = MAFICalc.PERIODICITY_SINGULAR;
             const resultadoFinal = document.getElementById('resultado-final');
             
             if (isNaN(i_base) || !isFinite(i_base) || i_base < 0) {
-                i_result_cell.textContent = "Error";
-                sustLinea1.textContent = "No se puede calcular. Verificar que P < (Ra * n).";
+                i_result_cell.textContent = "Pago insuficiente";
+                sustLinea1.textContent = "Pago insuficiente: aumente Rₐ o disminuya P (se requiere Rₐ · n > P).";
                 resultadoFinal.textContent = "";
             } else {
                 const i_text = `i = ${(i_base * 100).toFixed(4)}% (${periodicityMap[m_ra] || ''})`;

@@ -1300,117 +1300,42 @@
         const isFund = moduleKey === 'fondo_ra' || moduleKey === 'fondo_rv';
 
         const W = 640;
-        const H = 196;
-        const axisY = 104;
-        const xStart = 70;
-        const xEnd = 562;
+        const H = 204;
+        const boxY = 50;
+        const boxH = 44;
+        const boxBot = boxY + boxH; // 94
+        const arrEndY = 128;
+        const dashY = 110;
+        const symY = 148;
+        const pillY = 180;
+        const xL = 56;
+        const xR = 584;
 
-        const fmtTickN = (val) => {
-            if (!Number.isFinite(val) || val <= 0) return 'n';
-            const rounded = Math.round(val);
-            return Math.abs(val - rounded) < 1e-4 ? String(rounded) : val.toFixed(2);
-        };
-        const fmtTickNMinus1 = (val) => {
-            if (!Number.isFinite(val) || val <= 1) return 'n-1';
-            const prev = val - 1;
-            const rounded = Math.round(prev);
-            return Math.abs(prev - rounded) < 1e-4 ? String(rounded) : prev.toFixed(2);
-        };
-
-        // Determine ticks on axis
-        const hasExactSmallN = !isPerpetuity && Number.isFinite(nVal) && nVal >= 1 && nVal <= 5 && Math.abs(nVal - Math.round(nVal)) < 1e-4;
-        let ticks = [];
-        let ellipsisX = null;
-
-        if (isPerpetuity) {
-            const xs = [xStart, xStart + 100, xStart + 200, xStart + 300, xEnd];
-            ticks = [
-                { x: xs[0], label: '0', role: 'zero' },
-                { x: xs[1], label: '1', role: 'mid' },
-                { x: xs[2], label: '2', role: 'mid' },
-                { x: xs[3], label: '3', role: 'mid' },
-                { x: xs[4], label: '∞', role: 'last' },
-            ];
-            ellipsisX = (xs[3] + xs[4]) / 2;
-        } else if (hasExactSmallN) {
-            const count = Math.round(nVal);
-            for (let k = 0; k <= count; k++) {
-                const x = xStart + ((xEnd - xStart) * k) / count;
-                ticks.push({
-                    x,
-                    label: String(k),
-                    role: k === 0 ? 'zero' : (k === count ? 'last' : (k === count - 1 ? 'prev' : 'mid')),
-                });
-            }
-        } else if (isSingle) {
-            const nLbl = (hasCalc || (Number.isFinite(nVal) && nVal > 0)) ? fmtTickN(nVal) : 'n';
-            ticks = [
-                { x: xStart, label: '0', role: 'zero' },
-                { x: xStart + 115, label: '1', role: 'mid' },
-                { x: xStart + 230, label: '2', role: 'mid' },
-                { x: xEnd, label: nLbl, role: 'last' },
-            ];
-            ellipsisX = (xStart + 230 + xEnd) / 2;
-        } else {
-            const nLbl = (hasCalc || (Number.isFinite(nVal) && nVal > 0)) ? fmtTickN(nVal) : 'n';
-            const prevLbl = (hasCalc || (Number.isFinite(nVal) && nVal > 1)) ? fmtTickNMinus1(nVal) : 'n-1';
-            const xs = [xStart, xStart + 86, xStart + 172, xEnd - 96, xEnd];
-            ticks = [
-                { x: xs[0], label: '0', role: 'zero' },
-                { x: xs[1], label: '1', role: 'mid' },
-                { x: xs[2], label: '2', role: 'mid' },
-                { x: xs[3], label: prevLbl, role: 'prev' },
-                { x: xs[4], label: nLbl, role: 'last' },
-            ];
-            ellipsisX = (xs[2] + xs[3]) / 2;
-        }
+        // Excel-faithful TRUNC(n, 0) for period box labels (tolerating IEEE-754 dust like 8.999999999)
+        const hasValidN = !isPerpetuity && Number.isFinite(nVal) && nVal > 0;
+        const nTrunc = hasValidN ? Math.max(1, Math.trunc(nVal + 1e-6)) : NaN;
+        const nBoxLbl = isPerpetuity ? '∞' : (Number.isFinite(nTrunc) ? String(nTrunc) : 'n');
+        const nNextLbl = isPerpetuity ? '∞' : (Number.isFinite(nTrunc) ? String(nTrunc + 1) : 'n + 1');
 
         const parts = [];
-        parts.push(`<svg class="mafi-timeline-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Diagrama de tiempo del cálculo financiero">`);
+        parts.push(`<svg class="mafi-timeline-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Diagrama de tiempo financiero fiel al simulador MAFI">`);
         parts.push(`<defs>
-            <marker id="tl-arr-axis" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M 0 1 L 10 5 L 0 9 z" class="tl-axis-head" />
+            <marker id="tl-arr-flow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" class="tl-flow-head" />
             </marker>
-            <marker id="tl-arr-in" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
-                <path d="M 0 1 L 10 5 L 0 9 z" class="tl-in-head" />
+            <marker id="tl-arr-ff" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" class="tl-ff-head" />
             </marker>
-            <marker id="tl-arr-out" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
-                <path d="M 0 1 L 10 5 L 0 9 z" class="tl-out-head" />
-            </marker>
-            <marker id="tl-arr-target" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+            <marker id="tl-arr-target" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto">
                 <path d="M 0 1 L 10 5 L 0 9 z" class="tl-target-head" />
+            </marker>
+            <marker id="tl-arr-dash" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" class="tl-dash-head" />
             </marker>
         </defs>`);
 
-        // Main time axis
-        parts.push(`<line x1="${xStart - 22}" y1="${axisY}" x2="${xEnd + 28}" y2="${axisY}" class="tl-axis" marker-end="url(#tl-arr-axis)" />`);
-        parts.push(`<text x="${xEnd + 34}" y="${axisY + 4}" class="tl-axis-unit">t</text>`);
-
-        // Ellipsis dots on axis
-        if (ellipsisX !== null) {
-            parts.push(`<rect x="${ellipsisX - 20}" y="${axisY - 8}" width="40" height="16" rx="4" class="tl-ellipsis-bg" />`);
-            parts.push(`<text x="${ellipsisX}" y="${axisY + 4}" text-anchor="middle" class="tl-ellipsis-txt">• • •</text>`);
-        }
-
-        // Tick marks & period labels
-        ticks.forEach((tk) => {
-            const isTargetN = target === 'n' && tk.role === 'last';
-            parts.push(`<line x1="${tk.x}" y1="${axisY - 6}" x2="${tk.x}" y2="${axisY + 6}" class="tl-tick${isTargetN ? ' tl-tick-target' : ''}" />`);
-            parts.push(`<circle cx="${tk.x}" cy="${axisY}" r="3.2" class="tl-dot${isTargetN ? ' tl-dot-target' : ''}" />`);
-            // Place period number slightly offset so it never collides with vertical arrows
-            const labelY = axisY + 19;
-            if (isTargetN) {
-                const pillW = Math.max(32, tk.label.length * 8 + 14);
-                parts.push(`<rect x="${tk.x - pillW / 2}" y="${axisY + 8}" width="${pillW}" height="18" rx="9" class="tl-pill-target" />`);
-                parts.push(`<text x="${tk.x}" y="${axisY + 20.5}" text-anchor="middle" class="tl-pill-target-txt">${escapeSvgText(tk.label)}</text>`);
-            } else {
-                parts.push(`<text x="${tk.x}" y="${labelY}" text-anchor="middle" class="tl-tick-lbl">${escapeSvgText(tk.label)}</text>`);
-            }
-        });
-
-        // Helper for labeled pill above/below an arrow
         const drawPill = (cx, cy, text, cls, titleText) => {
-            const w = Math.min(235, Math.max(58, text.length * 7.2 + 22));
+            const w = Math.min(235, Math.max(58, text.length * 7.1 + 22));
             const h = 23;
             const safeX = Math.max(w / 2 + 8, Math.min(W - w / 2 - 8, cx));
             const titleTag = titleText ? `<title>${escapeSvgText(titleText)}</title>` : '';
@@ -1420,97 +1345,329 @@
             </g>`);
         };
 
-        const zeroTick = ticks[0];
-        const lastTick = ticks[ticks.length - 1];
+        const drawFF = (cx) => {
+            const safeX = Math.max(24, Math.min(W - 24, cx));
+            parts.push(`<g class="tl-ff-badge"><title>Fecha Focal (FF)</title>
+                <rect x="${safeX - 18}" y="12" width="36" height="22" rx="6" class="tl-ff-bg" />
+                <text x="${safeX}" y="27" text-anchor="middle" class="tl-ff-txt">FF</text>
+            </g>`);
+        };
+
+        const drawPeriodBox = (x, w, label, kind = 'normal', isTargetBox = false) => {
+            const cls = kind === 'inactive'
+                ? 'tl-pbox tl-pbox-inactive'
+                : (kind === 'extra' ? 'tl-pbox tl-pbox-extra' : 'tl-pbox');
+            const tCls = isTargetBox ? 'tl-pbox-txt tl-pbox-txt-target' : 'tl-pbox-txt';
+            parts.push(`<rect x="${x}" y="${boxY}" width="${w}" height="${boxH}" class="${cls}${isTargetBox ? ' tl-pbox-target' : ''}" />`);
+            parts.push(`<text x="${x + w / 2}" y="${boxY + boxH / 2 + 5.5}" text-anchor="middle" class="${tCls}">${escapeSvgText(label)}</text>`);
+        };
+
+        const drawDownArrow = (x, style = 'flow', fromFF = false) => {
+            const lineCls = style === 'target' ? 'tl-vvec-target' : (style === 'ff' ? 'tl-vvec-ff' : 'tl-vvec-flow');
+            const mk = style === 'target' ? 'tl-arr-target' : (style === 'ff' ? 'tl-arr-ff' : 'tl-arr-flow');
+            const startY = fromFF ? 35 : boxBot;
+            parts.push(`<line x1="${x}" y1="${startY}" x2="${x}" y2="${arrEndY}" class="${lineCls}" marker-end="url(#${mk})" />`);
+        };
+
+        const drawDashDir = (xFrom, xTo) => {
+            const pad = xTo < xFrom ? 6 : -6;
+            parts.push(`<line x1="${xFrom}" y1="${dashY}" x2="${xTo + pad}" y2="${dashY}" class="tl-dash-arrow" marker-end="url(#tl-arr-dash)" />`);
+        };
+
+        const drawFlowSym = (x, text, isTarget = false, isAccent = false) => {
+            const cls = isTarget ? 'tl-sym-target' : (isAccent ? 'tl-sym-ff' : 'tl-sym-flow');
+            parts.push(`<text x="${x}" y="${symY}" text-anchor="middle" class="${cls}">${escapeSvgText(text)}</text>`);
+        };
+
+        const drawPairedFrame = (x, leftTxt, rightTxt, leftAccent, rightAccent, leftTarget, rightTarget) => {
+            const w = 68;
+            const safeX = Math.max(w / 2 + 6, Math.min(W - w / 2 - 6, x));
+            parts.push(`<rect x="${safeX - w / 2}" y="${symY - 14}" width="${w}" height="22" rx="5" class="tl-pair-frame" />`);
+            parts.push(`<line x1="${safeX}" y1="${symY - 10}" x2="${safeX}" y2="${symY + 4}" class="tl-pair-sep" />`);
+            const c1 = leftTarget ? 'tl-sym-target' : (leftAccent ? 'tl-sym-ff' : 'tl-sym-flow');
+            const c2 = rightTarget ? 'tl-sym-target' : (rightAccent ? 'tl-sym-ff' : 'tl-sym-flow');
+            parts.push(`<text x="${safeX - 16}" y="${symY + 2}" text-anchor="middle" class="${c1}">${escapeSvgText(leftTxt)}</text>`);
+            parts.push(`<text x="${safeX + 16}" y="${symY + 2}" text-anchor="middle" class="${c2}">${escapeSvgText(rightTxt)}</text>`);
+        };
+
+        // Top info chips (rate & term) placed cleanly away from FF badge
+        const rateSym = isDiscount ? 'd' : (moduleKey === 'interes_simple' ? 'iₛ' : 'i');
+        const rateIsTarget = target === 'i' || target === 'd';
+        const nIsTarget = target === 'n';
+        let rateChipTxt = rateLabel
+            ? `${rateSym} = ${rateLabel}${ratePeriod ? ' ' + ratePeriod : ''}`
+            : (rateIsTarget ? `${rateSym} = ¿?` : `${rateSym} (tasa)`);
+        if (isDiscount && Number.isFinite(D) && D > 0 && !rateIsTarget) {
+            rateChipTxt = `${rateSym} = ${rateLabel || '?'}  ·  D = ${formatTimelineMoney(D)}`;
+        }
+        const nChipTxt = isPerpetuity
+            ? 'n = ∞ (Perpetuidad)'
+            : (hasValidN
+                ? `n = ${formatPeriodResult(nVal)}${nUnit ? ' ' + nUnit.toLowerCase() : ''}`
+                : (nIsTarget ? 'n = ¿?' : `n${nUnit ? ' ' + nUnit.toLowerCase() : ' periodos'}`));
 
         if (isSingle) {
+            // Single-flow UNAM box diagram: [ 1 ] [ ... ] [ n ]
             const pIsTarget = target === 'P';
             const fIsTarget = target === 'F' || target === 'M';
-            const rIsTarget = target === 'i' || target === 'd';
+            const ffLeft = pIsTarget || (isDiscount && !fIsTarget);
+
+            // Build period boxes
+            if (hasValidN && nTrunc >= 1 && nTrunc <= 4) {
+                const bw = (xR - xL) / nTrunc;
+                for (let k = 1; k <= nTrunc; k++) {
+                    drawPeriodBox(xL + (k - 1) * bw, bw, String(k), 'normal', nIsTarget && k === nTrunc);
+                }
+            } else {
+                drawPeriodBox(xL, 126, '1', 'normal', false);
+                drawPeriodBox(xL + 126, 276, '…', 'normal', false);
+                drawPeriodBox(xL + 402, 126, nBoxLbl, 'normal', nIsTarget);
+            }
+
+            // Top FF & pills
+            drawFF(ffLeft ? xL : xR);
+            const midCenter = ffLeft ? 344 : 296;
+            drawPill(midCenter - 92, 23, nChipTxt, nIsTarget ? 'tl-pill-target' : 'tl-pill-rate', nChipTxt);
+            drawPill(midCenter + 96, 23, rateChipTxt, rateIsTarget ? 'tl-pill-target' : 'tl-pill-rate', rateChipTxt);
+
+            // Vertical arrows at start (P) and end (F)
+            drawDownArrow(xL, pIsTarget ? 'target' : (ffLeft ? 'ff' : 'flow'), ffLeft);
+            drawDownArrow(xR, fIsTarget ? 'target' : (!ffLeft ? 'ff' : 'flow'), !ffLeft);
+
+            // Dashed horizontal arrow towards FF
+            if (ffLeft) {
+                drawDashDir(xR, xL);
+            } else {
+                drawDashDir(xL, xR);
+            }
+
+            // Symbols & money pills
+            drawFlowSym(xL, 'P', pIsTarget, ffLeft);
+            drawFlowSym(xR, 'F', fIsTarget, !ffLeft);
 
             const pText = Number.isFinite(P) ? `P = ${formatTimelineMoney(P)}` : (pIsTarget ? 'P = ¿?' : 'P');
-            const pTitle = Number.isFinite(P) ? `Capital / Valor Presente: ${formatCurrency(P)}` : 'Capital (P)';
-
-            const fSym = isDiscount ? 'M' : 'F';
-            const fText = Number.isFinite(F) ? `${fSym} = ${formatTimelineMoney(F)}` : (fIsTarget ? `${fSym} = ¿?` : fSym);
-            const fTitle = Number.isFinite(F) ? `Monto / Valor Futuro: ${formatCurrency(F)}` : `Monto (${fSym})`;
-
-            // Arrow at t = 0 (downward capital / valor líquido)
-            parts.push(`<line x1="${zeroTick.x}" y1="${axisY + 25}" x2="${zeroTick.x}" y2="${axisY + 60}" class="${pIsTarget ? 'tl-vec-target' : 'tl-vec-out'}" marker-end="url(#${pIsTarget ? 'tl-arr-target' : 'tl-arr-out'})" />`);
-            drawPill(zeroTick.x + 28, axisY + 76, pText, pIsTarget ? 'tl-pill-target' : 'tl-pill-out', pTitle);
-
-            // Arrow at t = n (upward future value / nominal)
-            parts.push(`<line x1="${lastTick.x}" y1="${axisY - 8}" x2="${lastTick.x}" y2="${axisY - 58}" class="${fIsTarget ? 'tl-vec-target' : 'tl-vec-in'}" marker-end="url(#${fIsTarget ? 'tl-arr-target' : 'tl-arr-in'})" />`);
-            drawPill(lastTick.x - 26, axisY - 75, fText, fIsTarget ? 'tl-pill-target' : 'tl-pill-in', fTitle);
-
-            // Curved evolution / discount arc across top
-            const midX = (zeroTick.x + lastTick.x) / 2;
-            const arcPath = isDiscount
-                ? `M ${lastTick.x - 16} ${axisY - 22} Q ${midX} ${axisY - 76} ${zeroTick.x + 12} ${axisY - 22}`
-                : `M ${zeroTick.x + 12} ${axisY - 22} Q ${midX} ${axisY - 76} ${lastTick.x - 16} ${axisY - 22}`;
-            parts.push(`<path d="${arcPath}" fill="none" class="${rIsTarget ? 'tl-arc-target' : 'tl-arc'}" marker-end="url(#${rIsTarget ? 'tl-arr-target' : 'tl-arr-in'})" />`);
-
-            const rateSym = isDiscount ? 'd' : (moduleKey === 'interes_simple' ? 'iₛ' : 'i');
-            let ratePillText = rateLabel
-                ? `${rateSym} = ${rateLabel}${ratePeriod ? ' ' + ratePeriod : ''}`
-                : (rIsTarget ? `${rateSym} = ¿?` : (isDiscount ? 'Descuento (d)' : `Tasa (${rateSym})`));
-            if (isDiscount && Number.isFinite(D) && D > 0 && !rIsTarget) {
-                ratePillText = `${rateSym} = ${rateLabel || '?'}  ·  D = ${formatTimelineMoney(D)}`;
-            }
-            drawPill(midX, axisY - 64, ratePillText, rIsTarget ? 'tl-pill-target' : 'tl-pill-rate', ratePillText);
-        } else {
-            // Annuities: Amortizacion (P at t=0) or Fondo (F at t=n)
-            const rSym = isAnticipada ? 'Rₐ' : 'Rᵥ';
+            const fText = Number.isFinite(F) ? `F = ${formatTimelineMoney(F)}` : (fIsTarget ? 'F = ¿?' : 'F');
+            drawPill(xL + 58, pillY, pText, pIsTarget ? 'tl-pill-target' : (ffLeft ? 'tl-pill-in' : 'tl-pill-out'), Number.isFinite(P) ? `Valor Presente: ${formatCurrency(P)}` : 'Capital (P)');
+            drawPill(xR - 58, pillY, fText, fIsTarget ? 'tl-pill-target' : (!ffLeft ? 'tl-pill-in' : 'tl-pill-out'), Number.isFinite(F) ? `Valor Futuro: ${formatCurrency(F)}` : 'Valor Futuro (F)');
+        } else if (isAmort && !isAnticipada) {
+            // =================================================================
+            // SIMULADOR_P-Rv.xlsm — AMORTIZACIÓN CON RENTA VENCIDA (P-Rv)
+            // [ 1 ] [ … ] [ n ] [ n + 1 ] | FF left | P left | Rv at end of 1, n-1, n | ← dashed
+            // =================================================================
             const pIsTarget = target === 'P';
+            const rIsTarget = target === 'Rv';
+            let x1End, xNStart, xNEnd;
+
+            if (isPerpetuity) {
+                drawPeriodBox(xL, 128, '1', 'normal', false);
+                drawPeriodBox(xL + 128, 260, '…', 'normal', false);
+                drawPeriodBox(xL + 388, 140, '∞', 'extra', true);
+                x1End = xL + 128;
+                xNStart = xL + 388;
+                xNEnd = xR;
+            } else if (hasValidN && nTrunc === 1) {
+                drawPeriodBox(xL, 264, '1', 'normal', nIsTarget);
+                drawPeriodBox(xL + 264, 264, '2', 'extra', false);
+                x1End = xL + 264;
+                xNStart = null;
+                xNEnd = xL + 264;
+            } else if (hasValidN && nTrunc === 2) {
+                drawPeriodBox(xL, 176, '1', 'normal', false);
+                drawPeriodBox(xL + 176, 176, '2', 'normal', nIsTarget);
+                drawPeriodBox(xL + 352, 176, '3', 'extra', false);
+                x1End = xL + 176;
+                xNStart = null;
+                xNEnd = xL + 352;
+            } else {
+                const midLbl = (hasValidN && nTrunc === 3) ? '2' : '…';
+                drawPeriodBox(xL, 114, '1', 'normal', false);
+                drawPeriodBox(xL + 114, 194, midLbl, 'normal', false);
+                drawPeriodBox(xL + 308, 112, nBoxLbl, 'normal', nIsTarget);
+                drawPeriodBox(xL + 420, 108, nNextLbl, 'extra', false);
+                x1End = xL + 114;
+                xNStart = xL + 308;
+                xNEnd = xL + 420;
+            }
+
+            drawFF(xL);
+            drawPill(250, 23, nChipTxt, nIsTarget ? 'tl-pill-target' : 'tl-pill-rate', nChipTxt);
+            drawPill(452, 23, rateChipTxt, rateIsTarget ? 'tl-pill-target' : 'tl-pill-rate', rateChipTxt);
+
+            // Arrows: P at left edge of 1; Rv at right edge of 1, left edge of n, right edge of n
+            drawDownArrow(xL, pIsTarget ? 'target' : 'ff', true);
+            drawDownArrow(x1End, rIsTarget ? 'target' : 'flow');
+            if (xNStart !== null && xNStart !== x1End) drawDownArrow(xNStart, rIsTarget ? 'target' : 'flow');
+            if (xNEnd !== x1End) drawDownArrow(xNEnd, rIsTarget ? 'target' : 'flow');
+
+            // Dashed arrow from last Rv (xNEnd) pointing LEFT to P (xL)
+            drawDashDir(xNEnd, xL);
+
+            // Symbols directly matching SIMULADOR_P-Rv.xlsm
+            drawFlowSym(xL, 'P', pIsTarget, true);
+            drawFlowSym(x1End, 'Rᵥ', rIsTarget, false);
+            if (xNStart !== null && xNStart !== x1End) drawFlowSym(xNStart, 'Rᵥ', rIsTarget, false);
+            if (xNEnd !== x1End) drawFlowSym(xNEnd, 'Rᵥ', rIsTarget, false);
+
+            // Compact value pills at bottom
+            const pText = Number.isFinite(P) ? `P = ${formatTimelineMoney(P)}` : (pIsTarget ? 'P = ¿?' : 'P');
+            const rText = Number.isFinite(R) ? `Rᵥ = ${formatTimelineMoney(R)}` : (rIsTarget ? 'Rᵥ = ¿?' : 'Rᵥ vencida');
+            drawPill(118, pillY, pText, pIsTarget ? 'tl-pill-target' : 'tl-pill-in', Number.isFinite(P) ? `Valor Presente (P): ${formatCurrency(P)}` : pText);
+            drawPill(380, pillY, rText, rIsTarget ? 'tl-pill-target' : 'tl-pill-out', Number.isFinite(R) ? `Renta Vencida (Rᵥ): ${formatCurrency(R)}` : rText);
+        } else if (isAmort && isAnticipada) {
+            // =================================================================
+            // SIMULADOR_P-Ra.xlsm — AMORTIZACIÓN CON RENTA ANTICIPADA (P-Ra)
+            // [ 1 ] [ … ] [ n (punteado) ] | FF left | P + Ra at left of 1 | Ra at start of 2, start of n | NO arrow at right of n | ← dashed
+            // =================================================================
+            const pIsTarget = target === 'P';
+            const rIsTarget = target === 'Ra';
+            let x1End = null, xNStart = null;
+
+            if (isPerpetuity) {
+                drawPeriodBox(xL, 134, '1', 'normal', false);
+                drawPeriodBox(xL + 134, 250, '…', 'normal', false);
+                drawPeriodBox(xL + 384, 144, '∞', 'inactive', true);
+                x1End = xL + 134;
+                xNStart = xL + 384;
+            } else if (hasValidN && nTrunc === 1) {
+                drawPeriodBox(xL, 528, '1', 'inactive', nIsTarget);
+            } else if (hasValidN && nTrunc === 2) {
+                drawPeriodBox(xL, 264, '1', 'normal', false);
+                drawPeriodBox(xL + 264, 264, '2', 'inactive', nIsTarget);
+                x1End = xL + 264;
+            } else {
+                const midLbl = (hasValidN && nTrunc === 3) ? '2' : '…';
+                drawPeriodBox(xL, 134, '1', 'normal', false);
+                drawPeriodBox(xL + 134, 250, midLbl, 'normal', false);
+                drawPeriodBox(xL + 384, 144, nBoxLbl, 'inactive', nIsTarget);
+                x1End = xL + 134;
+                xNStart = xL + 384;
+            }
+
+            drawFF(xL);
+            drawPill(250, 23, nChipTxt, nIsTarget ? 'tl-pill-target' : 'tl-pill-rate', nChipTxt);
+            drawPill(452, 23, rateChipTxt, rateIsTarget ? 'tl-pill-target' : 'tl-pill-rate', rateChipTxt);
+
+            // Arrows: P + Ra at left edge of 1; Ra at start of 2 and start of n (NO arrow at right edge of n!)
+            drawDownArrow(xL, (pIsTarget || rIsTarget) ? 'target' : 'ff', true);
+            if (x1End !== null) drawDownArrow(x1End, rIsTarget ? 'target' : 'flow');
+            if (xNStart !== null) drawDownArrow(xNStart, rIsTarget ? 'target' : 'flow');
+
+            // Dashed arrow from last Ra pointing LEFT to P + Ra (xL)
+            const lastRaX = xNStart !== null ? xNStart : x1End;
+            if (lastRaX !== null) {
+                drawDashDir(lastRaX, xL);
+            }
+
+            // Paired P | Ra frame at xL, and Ra labels under subsequent arrows
+            drawPairedFrame(xL, 'P', 'Rₐ', true, false, pIsTarget, rIsTarget);
+            if (x1End !== null) drawFlowSym(x1End, 'Rₐ', rIsTarget, false);
+            if (xNStart !== null) drawFlowSym(xNStart, 'Rₐ', rIsTarget, false);
+
+            const pText = Number.isFinite(P) ? `P = ${formatTimelineMoney(P)}` : (pIsTarget ? 'P = ¿?' : 'P');
+            const rText = Number.isFinite(R) ? `Rₐ = ${formatTimelineMoney(R)}` : (rIsTarget ? 'Rₐ = ¿?' : 'Rₐ anticipada');
+            drawPill(118, pillY, pText, pIsTarget ? 'tl-pill-target' : 'tl-pill-in', Number.isFinite(P) ? `Valor Presente (P): ${formatCurrency(P)}` : pText);
+            drawPill(380, pillY, rText, rIsTarget ? 'tl-pill-target' : 'tl-pill-out', Number.isFinite(R) ? `Renta Anticipada (Rₐ): ${formatCurrency(R)}` : rText);
+        } else if (isFund && !isAnticipada) {
+            // =================================================================
+            // SIMULADOR_F-Rv.xlsm — FONDO CON RENTA VENCIDA (F-Rv)
+            // [ 1 (punteado) ] [ … ] [ n ] [ n + 1 ] | FF at right of n | NO arrow at left of 1 | Rv at right of 1, left of n | Rv + F at right of n | → dashed
+            // =================================================================
             const fIsTarget = target === 'F';
-            const rIsTarget = target === 'Ra' || target === 'Rv';
-            const iIsTarget = target === 'i';
+            const rIsTarget = target === 'Rv';
+            let x1End, xNStart, xNEnd;
 
-            // 1. Lump sum arrow (P at t=0 for Amortizacion; F at t=n for Fondo)
-            if (isAmort) {
-                const pText = Number.isFinite(P) ? `P = ${formatTimelineMoney(P)}` : (pIsTarget ? 'P = ¿?' : 'P');
-                const pTitle = Number.isFinite(P) ? `Valor Presente / Préstamo: ${formatCurrency(P)}` : 'Valor Presente (P)';
-                parts.push(`<line x1="${zeroTick.x}" y1="${axisY - 8}" x2="${zeroTick.x}" y2="${axisY - 58}" class="${pIsTarget ? 'tl-vec-target' : 'tl-vec-in'}" marker-end="url(#${pIsTarget ? 'tl-arr-target' : 'tl-arr-in'})" />`);
-                drawPill(zeroTick.x + 34, axisY - 76, pText, pIsTarget ? 'tl-pill-target' : 'tl-pill-in', pTitle);
-            } else if (isFund) {
-                const fText = Number.isFinite(F) ? `F = ${formatTimelineMoney(F)}` : (fIsTarget ? 'F = ¿?' : 'F');
-                const fTitle = Number.isFinite(F) ? `Valor Futuro del Fondo: ${formatCurrency(F)}` : 'Valor Futuro (F)';
-                parts.push(`<line x1="${lastTick.x}" y1="${axisY - 8}" x2="${lastTick.x}" y2="${axisY - 58}" class="${fIsTarget ? 'tl-vec-target' : 'tl-vec-in'}" marker-end="url(#${fIsTarget ? 'tl-arr-target' : 'tl-arr-in'})" />`);
-                drawPill(lastTick.x - 32, axisY - 76, fText, fIsTarget ? 'tl-pill-target' : 'tl-pill-in', fTitle);
+            if (hasValidN && nTrunc === 1) {
+                drawPeriodBox(xL, 264, '1', 'inactive', nIsTarget);
+                drawPeriodBox(xL + 264, 264, '2', 'extra', false);
+                x1End = xL + 264;
+                xNStart = null;
+                xNEnd = xL + 264;
+            } else if (hasValidN && nTrunc === 2) {
+                drawPeriodBox(xL, 176, '1', 'inactive', false);
+                drawPeriodBox(xL + 176, 176, '2', 'normal', nIsTarget);
+                drawPeriodBox(xL + 352, 176, '3', 'extra', false);
+                x1End = xL + 176;
+                xNStart = null;
+                xNEnd = xL + 352;
+            } else {
+                const midLbl = (hasValidN && nTrunc === 3) ? '2' : '…';
+                drawPeriodBox(xL, 114, '1', 'inactive', false);
+                drawPeriodBox(xL + 114, 194, midLbl, 'normal', false);
+                drawPeriodBox(xL + 308, 112, nBoxLbl, 'normal', nIsTarget);
+                drawPeriodBox(xL + 420, 108, nNextLbl, 'extra', false);
+                x1End = xL + 114;
+                xNStart = xL + 308;
+                xNEnd = xL + 420;
             }
 
-            // Rate pill in upper open area
-            const rateX = isAmort ? 372 : 268;
-            const ratePillText = rateLabel
-                ? `i = ${rateLabel}${ratePeriod ? ' ' + ratePeriod : ''}`
-                : (iIsTarget ? 'i = ¿?' : 'Tasa periódica (i)');
-            drawPill(rateX, 34, ratePillText, iIsTarget ? 'tl-pill-target' : 'tl-pill-rate', ratePillText);
+            drawFF(xNEnd);
+            drawPill(154, 23, nChipTxt, nIsTarget ? 'tl-pill-target' : 'tl-pill-rate', nChipTxt);
+            drawPill(334, 23, rateChipTxt, rateIsTarget ? 'tl-pill-target' : 'tl-pill-rate', rateChipTxt);
 
-            // 2. Periodic rent arrows (R_a at 0..n-1; R_v at 1..n)
-            const paymentTicks = ticks.filter((tk) => {
-                if (isAnticipada) return tk.role !== 'last';
-                return tk.role !== 'zero';
-            });
+            // NO arrow at xL! Arrows at right edge of 1, left edge of n, and right edge of n (Rv + F at FF)
+            if (x1End !== xNEnd) drawDownArrow(x1End, rIsTarget ? 'target' : 'flow');
+            if (xNStart !== null && xNStart !== x1End) drawDownArrow(xNStart, rIsTarget ? 'target' : 'flow');
+            drawDownArrow(xNEnd, (fIsTarget || rIsTarget) ? 'target' : 'ff', true);
 
-            paymentTicks.forEach((tk) => {
-                parts.push(`<line x1="${tk.x}" y1="${axisY + 25}" x2="${tk.x}" y2="${axisY + 54}" class="${rIsTarget ? 'tl-vec-target' : 'tl-vec-out'}" marker-end="url(#${rIsTarget ? 'tl-arr-target' : 'tl-arr-out'})" />`);
-                parts.push(`<text x="${tk.x + 12}" y="${axisY + 44}" class="${rIsTarget ? 'tl-rent-lbl-target' : 'tl-rent-lbl'}">${rSym}</text>`);
-            });
-
-            // Clean bracket under payment arrows with exact rent value
-            if (paymentTicks.length >= 1) {
-                const bx1 = paymentTicks[0].x;
-                const bx2 = paymentTicks[paymentTicks.length - 1].x;
-                const bMid = (bx1 + bx2) / 2;
-                if (bx2 > bx1) {
-                    parts.push(`<path d="M ${bx1} ${axisY + 60} L ${bx1} ${axisY + 66} L ${bx2} ${axisY + 66} L ${bx2} ${axisY + 60}" fill="none" class="${rIsTarget ? 'tl-bracket-target' : 'tl-bracket'}" />`);
-                }
-                const rentText = Number.isFinite(R)
-                    ? `${rSym} = ${formatTimelineMoney(R)}${ratePeriod ? ' (' + ratePeriod + ')' : ''}`
-                    : (rIsTarget ? `${rSym} = ¿?` : (isAnticipada ? `Pagos al inicio (${rSym}: 0 a n-1)` : `Pagos al final (${rSym}: 1 a n)`));
-                const rentTitle = Number.isFinite(R) ? `Renta periódica: ${formatCurrency(R)}` : rentText;
-                drawPill(bMid, axisY + 80, rentText, rIsTarget ? 'tl-pill-target' : 'tl-pill-out', rentTitle);
+            // Dashed arrow from first Rv (x1End) pointing RIGHT to Rv + F (xNEnd)
+            if (x1End !== xNEnd) {
+                drawDashDir(x1End, xNEnd);
             }
+
+            if (x1End !== xNEnd) drawFlowSym(x1End, 'Rᵥ', rIsTarget, false);
+            if (xNStart !== null && xNStart !== x1End) drawFlowSym(xNStart, 'Rᵥ', rIsTarget, false);
+            drawPairedFrame(xNEnd, 'Rᵥ', 'F', false, true, rIsTarget, fIsTarget);
+
+            const rText = Number.isFinite(R) ? `Rᵥ = ${formatTimelineMoney(R)}` : (rIsTarget ? 'Rᵥ = ¿?' : 'Rᵥ vencida');
+            const fText = Number.isFinite(F) ? `F = ${formatTimelineMoney(F)}` : (fIsTarget ? 'F = ¿?' : 'F');
+            drawPill(218, pillY, rText, rIsTarget ? 'tl-pill-target' : 'tl-pill-out', Number.isFinite(R) ? `Renta Vencida (Rᵥ): ${formatCurrency(R)}` : rText);
+            drawPill(492, pillY, fText, fIsTarget ? 'tl-pill-target' : 'tl-pill-in', Number.isFinite(F) ? `Valor Futuro (F): ${formatCurrency(F)}` : fText);
+        } else {
+            // =================================================================
+            // SIMULADOR_F-Ra.xlsm — FONDO CON RENTA ANTICIPADA (F-Ra)
+            // [ 1 ] [ … ] [ n ] | FF at right of n | Ra at start of 1, start of 2, start of n | F at right of n | → dashed
+            // =================================================================
+            const fIsTarget = target === 'F';
+            const rIsTarget = target === 'Ra';
+            let x1End = null, xNStart = null;
+
+            if (hasValidN && nTrunc === 1) {
+                drawPeriodBox(xL, 528, '1', 'normal', nIsTarget);
+            } else if (hasValidN && nTrunc === 2) {
+                drawPeriodBox(xL, 264, '1', 'normal', false);
+                drawPeriodBox(xL + 264, 264, '2', 'normal', nIsTarget);
+                x1End = xL + 264;
+            } else {
+                const midLbl = (hasValidN && nTrunc === 3) ? '2' : '…';
+                drawPeriodBox(xL, 134, '1', 'normal', false);
+                drawPeriodBox(xL + 134, 250, midLbl, 'normal', false);
+                drawPeriodBox(xL + 384, 144, nBoxLbl, 'normal', nIsTarget);
+                x1End = xL + 134;
+                xNStart = xL + 384;
+            }
+
+            drawFF(xR);
+            drawPill(178, 23, nChipTxt, nIsTarget ? 'tl-pill-target' : 'tl-pill-rate', nChipTxt);
+            drawPill(388, 23, rateChipTxt, rateIsTarget ? 'tl-pill-target' : 'tl-pill-rate', rateChipTxt);
+
+            // Arrows: Ra at left of 1, right of 1, left of n; F at right of n (under FF)
+            drawDownArrow(xL, rIsTarget ? 'target' : 'flow');
+            if (x1End !== null) drawDownArrow(x1End, rIsTarget ? 'target' : 'flow');
+            if (xNStart !== null) drawDownArrow(xNStart, rIsTarget ? 'target' : 'flow');
+            drawDownArrow(xR, fIsTarget ? 'target' : 'ff', true);
+
+            // Dashed arrow from first Ra (xL) pointing RIGHT to F (xR)
+            drawDashDir(xL, xR);
+
+            drawFlowSym(xL, 'Rₐ', rIsTarget, false);
+            if (x1End !== null) drawFlowSym(x1End, 'Rₐ', rIsTarget, false);
+            if (xNStart !== null) drawFlowSym(xNStart, 'Rₐ', rIsTarget, false);
+            drawFlowSym(xR, 'F', fIsTarget, true);
+
+            const rText = Number.isFinite(R) ? `Rₐ = ${formatTimelineMoney(R)}` : (rIsTarget ? 'Rₐ = ¿?' : 'Rₐ anticipada');
+            const fText = Number.isFinite(F) ? `F = ${formatTimelineMoney(F)}` : (fIsTarget ? 'F = ¿?' : 'F');
+            drawPill(218, pillY, rText, rIsTarget ? 'tl-pill-target' : 'tl-pill-out', Number.isFinite(R) ? `Renta Anticipada (Rₐ): ${formatCurrency(R)}` : rText);
+            drawPill(516, pillY, fText, fIsTarget ? 'tl-pill-target' : 'tl-pill-in', Number.isFinite(F) ? `Valor Futuro (F): ${formatCurrency(F)}` : fText);
         }
 
         parts.push('</svg>');
@@ -1532,17 +1689,23 @@
         if (svgWrap) svgWrap.innerHTML = buildTimeDiagramSvg(state);
 
         if (metaWrap) {
-            const nChip = state.isPerpetuity
-                ? 'Plazo: <strong>∞ (Perpetuidad)</strong>'
-                : (Number.isFinite(state.nVal) && state.nVal > 0
-                    ? `Plazo: <strong>${escapeSvgText(formatPeriodResult(state.nVal))}${state.nUnit ? ' ' + escapeSvgText(state.nUnit) : ''}</strong>`
-                    : 'Plazo: <strong>n periodos</strong>');
-            const legendFlow = (meta.moduleKey === 'amort_ra' || meta.moduleKey === 'fondo_ra')
-                ? '<span class="tl-legend-dot tl-dot-in"></span>Monto/Capital &nbsp; <span class="tl-legend-dot tl-dot-out"></span>Renta al inicio (0 a n-1)'
-                : (meta.moduleKey === 'amort_rv' || meta.moduleKey === 'fondo_rv')
-                    ? '<span class="tl-legend-dot tl-dot-in"></span>Monto/Capital &nbsp; <span class="tl-legend-dot tl-dot-out"></span>Renta al final (1 a n)'
-                    : '<span class="tl-legend-dot tl-dot-in"></span>Valor Final &nbsp; <span class="tl-legend-dot tl-dot-out"></span>Capital';
-            metaWrap.innerHTML = `<span class="tl-meta-item">${nChip}</span><span class="tl-meta-legend">${legendFlow} &nbsp; <span class="tl-legend-dot tl-dot-target"></span>Incógnita</span>`;
+            const ffPos = (meta.moduleKey === 'amort_ra' || meta.moduleKey === 'amort_rv')
+                ? 'Inicio (Valor Presente P)'
+                : (meta.moduleKey === 'fondo_ra' || meta.moduleKey === 'fondo_rv')
+                    ? 'Final (Valor Futuro F)'
+                    : (meta.target === 'P' || (meta.moduleKey === 'descuento' && meta.target !== 'M'))
+                        ? 'Inicio (Descuento → P)'
+                        : 'Final (Capitalización → F)';
+            const legendFlow = (meta.moduleKey === 'amort_ra')
+                ? 'Rₐ al inicio de cada periodo (descuento ← FF)'
+                : (meta.moduleKey === 'amort_rv')
+                    ? 'Rᵥ al final de cada periodo (descuento ← FF)'
+                    : (meta.moduleKey === 'fondo_ra')
+                        ? 'Rₐ al inicio de cada periodo (capitaliza → FF)'
+                        : (meta.moduleKey === 'fondo_rv')
+                            ? 'Rᵥ al final de cada periodo (capitaliza → FF)'
+                            : 'Flujo único entre P y F';
+            metaWrap.innerHTML = `<span class="tl-meta-item"><strong>FF:</strong> ${ffPos}</span><span class="tl-meta-legend">${legendFlow} &nbsp;·&nbsp; <span class="tl-legend-dot tl-dot-target"></span>Incógnita</span>`;
         }
     }
 

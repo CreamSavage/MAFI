@@ -227,8 +227,8 @@ const periodicityMap = MAFICalc.PERIODICITY_SINGULAR;
             const resultadoFinal = document.getElementById('resultado-final');
 
             if (isNaN(i_base) || !isFinite(i_base)) {
-                iResultCell.textContent = 'Error';
-                subLine1.textContent = 'No se pudo calcular la tasa. Verifique que F > (Rₐ * n).';
+                iResultCell.textContent = 'Depósito excesivo';
+                subLine1.textContent = 'Depósito excesivo: disminuya Rₐ o aumente F (se requiere F ≥ Rₐ · n).';
                 resultadoFinal.textContent = '-';
             } else {
                 const iText = i_base.toFixed(6);

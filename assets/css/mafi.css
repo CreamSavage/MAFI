@@ -4058,12 +4058,9 @@ mjx-container[display="true"] {
 }
 
 /* ==========================================================================
-   Diagrama de Tiempo Financiero (SVG interactivo arriba de Fórmula)
+   Diagrama de Tiempo Financiero (Fiel a los simuladores Excel MAFI)
    ========================================================================== */
 :root {
-    --tl-axis: #334155;
-    --tl-tick: #475569;
-    --tl-label: #1e293b;
     --tl-in: #002B7A;
     --tl-in-bg: #e8f0fe;
     --tl-in-border: #1e4ea8;
@@ -4077,13 +4074,22 @@ mjx-container[display="true"] {
     --tl-target-bg: #fef7e0;
     --tl-target-border: #c59b27;
     --tl-target-txt: #7c5806;
-    --tl-ellipsis-bg: #ffffff;
+    --tl-pbox-bg: #dce6f7;
+    --tl-pbox-border: #002B7A;
+    --tl-pbox-txt: #0b2559;
+    --tl-pbox-inactive-bg: #f1f5fd;
+    --tl-pbox-inactive-border: #4b6fa8;
+    --tl-pbox-extra-bg: #f1f5f9;
+    --tl-pbox-extra-border: #64748b;
+    --tl-ff-bg: #002B7A;
+    --tl-ff-border: #001d54;
+    --tl-ff-txt: #ffffff;
+    --tl-dash: #334155;
+    --tl-pair-bg: #f8fafc;
+    --tl-pair-sep: rgba(0, 43, 122, 0.28);
 }
 
 [data-theme="oscuro"] {
-    --tl-axis: #94a3b8;
-    --tl-tick: #cbd5e1;
-    --tl-label: #e2e8f0;
     --tl-in: #60a5fa;
     --tl-in-bg: rgba(59, 130, 246, 0.18);
     --tl-in-border: #60a5fa;
@@ -4097,7 +4103,19 @@ mjx-container[display="true"] {
     --tl-target-bg: rgba(243, 200, 103, 0.18);
     --tl-target-border: #f3c867;
     --tl-target-txt: #fde68a;
-    --tl-ellipsis-bg: #132238;
+    --tl-pbox-bg: rgba(59, 130, 246, 0.22);
+    --tl-pbox-border: #60a5fa;
+    --tl-pbox-txt: #e2e8f0;
+    --tl-pbox-inactive-bg: rgba(59, 130, 246, 0.08);
+    --tl-pbox-inactive-border: #7aa9ec;
+    --tl-pbox-extra-bg: rgba(148, 163, 184, 0.12);
+    --tl-pbox-extra-border: #94a3b8;
+    --tl-ff-bg: #2563eb;
+    --tl-ff-border: #93c5fd;
+    --tl-ff-txt: #ffffff;
+    --tl-dash: #cbd5e1;
+    --tl-pair-bg: rgba(30, 58, 138, 0.34);
+    --tl-pair-sep: rgba(147, 197, 253, 0.45);
 }
 
 .mafi-timeline-card {
@@ -4139,99 +4157,104 @@ mjx-container[display="true"] {
     font-family: 'Inter', system-ui, -apple-system, sans-serif;
 }
 
-.mafi-timeline-svg .tl-axis {
-    stroke: var(--tl-axis);
-    stroke-width: 2.2;
+.mafi-timeline-svg .tl-pbox {
+    fill: var(--tl-pbox-bg);
+    stroke: var(--tl-pbox-border);
+    stroke-width: 1.6;
 }
-.mafi-timeline-svg .tl-axis-head {
-    fill: var(--tl-axis);
+.mafi-timeline-svg .tl-pbox-inactive {
+    fill: var(--tl-pbox-inactive-bg);
+    stroke: var(--tl-pbox-inactive-border);
+    stroke-width: 1.6;
+    stroke-dasharray: 5 3.5;
 }
-.mafi-timeline-svg .tl-axis-unit {
-    fill: var(--tl-axis);
-    font-size: 12px;
+.mafi-timeline-svg .tl-pbox-extra {
+    fill: var(--tl-pbox-extra-bg);
+    stroke: var(--tl-pbox-extra-border);
+    stroke-width: 1.4;
+}
+.mafi-timeline-svg .tl-pbox-target {
+    fill: var(--tl-target-bg);
+    stroke: var(--tl-target-border);
+    stroke-width: 2.1;
+}
+.mafi-timeline-svg .tl-pbox-txt {
+    fill: var(--tl-pbox-txt);
+    font-size: 14px;
     font-weight: 700;
-    font-style: italic;
 }
-.mafi-timeline-svg .tl-tick {
-    stroke: var(--tl-tick);
-    stroke-width: 1.8;
-}
-.mafi-timeline-svg .tl-tick-target {
-    stroke: var(--tl-target);
-    stroke-width: 2.4;
-}
-.mafi-timeline-svg .tl-dot {
-    fill: var(--tl-in);
-}
-.mafi-timeline-svg .tl-dot-target {
-    fill: var(--tl-target);
-}
-.mafi-timeline-svg .tl-tick-lbl {
-    fill: var(--tl-label);
-    font-size: 11.5px;
-    font-weight: 600;
-}
-.mafi-timeline-svg .tl-ellipsis-bg {
-    fill: var(--tl-ellipsis-bg);
-}
-.mafi-timeline-svg .tl-ellipsis-txt {
-    fill: var(--tl-tick);
-    font-size: 12px;
-    font-weight: 700;
+.mafi-timeline-svg .tl-pbox-txt-target {
+    fill: var(--tl-target-txt);
+    font-weight: 800;
 }
 
-.mafi-timeline-svg .tl-vec-in {
-    stroke: var(--tl-in);
-    stroke-width: 2.5;
+.mafi-timeline-svg .tl-ff-bg {
+    fill: var(--tl-ff-bg);
+    stroke: var(--tl-ff-border);
+    stroke-width: 1.2;
 }
-.mafi-timeline-svg .tl-in-head {
+.mafi-timeline-svg .tl-ff-txt {
+    fill: var(--tl-ff-txt);
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+}
+
+.mafi-timeline-svg .tl-vvec-ff {
+    stroke: var(--tl-in);
+    stroke-width: 2.6;
+}
+.mafi-timeline-svg .tl-ff-head {
     fill: var(--tl-in);
 }
-.mafi-timeline-svg .tl-vec-out {
+.mafi-timeline-svg .tl-vvec-flow {
     stroke: var(--tl-out);
-    stroke-width: 2.3;
+    stroke-width: 2.2;
 }
-.mafi-timeline-svg .tl-out-head {
+.mafi-timeline-svg .tl-flow-head {
     fill: var(--tl-out);
 }
-.mafi-timeline-svg .tl-vec-target {
+.mafi-timeline-svg .tl-vvec-target {
     stroke: var(--tl-target);
-    stroke-width: 2.8;
-    stroke-dasharray: 4 2.5;
+    stroke-width: 2.7;
 }
 .mafi-timeline-svg .tl-target-head {
     fill: var(--tl-target);
 }
 
-.mafi-timeline-svg .tl-arc {
-    stroke: var(--tl-in);
-    stroke-width: 1.8;
-    stroke-dasharray: 5 3.5;
+.mafi-timeline-svg .tl-dash-arrow {
+    stroke: var(--tl-dash);
+    stroke-width: 2;
+    stroke-dasharray: 6 4;
 }
-.mafi-timeline-svg .tl-arc-target {
-    stroke: var(--tl-target);
-    stroke-width: 2.2;
-    stroke-dasharray: 5 3.5;
+.mafi-timeline-svg .tl-dash-head {
+    fill: var(--tl-dash);
 }
 
-.mafi-timeline-svg .tl-bracket {
-    stroke: var(--tl-out);
-    stroke-width: 1.6;
+.mafi-timeline-svg .tl-sym-ff {
+    fill: var(--tl-in);
+    font-size: 14.5px;
+    font-weight: 800;
 }
-.mafi-timeline-svg .tl-bracket-target {
-    stroke: var(--tl-target);
-    stroke-width: 1.9;
-}
-
-.mafi-timeline-svg .tl-rent-lbl {
+.mafi-timeline-svg .tl-sym-flow {
     fill: var(--tl-out);
-    font-size: 11px;
+    font-size: 13.5px;
     font-weight: 700;
 }
-.mafi-timeline-svg .tl-rent-lbl-target {
-    fill: var(--tl-target);
-    font-size: 11.5px;
+.mafi-timeline-svg .tl-sym-target {
+    fill: var(--tl-target-txt);
+    font-size: 14.5px;
     font-weight: 800;
+}
+
+.mafi-timeline-svg .tl-pair-frame {
+    fill: var(--tl-pair-bg);
+    stroke: var(--tl-in-border);
+    stroke-width: 1.4;
+}
+.mafi-timeline-svg .tl-pair-sep {
+    stroke: var(--tl-pair-sep);
+    stroke-width: 1.2;
 }
 
 .mafi-timeline-svg .tl-pill-in {
@@ -4289,6 +4312,11 @@ mjx-container[display="true"] {
     border-top: 1px dashed var(--borde-color, rgba(0, 43, 122, 0.14));
     font-size: 0.78rem;
     color: var(--texto-secundario, #475569);
+}
+
+[data-theme="oscuro"] .mafi-timeline-meta {
+    color: #cbd5e1;
+    border-top-color: rgba(148, 163, 184, 0.25);
 }
 
 .tl-meta-legend {

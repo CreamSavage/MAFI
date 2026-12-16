@@ -197,7 +197,7 @@ const periodicityMap = MAFICalc.PERIODICITY_SINGULAR;
             document.getElementById('sustitucion_linea2').textContent = `F = ${formatter.format(F)}`;
             
             populateConversionsPage();
-            amortizationTableCacheKey = '';
+            MAFICalc.clearFundRVCache();
         }
 
         function limpiarFormulario(partial = false) {

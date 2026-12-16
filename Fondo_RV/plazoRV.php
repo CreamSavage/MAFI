@@ -206,7 +206,7 @@ const periodicityMap = MAFICalc.PERIODICITY_SINGULAR;
             }
 
             currentCalculations = { F, R, i_original, m_r, m_i, i_conv, n };
-            amortizationTableCacheKey = '';
+            MAFICalc.clearFundRVCache();
 
             const n_result_cell = document.getElementById('n-result');
             if(n_result_cell) n_result_cell.textContent = `${formatPeriodResult(n)} (${periodicityMapPlural[m_r]})`;

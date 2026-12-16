@@ -244,15 +244,15 @@ const periodicityMap = MAFICalc.PERIODICITY_SINGULAR;
             const i_conv = solveForRate(F, R, n_conv);
 
             currentCalculations = { F, R, n_original, m_r, m_n, n_conv, i_conv };
-            amortizationTableCacheKey = '';
+            MAFICalc.clearFundRVCache();
 
             const i_result_cell = document.getElementById('i-result');
             const sustitucionLinea1 = document.getElementById('sustitucion_linea1');
             const resultadoFinal = document.getElementById('resultado-final');
 
             if (isNaN(i_conv) || !isFinite(i_conv)) {
-                if(i_result_cell) i_result_cell.textContent = 'Error';
-                if(sustitucionLinea1) sustitucionLinea1.textContent = 'No se puede calcular. Verifique que F sea mayor o igual que Rv * n.';
+                if(i_result_cell) i_result_cell.textContent = 'Depósito excesivo';
+                if(sustitucionLinea1) sustitucionLinea1.textContent = 'Depósito excesivo: disminuya Rᵥ o aumente F (se requiere F ≥ Rᵥ · n).';
                 if(resultadoFinal) resultadoFinal.textContent = '-';
             } else {
                 const iText = i_conv.toFixed(6);

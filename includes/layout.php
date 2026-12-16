@@ -7,7 +7,7 @@
 require_once __DIR__ . '/bootstrap.php';
 
 if (!defined('MAFI_ASSET_VERSION')) {
-    define('MAFI_ASSET_VERSION', '20261216c');
+    define('MAFI_ASSET_VERSION', '20261216d');
 }
 
 if (!function_exists('mafi_get_user_appearance')) {

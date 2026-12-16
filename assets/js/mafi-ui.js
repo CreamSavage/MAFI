@@ -416,4 +416,29 @@ document.addEventListener('DOMContentLoaded', () => {
         tbl.parentNode.insertBefore(wrap, tbl);
         wrap.appendChild(tbl);
     });
+
+    // 13. Botón de copiar código de clase con confirmación visual
+    document.addEventListener('click', (ev) => {
+        const btn = ev.target.closest('.btn-copy-code');
+        if (!btn) return;
+        const code = btn.getAttribute('data-copy-code') || '';
+        if (!code) return;
+        const markCopied = () => {
+            const span = btn.querySelector('span');
+            const orig = span ? span.textContent : 'Copiar';
+            btn.classList.add('is-copied');
+            if (span) span.textContent = '¡Copiado!';
+            setTimeout(() => {
+                btn.classList.remove('is-copied');
+                if (span) span.textContent = orig;
+            }, 1600);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(code).then(markCopied).catch(() => {
+                window.prompt('Copia el código de la clase:', code);
+            });
+        } else {
+            window.prompt('Copia el código de la clase:', code);
+        }
+    });
 });

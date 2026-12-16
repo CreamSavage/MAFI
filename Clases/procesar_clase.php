@@ -61,14 +61,14 @@ if (!verify_csrf()) {
 }
 
 if ($accion === 'crear') {
-    $materia = mb_strtoupper(trim((string) ($_POST['materia'] ?? '')), 'UTF-8');
-    $carrera = mb_strtoupper(trim((string) ($_POST['carrera'] ?? '')), 'UTF-8');
-    $grupo = mb_strtoupper(trim((string) ($_POST['grupo'] ?? '')), 'UTF-8');
+    $materia = mb_substr(mb_strtoupper(trim((string) ($_POST['materia'] ?? '')), 'UTF-8'), 0, 150, 'UTF-8');
+    $carrera = mb_substr(mb_strtoupper(trim((string) ($_POST['carrera'] ?? '')), 'UTF-8'), 0, 150, 'UTF-8');
+    $grupo = mb_substr(mb_strtoupper(trim((string) ($_POST['grupo'] ?? '')), 'UTF-8'), 0, 50, 'UTF-8');
     $semestre = (int) ($_POST['semestre'] ?? 0);
-    $dependencia = mb_strtoupper(trim((string) ($_POST['dependencia'] ?? '')), 'UTF-8');
+    $dependencia = mb_substr(mb_strtoupper(trim((string) ($_POST['dependencia'] ?? '')), 'UTF-8'), 0, 150, 'UTF-8');
 
-    if ($materia === '' || $carrera === '' || $grupo === '' || $semestre <= 0) {
-        header('Location: gestion_clases.php?error=' . urlencode('Faltan campos válidos para crear la clase.'));
+    if ($materia === '' || $carrera === '' || $grupo === '' || $semestre < 1 || $semestre > 15) {
+        header('Location: gestion_clases.php?error=' . urlencode('Faltan campos válidos para crear la clase (el semestre debe estar entre 1 y 15).'));
         exit;
     }
 
@@ -127,23 +127,46 @@ if ($accion === 'unirse_por_codigo') {
         exit;
     }
 
+    $stmtExist = $conexion->prepare('SELECT EstadoInscripcion FROM inscripciones WHERE UsuarioID = ? AND ClaseID = ? LIMIT 1');
+    $stmtExist->bind_param('ii', $usuarioID, $claseID);
+    $stmtExist->execute();
+    $inscripcionExistente = $stmtExist->get_result()->fetch_assoc();
+    $stmtExist->close();
+
+    if ($inscripcionExistente && $inscripcionExistente['EstadoInscripcion'] !== 'pendiente') {
+        header('Location: gestion_clases.php?error=' . urlencode('Ya estás inscrito en esta clase.'));
+        exit;
+    }
+
+    $eraPendiente = ($inscripcionExistente && $inscripcionExistente['EstadoInscripcion'] === 'pendiente');
+
     $conexion->begin_transaction();
     try {
-        $stmtUnirse = $conexion->prepare("INSERT INTO inscripciones (UsuarioID, ClaseID, UltimaVezVisto, EstadoInscripcion) VALUES (?, ?, NOW(), 'alumno')");
-        $stmtUnirse->bind_param('ii', $usuarioID, $claseID);
-        $stmtUnirse->execute();
-        $stmtUnirse->close();
+        if ($eraPendiente) {
+            $stmtAprobarCod = $conexion->prepare("UPDATE inscripciones SET EstadoInscripcion = 'alumno', UltimaVezVisto = NOW() WHERE UsuarioID = ? AND ClaseID = ? AND EstadoInscripcion = 'pendiente'");
+            $stmtAprobarCod->bind_param('ii', $usuarioID, $claseID);
+            $stmtAprobarCod->execute();
+            $stmtAprobarCod->close();
+        } else {
+            $stmtUnirse = $conexion->prepare("INSERT INTO inscripciones (UsuarioID, ClaseID, UltimaVezVisto, EstadoInscripcion) VALUES (?, ?, NOW(), 'alumno')");
+            $stmtUnirse->bind_param('ii', $usuarioID, $claseID);
+            $stmtUnirse->execute();
+            $stmtUnirse->close();
+        }
 
         actualizarConteoAlumnos($conexion, $claseID);
         actualizar_rol_usuario_en_bd($conexion, $usuarioID, true);
 
         $conexion->commit();
-        header('Location: gestion_clases.php?success=' . urlencode('Te has unido a la clase con éxito.'));
+        $msgOk = $eraPendiente
+            ? 'Tu solicitud pendiente fue aprobada automáticamente al ingresar el código.'
+            : 'Te has unido a la clase con éxito.';
+        header('Location: gestion_clases.php?success=' . urlencode($msgOk));
         exit;
     } catch (mysqli_sql_exception $exception) {
         $conexion->rollback();
         if ((int) $exception->getCode() === 1062) {
-            header('Location: gestion_clases.php?error=' . urlencode('Ya estás inscrito o tienes una solicitud pendiente para esta clase.'));
+            header('Location: gestion_clases.php?error=' . urlencode('Ya estás inscrito en esta clase.'));
         } else {
             error_log('MAFI unirse_por_codigo error: ' . $exception->getMessage());
             header('Location: gestion_clases.php?error=' . urlencode('Error al unirte a la clase.'));
@@ -283,7 +306,10 @@ if ($accion === 'salir_clase') {
         actualizar_rol_usuario_en_bd($conexion, $usuarioID, true);
 
         $conexion->commit();
-        header('Location: gestion_clases.php?success=' . urlencode('Has salido de la clase correctamente.'));
+        $msgSalir = ($rowPrev['EstadoInscripcion'] === 'pendiente')
+            ? 'Solicitud cancelada correctamente.'
+            : 'Has salido de la clase correctamente.';
+        header('Location: gestion_clases.php?success=' . urlencode($msgSalir));
         exit;
     } catch (mysqli_sql_exception $exception) {
         $conexion->rollback();

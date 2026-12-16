@@ -2328,6 +2328,246 @@ h1, h2, h3, h4,
     border-radius: 6px;
 }
 
+/* --- Gestión de Clases (Hero UNAM, Tarjetas de Clase, Copiar Código y Búsqueda) --- */
+.clases-hero {
+    background: linear-gradient(135deg, var(--unam-azul, #002B7A), #0d3b8e 62%, var(--unam-oro, #D4AF37));
+    color: #ffffff;
+    border-radius: var(--radio-lg, 16px);
+    padding: 1.75rem 1.85rem;
+    box-shadow: 0 10px 28px rgba(0, 43, 122, 0.18);
+}
+
+.clases-hero-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.clases-hero-title {
+    margin: 0 0 0.35rem 0;
+    font-size: clamp(1.45rem, 2.6vw, 2rem);
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    color: #ffffff;
+}
+
+.clases-hero-subtitle {
+    font-size: 0.94rem;
+    color: rgba(255, 255, 255, 0.9);
+    max-width: 620px;
+}
+
+.clases-role-badge {
+    font-size: 0.84rem;
+    padding: 0.5rem 0.95rem;
+    border-radius: 999px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+}
+
+.clases-hero-stats {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 1.25rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.clases-stat-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.84rem;
+    padding: 0.38rem 0.85rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.26);
+    color: #ffffff;
+    backdrop-filter: blur(4px);
+}
+
+.clases-stat-pill.is-amber {
+    background: rgba(243, 200, 103, 0.26);
+    border-color: rgba(243, 200, 103, 0.65);
+    color: #fffbeb;
+}
+
+.clases-card-panel {
+    border-radius: var(--radio-lg, 14px);
+    overflow: hidden;
+}
+
+.clases-header-count {
+    background: rgba(255, 255, 255, 0.22) !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    font-weight: 700;
+    padding: 0.35em 0.72em;
+}
+
+.clases-list-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 0.95rem;
+}
+
+.clase-card-modern {
+    position: relative;
+    background: var(--fondo-tarjeta, #ffffff);
+    border: 1.5px solid var(--borde-color, #dce5f2);
+    border-radius: 12px;
+    padding: 1.1rem 1.2rem 1rem 1.35rem;
+    box-shadow: 0 2px 8px rgba(0, 43, 122, 0.05);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+    overflow: hidden;
+}
+
+.clase-card-modern::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 4px;
+    background: var(--unam-azul, #002B7A);
+}
+
+.clase-card-modern.is-alum::before {
+    background: #0f766e;
+}
+
+.clase-card-modern.is-pend::before {
+    background: var(--unam-oro, #D4AF37);
+}
+
+.clase-card-modern:hover {
+    border-color: rgba(0, 43, 122, 0.35);
+    box-shadow: 0 8px 20px rgba(0, 43, 122, 0.1);
+}
+
+.clase-card-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+}
+
+.clase-card-info {
+    flex: 1 1 220px;
+    min-width: 0;
+}
+
+.clase-card-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin-top: 0.3rem;
+    font-size: 0.83rem;
+    color: var(--texto-secundario, #64748b);
+}
+
+.clase-code-bar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+    margin-top: 0.85rem;
+    padding: 0.55rem 0.75rem;
+    border-radius: 10px;
+    background: var(--fondo-suave, #f8fafc);
+    border: 1px dashed var(--borde-color, #cbd5e1);
+}
+
+.clase-code-label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--texto-secundario, #475569);
+}
+
+.btn-copy-code {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.32rem 0.7rem;
+    border-radius: 8px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    border: 1px solid rgba(0, 43, 122, 0.25);
+    background: #ffffff;
+    color: var(--unam-azul, #002B7A);
+    cursor: pointer;
+    transition: all 0.18s ease;
+}
+
+.btn-copy-code:hover {
+    background: var(--unam-azul, #002B7A);
+    border-color: var(--unam-azul, #002B7A);
+    color: #ffffff;
+}
+
+.btn-copy-code.is-copied {
+    background: #15803d;
+    border-color: #15803d;
+    color: #ffffff;
+}
+
+.clase-actions-bar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-top: 0.9rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--borde-color, #e2e8f0);
+}
+
+.clases-empty-state {
+    text-align: center;
+    padding: 2rem 1rem;
+    color: var(--texto-secundario, #64748b);
+}
+
+.clases-empty-state i {
+    font-size: 2.2rem;
+    color: var(--unam-azul, #002B7A);
+    opacity: 0.45;
+    margin-bottom: 0.65rem;
+    display: block;
+}
+
+.clases-search-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+}
+
+.clase-search-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.8rem 0.95rem;
+    border-radius: 10px;
+    border: 1px solid var(--borde-color, #dce5f2);
+    background: var(--fondo-suave, #f8fafc);
+}
+
+@media (max-width: 576px) {
+    .clases-hero {
+        padding: 1.35rem 1.2rem;
+    }
+    .clase-actions-bar form.ms-auto {
+        margin-left: 0 !important;
+    }
+    .clase-search-item {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
 .anuncio-card {
     border: 1px solid var(--borde-color);
     border-radius: 14px;
@@ -5763,6 +6003,11 @@ html[data-theme="oscuro"] .card-header-oro h5 {
     color: #ffffff !important;
 }
 
+html[data-theme="oscuro"] .card-header.bg-warning h4,
+html[data-theme="oscuro"] .card-header.bg-warning h5 {
+    color: #0b1426 !important;
+}
+
 /* Modales Bootstrap (Editar usuario, etc.) */
 html[data-theme="oscuro"] .modal-content {
     background-color: var(--fondo-tarjeta) !important;
@@ -5824,6 +6069,58 @@ html[data-theme="oscuro"] .codigo-clase {
 html[data-theme="oscuro"] .codigo-clase {
     background-color: rgba(243, 200, 103, 0.14) !important;
     border-color: rgba(243, 200, 103, 0.35) !important;
+}
+
+html[data-theme="oscuro"] .alumnos-count {
+    background: rgba(96, 165, 250, 0.18) !important;
+    color: #bfdbfe !important;
+    border: 1px solid rgba(96, 165, 250, 0.35);
+}
+
+html[data-theme="oscuro"] .clase-link-pendiente {
+    color: #cbd5e1 !important;
+    opacity: 0.85;
+}
+
+html[data-theme="oscuro"] .clase-card-modern {
+    background: #13223b;
+    border-color: rgba(96, 165, 250, 0.22);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+}
+
+html[data-theme="oscuro"] .clase-card-modern:hover {
+    border-color: #60a5fa;
+}
+
+html[data-theme="oscuro"] .clase-card-meta,
+html[data-theme="oscuro"] .clase-code-label {
+    color: #cbd5e1 !important;
+}
+
+html[data-theme="oscuro"] .clase-code-bar,
+html[data-theme="oscuro"] .clase-search-item {
+    background: rgba(15, 23, 42, 0.45);
+    border-color: rgba(148, 163, 184, 0.26);
+}
+
+html[data-theme="oscuro"] .clase-actions-bar {
+    border-top-color: rgba(148, 163, 184, 0.2);
+}
+
+html[data-theme="oscuro"] .btn-copy-code {
+    background: rgba(59, 130, 246, 0.16);
+    border-color: rgba(96, 165, 250, 0.38);
+    color: #bfdbfe;
+}
+
+html[data-theme="oscuro"] .btn-copy-code:hover {
+    background: #2563eb;
+    border-color: #60a5fa;
+    color: #ffffff;
+}
+
+html[data-theme="oscuro"] .clases-empty-state i {
+    color: #60a5fa;
 }
 
 html[data-theme="oscuro"] .nav-tabs {

@@ -48,7 +48,10 @@ mafi_page_start('Gestionar Alumnos - ' . $clase['Materia']);
 <div class="container my-5">
     <div class="row">
         <div class="col-md-10 mx-auto">
-            <a href="gestion_clases.php" class="btn btn-outline-secondary mb-4"><i class="fas fa-arrow-left me-2"></i>Volver a Mis Clases</a>
+            <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-4">
+                <a href="gestion_clases.php" class="sim-return-btn"><i class="fas fa-arrow-left" aria-hidden="true"></i><span>Volver a Mis Clases</span></a>
+                <a href="ver_clase.php?clase_id=<?php echo $claseID; ?>" class="btn btn-unam-primary btn-sm"><i class="fas fa-comments me-1" aria-hidden="true"></i>Ir al Tablón</a>
+            </div>
 
             <h1 class="page-title-left">Gestionar Alumnos</h1>
 
@@ -60,11 +63,13 @@ mafi_page_start('Gestionar Alumnos - ' . $clase['Materia']);
             <?php endif; ?>
 
             <div class="card card-elevated mb-4">
-                <div class="card-header bg-warning text-dark">
-                    <h4 class="mb-0">Solicitudes Pendientes (<?php echo count($listaPendientes); ?>)</h4>
+                <div class="card-header card-header-oro d-flex align-items-center justify-content-between flex-wrap gap-2">
+                    <h4 class="mb-0"><i class="fas fa-user-clock me-2" aria-hidden="true"></i>Solicitudes Pendientes</h4>
+                    <span class="badge clases-header-count rounded-pill"><?php echo count($listaPendientes); ?></span>
                 </div>
                 <div class="card-body">
                     <?php if (!empty($listaPendientes)): ?>
+                        <div class="table-responsive">
                         <table class="table table-hover align-middle mb-0">
                             <tbody>
                                 <?php foreach ($listaPendientes as $pendiente): ?>
@@ -93,6 +98,7 @@ mafi_page_start('Gestionar Alumnos - ' . $clase['Materia']);
                                 <?php endforeach; ?>
                             </tbody>
                         </table>
+                        </div>
                     <?php else: ?>
                         <p class="text-center text-muted mb-0">No hay solicitudes pendientes.</p>
                     <?php endif; ?>
@@ -104,7 +110,14 @@ mafi_page_start('Gestionar Alumnos - ' . $clase['Materia']);
                     <h4 class="mb-0">Lista de Alumnos: <?php echo e($clase['Materia']); ?></h4>
                 </div>
                 <div class="card-body">
-                    <h5 class="card-title">Código de la Clase: <span class="codigo-clase"><?php echo e($clase['CodigoClase']); ?></span></h5>
+                    <div class="clase-code-bar mb-3">
+                        <span class="clase-code-label">Código de la Clase:</span>
+                        <span class="codigo-clase"><?php echo e($clase['CodigoClase']); ?></span>
+                        <button type="button" class="btn-copy-code" data-copy-code="<?php echo e($clase['CodigoClase']); ?>" title="Copiar código al portapapeles">
+                            <i class="fas fa-copy" aria-hidden="true"></i>
+                            <span>Copiar</span>
+                        </button>
+                    </div>
 
                     <div class="table-responsive mt-4">
                         <table class="table table-striped table-hover align-middle mb-0">

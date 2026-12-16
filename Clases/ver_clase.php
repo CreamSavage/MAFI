@@ -10,7 +10,8 @@ if (!isset($_GET['clase_id']) || !is_numeric($_GET['clase_id'])) {
 }
 $claseID = (int) $_GET['clase_id'];
 
-$sqlCheck = "SELECT C.Materia, C.Grupo, C.CreadorID, I.EstadoInscripcion
+$sqlCheck = "SELECT C.Materia, C.Grupo, C.CodigoClase, C.CreadorID, I.EstadoInscripcion,
+                    (SELECT COUNT(*) FROM inscripciones IP WHERE IP.ClaseID = C.ClaseID AND IP.EstadoInscripcion = 'pendiente') AS PendientesCount
              FROM inscripciones I
              JOIN clases C ON I.ClaseID = C.ClaseID
              WHERE I.UsuarioID = ? AND I.ClaseID = ?";
@@ -92,9 +93,29 @@ mafi_page_start('Clase: ' . $clase['Materia'] . ' - MAFI');
 <div class="container my-5">
     <div class="row">
         <div class="col-md-9 col-lg-8 mx-auto">
-            <a href="gestion_clases.php" class="btn btn-outline-secondary mb-4"><i class="fas fa-arrow-left me-2"></i>Volver a Mis Clases</a>
+            <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-4">
+                <a href="gestion_clases.php" class="sim-return-btn"><i class="fas fa-arrow-left" aria-hidden="true"></i><span>Volver a Mis Clases</span></a>
+                <?php if ($esProfesor): ?>
+                    <a href="gestionar_alumnos.php?clase_id=<?php echo $claseID; ?>" class="btn btn-outline-primary btn-sm">
+                        <i class="fas fa-users-cog me-1" aria-hidden="true"></i>Gestionar Alumnos
+                        <?php if ((int) ($clase['PendientesCount'] ?? 0) > 0): ?>
+                            <span class="badge bg-warning text-dark rounded-pill ms-1"><?php echo (int) $clase['PendientesCount']; ?></span>
+                        <?php endif; ?>
+                    </a>
+                <?php endif; ?>
+            </div>
 
             <h1 class="page-title-left"><?php echo e($clase['Materia']); ?> - <?php echo e($clase['Grupo']); ?></h1>
+            <?php if ($esProfesor && !empty($clase['CodigoClase'])): ?>
+                <div class="clase-code-bar mb-4">
+                    <span class="clase-code-label">Código para unirse:</span>
+                    <span class="codigo-clase"><?php echo e($clase['CodigoClase']); ?></span>
+                    <button type="button" class="btn-copy-code" data-copy-code="<?php echo e($clase['CodigoClase']); ?>" title="Copiar código al portapapeles">
+                        <i class="fas fa-copy" aria-hidden="true"></i>
+                        <span>Copiar</span>
+                    </button>
+                </div>
+            <?php endif; ?>
 
             <?php if (isset($_GET['error'])): ?>
                 <div class="alert alert-danger" role="alert"><?php echo e($_GET['error']); ?></div>

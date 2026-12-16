@@ -10,7 +10,6 @@ if (!function_exists('render_simulador_hub')) {
     function render_simulador_hub(array $config): void
     {
         $pageTitle   = (string) ($config['title'] ?? 'Simulador - Sistema MAFI');
-        $eyebrow     = (string) ($config['eyebrow'] ?? 'Simulador interactivo · UNAM FES Cuautitlán');
         $heading     = (string) ($config['heading'] ?? 'Simulador Financiero');
         $subtitle    = (string) ($config['subtitle'] ?? 'Selecciona la variable que deseas calcular.');
         $buttons     = $config['buttons'] ?? [];

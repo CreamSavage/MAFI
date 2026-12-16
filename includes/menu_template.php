@@ -3,16 +3,14 @@ require_once __DIR__ . '/layout.php';
 
 if (!function_exists('render_module_hub')) {
     /**
-     * Renderiza el menú profesional de cada tema con el mismo sistema visual
-     * que los Simuladores (tarjetas 2×2 simétricas, modo claro/oscuro y ruta de estudio).
+     * Renderiza el menú de cada tema con el mismo sistema visual minimalista
+     * que los Simuladores (tarjetas simétricas 2×2, modo claro/oscuro).
      */
     function render_module_hub(array $config): void
     {
         $pageTitle   = (string) ($config['title'] ?? 'Sistema MAFI');
-        $eyebrow     = (string) ($config['eyebrow'] ?? 'Módulo temático · UNAM FES Cuautitlán');
         $heading     = (string) ($config['heading'] ?? '');
         $subtitle    = (string) ($config['subtitle'] ?? '');
-        $sectionLbl  = (string) ($config['sectionLabel'] ?? 'Selecciona una sección del tema');
         $buttons     = $config['buttons'] ?? [];
         $returnHref  = (string) ($config['returnHref'] ?? '../temas.php');
         $returnLabel = (string) ($config['returnLabel'] ?? 'Regresar a Temas');
@@ -24,15 +22,6 @@ if (!function_exists('render_module_hub')) {
         } elseif ($btnCount === 3) {
             $gridClass .= ' is-cols-3';
         }
-
-        // Ruta sugerida a partir de las etiquetas disponibles
-        $routeSteps = [];
-        foreach ($buttons as $b) {
-            if (!empty($b['label'])) {
-                $routeSteps[] = (string) $b['label'];
-            }
-        }
-        $routeHint = count($routeSteps) > 1 ? implode(' → ', $routeSteps) : '';
 
         mafi_page_start($pageTitle);
         ?>
@@ -47,14 +36,13 @@ if (!function_exists('render_module_hub')) {
 
         <main>
             <div class="<?php echo e($gridClass); ?>">
-                <?php foreach ($buttons as $index => $btn): ?>
+                <?php foreach ($buttons as $btn): ?>
                     <?php
                     $href     = (string) ($btn['href'] ?? '#');
                     $label    = (string) ($btn['label'] ?? '');
                     $extraCls = trim((string) ($btn['class'] ?? ''));
                     $cardCls  = 'sim-calc-card' . ($extraCls !== '' ? ' ' . $extraCls : '');
                     $icon     = trim((string) ($btn['icon'] ?? 'fas fa-book-open'));
-                    $symbol   = trim((string) ($btn['symbol'] ?? sprintf('%02d', $index + 1)));
                     $desc     = trim((string) ($btn['desc'] ?? ''));
                     ?>
                     <a href="<?php echo e($href); ?>" class="<?php echo e($cardCls); ?>">

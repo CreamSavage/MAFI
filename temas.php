@@ -60,7 +60,6 @@ mafi_page_start('Menú - Matemáticas Financieras');
                          loading="<?php echo $idx === 0 ? 'eager' : 'lazy'; ?>"
                          decoding="async">
                     <div class="campus-showcase-tag">
-                        <span class="campus-showcase-tag-pill">FES Cuautitlán</span>
                         <span class="campus-showcase-tag-title"><?php echo e($slide['title']); ?></span>
                     </div>
                 </div>

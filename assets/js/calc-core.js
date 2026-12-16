@@ -462,7 +462,7 @@
                 backHref = href;
                 if (href.includes('/Simuladores/')) {
                     backLabel = 'Volver al Simulador';
-                    simCrumb = `<span class="calc-crumb-sep">/</span><a href="${href}" class="calc-crumb-link">Simulador</a>`;
+                    simCrumb = `<span class="calc-subbar-sep">/</span><a href="${href}" class="calc-subbar-link">Simulador</a>`;
                 }
             }
             const wrap = legacyBackLink.closest('.button-grid-single');
@@ -484,7 +484,7 @@
                     <a href="../temas.php" class="calc-subbar-link"><i class="fas fa-home me-1" aria-hidden="true"></i>Inicio</a>
                     <span class="calc-subbar-sep">/</span>
                     <a href="../Menus/${meta.menu}" class="calc-subbar-link">${meta.name}</a>
-                    ${simCrumb.replace(/calc-crumb-sep/g, 'calc-subbar-sep').replace(/calc-crumb-link/g, 'calc-subbar-link')}
+                    ${simCrumb}
                     <span class="calc-subbar-sep">/</span>
                     <span class="calc-subbar-current">${calcTitle}</span>
                 </nav>

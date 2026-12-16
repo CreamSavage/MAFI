@@ -28,15 +28,6 @@ if ($res = $conexion->query('SELECT COUNT(*) AS n FROM accesos WHERE Usado = 1')
     $res->free();
 }
 
-$rolActual = strtolower((string) ($_SESSION['usuario_rol'] ?? 'administrador'));
-$mapRolDash = [
-    'administrador' => ['bg-warning text-dark', 'Administrador'],
-    'profesor'      => ['bg-success text-white', 'Profesor'],
-    'alumno'        => ['bg-info text-dark', 'Alumno'],
-    'usuario'       => ['bg-secondary text-white', 'Usuario'],
-];
-[$claseDash, $textoDash] = $mapRolDash[$rolActual] ?? $mapRolDash['administrador'];
-
 $pageTitle = 'MAFI Admin - Panel de Administración';
 require_once __DIR__ . '/admin_header.php';
 ?>

@@ -49,19 +49,12 @@ $currentPage = basename($_SERVER['PHP_SELF'] ?? '');
 $currentPath = $_SERVER['REQUEST_URI'] ?? '';
 $rolActual = strtolower((string) ($_SESSION['usuario_rol'] ?? ($_SESSION['rol'] ?? 'usuario')));
 
-$mapRolBadge = [
-    'administrador' => ['bg-warning text-dark', 'ADMIN'],
-    'profesor'      => ['bg-success', 'PROF'],
-    'alumno'        => ['bg-info text-dark', 'ALUM'],
-    'usuario'       => ['bg-secondary', 'USUARIO'],
-];
 $mapRolDetalle = [
     'administrador' => ['bg-warning text-dark', 'Administrador'],
     'profesor'      => ['bg-success', 'Profesor'],
     'alumno'        => ['bg-info text-dark', 'Alumno'],
     'usuario'       => ['bg-secondary', 'Usuario'],
 ];
-[$claseBadge, $textoBadge]     = $mapRolBadge[$rolActual]   ?? $mapRolBadge['usuario'];
 [$claseDetalle, $textoDetalle] = $mapRolDetalle[$rolActual] ?? $mapRolDetalle['usuario'];
 
 $nombreMostrar = trim((string) ($_SESSION['nombre_completo']

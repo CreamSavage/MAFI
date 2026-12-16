@@ -120,7 +120,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // 6. Visor Zoom (Lightbox) para imágenes de teoría, ejemplos y fórmulas
     const zoomableImgs = Array.from(document.querySelectorAll('.content-card img')).filter((img) => {
         return !img.classList.contains('header-logo-fesc') &&
-            !img.classList.contains('footer-logo-img') &&
+            !img.classList.contains('footer-minimal-logo') &&
             !img.closest('a');
     });
 

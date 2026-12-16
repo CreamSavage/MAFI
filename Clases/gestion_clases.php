@@ -44,7 +44,7 @@ $sqlMisClases = "SELECT C.ClaseID, C.Materia, C.Grupo, C.Carrera, C.Semestre, C.
                  JOIN inscripciones I ON C.ClaseID = I.ClaseID
                  WHERE I.UsuarioID = ?
                  ORDER BY FIELD(I.EstadoInscripcion, 'profesor', 'alumno', 'pendiente'),
-                          C.FechaCreacion DESC, C.Materia ASC";
+                          C.ClaseID DESC, C.Materia ASC";
 $stmtMisClases = $conexion->prepare($sqlMisClases);
 $stmtMisClases->bind_param('i', $usuarioID);
 $stmtMisClases->execute();

@@ -7280,3 +7280,223 @@ html[data-theme="oscuro"] .site-footer {
         justify-content: center;
     }
 }
+
+/* --- Calculadoras: Header Unificado Centrado + Resultado Visible Sin Scroll --- */
+.calc-shell .header-box.calc-header-unified {
+    padding: 0 !important;
+    overflow: hidden;
+    margin-bottom: 1.2rem !important;
+    border-top: 3px solid var(--unam-oro) !important;
+}
+
+.calc-top-nav.is-integrated {
+    margin: 0 !important;
+    padding: 0.55rem 1.25rem !important;
+    border: none !important;
+    border-bottom: 1px solid var(--borde-color) !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    background: var(--fondo-suave) !important;
+}
+
+.calc-header-title-wrap {
+    text-align: center;
+    padding: 1.05rem 1.5rem 0.95rem;
+}
+
+.calc-header-unified .calc-header-title-wrap h1 {
+    margin: 0 !important;
+    font-size: clamp(1.38rem, 2.3vw, 1.82rem) !important;
+    font-weight: 800 !important;
+    letter-spacing: -0.015em !important;
+    color: var(--unam-azul) !important;
+    text-transform: uppercase !important;
+}
+
+.calc-header-unified .calc-header-title-wrap p {
+    display: inline-block;
+    margin: 0.35rem 0 0 !important;
+    font-size: 0.9rem !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.08em !important;
+    text-transform: uppercase !important;
+    color: var(--unam-oro-oscuro) !important;
+    padding-bottom: 0.28rem;
+    border-bottom: 2px solid rgba(183, 141, 45, 0.45);
+}
+
+.calc-var-switcher.is-integrated {
+    margin: 0 !important;
+    padding: 0.6rem 1.25rem !important;
+    border: none !important;
+    border-top: 1px solid var(--borde-color) !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    background: var(--fondo-suave) !important;
+}
+
+html[data-theme="oscuro"] .calc-top-nav.is-integrated,
+html[data-theme="oscuro"] .calc-var-switcher.is-integrated {
+    background: rgba(15, 23, 42, 0.45) !important;
+    border-color: var(--borde-color) !important;
+}
+
+html[data-theme="oscuro"] .calc-header-unified .calc-header-title-wrap h1 {
+    color: #f8fafc !important;
+}
+
+html[data-theme="oscuro"] .calc-header-unified .calc-header-title-wrap p {
+    color: #f3c867 !important;
+    border-bottom-color: rgba(243, 200, 103, 0.5);
+}
+
+/* Distribución compacta en 2 columnas para ver Datos y Resultado juntos arriba */
+.calc-shell .main-grid {
+    gap: 1.15rem !important;
+    align-items: start;
+}
+
+.calc-shell .data-card {
+    padding: 1.15rem 1.3rem !important;
+    margin-bottom: 1rem !important;
+}
+
+.calc-shell .card-title {
+    margin-bottom: 0.75rem !important;
+    padding-bottom: 0.45rem !important;
+    font-size: 0.98rem !important;
+}
+
+.calc-shell .calc-result-card {
+    border-top: 3px solid var(--unam-azul) !important;
+    background: var(--fondo-tarjeta) !important;
+}
+
+html[data-theme="oscuro"] .calc-shell .calc-result-card {
+    border-top-color: #f3c867 !important;
+}
+
+.calc-shell .calc-result-card .output-final {
+    font-size: clamp(1.35rem, 2.2vw, 1.75rem) !important;
+    margin: 0.45rem 0 0.2rem !important;
+}
+
+.calc-shell .calc-result-card .btn-copy-result {
+    display: inline-flex;
+    margin: 0.45rem auto 0 !important;
+}
+
+.calc-shell .calc-result-card {
+    text-align: center;
+}
+
+.calc-shell .calc-result-card .card-title {
+    text-align: left;
+}
+
+/* Botones de calculadora limpios, sólidos y en 1 sola fila compacta */
+.calc-shell .btn-calcular {
+    background: var(--unam-azul) !important;
+    border: 1px solid var(--unam-azul) !important;
+    color: #ffffff !important;
+    box-shadow: none !important;
+    padding: 0.65rem 1.25rem !important;
+    border-radius: 9px !important;
+}
+
+.calc-shell .btn-calcular:hover {
+    background: var(--unam-azul-oscuro) !important;
+    border-color: var(--unam-azul-oscuro) !important;
+    box-shadow: 0 4px 12px rgba(0, 43, 122, 0.18) !important;
+}
+
+.calc-shell .button-grid:not(.button-grid-single) {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fit, minmax(125px, 1fr)) !important;
+    margin-top: 0 !important;
+    margin-bottom: 1rem !important;
+    gap: 0.55rem !important;
+}
+
+.calc-shell .button-grid:not(.button-grid-single) > :first-child {
+    grid-column: auto !important;
+}
+
+.calc-shell .btn-limpiar {
+    background: var(--fondo-tarjeta) !important;
+    border: 1px solid var(--borde-color) !important;
+    color: var(--texto-secundario) !important;
+    box-shadow: none !important;
+    padding: 0.52rem 0.8rem !important;
+    font-size: 0.8rem !important;
+    border-radius: 8px !important;
+}
+
+.calc-shell .btn-limpiar:hover {
+    border-color: var(--unam-oro) !important;
+    color: var(--unam-oro-oscuro) !important;
+    background: #FFFDF7 !important;
+}
+
+.calc-shell .btn-navegacion {
+    background: var(--fondo-suave) !important;
+    border: 1px solid var(--borde-color) !important;
+    color: var(--unam-azul) !important;
+    box-shadow: none !important;
+    padding: 0.52rem 0.8rem !important;
+    font-size: 0.8rem !important;
+    border-radius: 8px !important;
+}
+
+.calc-shell .btn-navegacion:hover {
+    background: var(--unam-azul) !important;
+    border-color: var(--unam-azul) !important;
+    color: #ffffff !important;
+}
+
+html[data-theme="oscuro"] .calc-shell .btn-limpiar,
+html[data-theme="oscuro"] .calc-shell .btn-navegacion {
+    background: rgba(148, 163, 184, 0.1) !important;
+    border-color: var(--borde-color) !important;
+    color: #e2e8f0 !important;
+}
+
+html[data-theme="oscuro"] .calc-shell .btn-limpiar:hover {
+    border-color: #f3c867 !important;
+    color: #f3c867 !important;
+}
+
+html[data-theme="oscuro"] .calc-shell .btn-navegacion:hover {
+    background: #2563eb !important;
+    border-color: #60a5fa !important;
+    color: #ffffff !important;
+}
+
+html[data-theme="oscuro"] .rate-mode-pills {
+    background: rgba(15, 23, 42, 0.72) !important;
+    border-color: var(--borde-color) !important;
+}
+
+html[data-theme="oscuro"] .rate-mode-btn {
+    background: transparent !important;
+    color: #cbd5e1 !important;
+}
+
+html[data-theme="oscuro"] .rate-mode-btn.active {
+    background: #f3c867 !important;
+    color: #0b1220 !important;
+}
+
+.calc-shell .mafi-timeline-card {
+    padding: 1rem 1.2rem !important;
+}
+
+@media (max-width: 768px) {
+    .calc-top-nav.is-integrated,
+    .calc-var-switcher.is-integrated {
+        padding: 0.55rem 0.85rem !important;
+    }
+    .calc-header-title-wrap {
+        padding: 0.9rem 1rem 0.8rem;
+    }
+}

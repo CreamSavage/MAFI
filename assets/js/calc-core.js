@@ -474,7 +474,7 @@
         }
 
         const topNav = document.createElement('div');
-        topNav.className = 'calc-top-nav';
+        topNav.className = 'calc-top-nav is-integrated';
         topNav.innerHTML = `
             <a href="${backHref}" class="calc-back-btn">
                 <i class="fas fa-arrow-left me-1"></i> ${backLabel}
@@ -488,9 +488,20 @@
                 <span class="calc-crumb-current">${calcTitle}</span>
             </nav>
         `;
-        const headerBox = calcSection.querySelector('.header-box') || calcSection.firstElementChild;
+        const headerBox = calcSection.querySelector('.header-box');
         if (headerBox) {
-            calcSection.insertBefore(topNav, headerBox);
+            headerBox.classList.add('calc-header-unified');
+            // Wrap title elements (h1, p) cleanly if not yet wrapped
+            if (!headerBox.querySelector('.calc-header-title-wrap')) {
+                const titleWrap = document.createElement('div');
+                titleWrap.className = 'calc-header-title-wrap';
+                const existingTitleEls = Array.from(headerBox.children).filter(
+                    (el) => !el.classList.contains('calc-top-nav') && !el.classList.contains('calc-var-switcher')
+                );
+                existingTitleEls.forEach((el) => titleWrap.appendChild(el));
+                headerBox.prepend(titleWrap);
+            }
+            headerBox.prepend(topNav);
         } else {
             calcSection.prepend(topNav);
         }
@@ -1709,21 +1720,46 @@
         }
     }
 
+    function organizeCalculatorLayout() {
+        const calcSection = document.getElementById('calculator-section');
+        if (!calcSection || calcSection.dataset.layoutOrganized === '1') return;
+        const mainGrid = calcSection.querySelector('.main-grid');
+        if (!mainGrid || mainGrid.children.length < 2) return;
+
+        calcSection.dataset.layoutOrganized = '1';
+        const leftCol = mainGrid.children[0];
+        const rightCol = mainGrid.children[1];
+
+        let formulaCard = null;
+        let resultCard = null;
+        rightCol.querySelectorAll(':scope > .data-card').forEach((card) => {
+            const title = (card.querySelector('.card-title')?.textContent || '').trim().toLowerCase();
+            if (title.startsWith('fórmula') || title.startsWith('formula')) {
+                formulaCard = card;
+            } else if (title.includes('resultado') || title.includes('sustituci')) {
+                resultCard = card;
+            }
+        });
+
+        // Mover Fórmula a la columna izquierda (debajo de Conversiones) para equilibrar alturas
+        if (formulaCard) {
+            leftCol.appendChild(formulaCard);
+        }
+
+        // Destacar Sustitución y Resultado arriba de la columna derecha (visible sin hacer scroll)
+        if (resultCard) {
+            resultCard.classList.add('calc-result-card');
+            rightCol.prepend(resultCard);
+        }
+    }
+
     function attachTimeDiagram() {
         const calcSection = document.getElementById('calculator-section');
         if (!calcSection || document.getElementById('mafi-timeline-card')) return;
 
-        // Locate the Fórmula / Fórmulas / Fórmula Base card in #calculator-section
-        const cards = calcSection.querySelectorAll('.data-card');
-        let formulaCard = null;
-        for (const c of cards) {
-            const title = (c.querySelector('.card-title')?.textContent || '').trim().toLowerCase();
-            if (title.startsWith('fórmula') || title.startsWith('formula')) {
-                formulaCard = c;
-                break;
-            }
-        }
-        if (!formulaCard) return;
+        const mainGrid = calcSection.querySelector('.main-grid');
+        const rightCol = mainGrid && mainGrid.children.length >= 2 ? mainGrid.children[1] : null;
+        if (!rightCol) return;
 
         const meta = detectCalculatorMeta();
         if (!meta) return;
@@ -1739,7 +1775,13 @@
             '<div class="mafi-timeline-svg-wrap" id="mafi-timeline-svg-wrap"></div>' +
             '<div class="mafi-timeline-meta" id="mafi-timeline-meta"></div>';
 
-        formulaCard.insertAdjacentElement('beforebegin', timelineCard);
+        // Insertar el Diagrama debajo de Resultado y botones de acción en la columna derecha
+        const actionGrid = rightCol.querySelector(':scope > .button-grid:not(.button-grid-single)');
+        if (actionGrid) {
+            actionGrid.insertAdjacentElement('afterend', timelineCard);
+        } else {
+            rightCol.appendChild(timelineCard);
+        }
 
         let rafId = null;
         const scheduleUpdate = () => {
@@ -2240,7 +2282,7 @@
 
         const bar = document.createElement('nav');
         bar.id = 'mafi-var-switcher';
-        bar.className = 'calc-var-switcher';
+        bar.className = 'calc-var-switcher is-integrated';
         bar.setAttribute('aria-label', 'Cambiar variable a calcular');
         bar.innerHTML =
             '<div class="calc-var-switcher-main">' +
@@ -2253,7 +2295,8 @@
             `  <a href="${cfg.ejercicios}" title="Practicar Ejercicios"><i class="fas fa-list-check" aria-hidden="true"></i><span>Ejercicios</span></a>` +
             '</div>';
 
-        headerBox.insertAdjacentElement('afterend', bar);
+        headerBox.classList.add('calc-header-unified');
+        headerBox.appendChild(bar);
     }
 
     function initCommonCalculators() {
@@ -2262,6 +2305,7 @@
             attachRateHelper(el);
         });
         wrapResponsiveCalculatorTables();
+        organizeCalculatorLayout();
         attachVariableSwitcher();
         attachExampleLoader();
         attachCalculatorValidation();

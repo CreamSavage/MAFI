@@ -7372,14 +7372,14 @@ html[data-theme="oscuro"] .calc-header-subbar {
 
 .calc-header-title-wrap {
     text-align: center;
-    padding: 0.95rem 1.5rem 0.9rem;
+    padding: 0.55rem 1.25rem 0.5rem;
     background: var(--unam-oro) !important;
     border-bottom: 1px solid rgba(0, 0, 0, 0.08);
 }
 
 .calc-header-unified .calc-header-title-wrap h1 {
     margin: 0 !important;
-    font-size: clamp(1.3rem, 2.1vw, 1.68rem) !important;
+    font-size: clamp(1.15rem, 1.8vw, 1.45rem) !important;
     font-weight: 800 !important;
     letter-spacing: 0.015em !important;
     color: #ffffff !important;
@@ -7389,8 +7389,8 @@ html[data-theme="oscuro"] .calc-header-subbar {
 
 .calc-header-unified .calc-header-title-wrap p {
     display: inline-block;
-    margin: 0.25rem 0 0 !important;
-    font-size: 0.84rem !important;
+    margin: 0.15rem 0 0 !important;
+    font-size: 0.78rem !important;
     font-weight: 700 !important;
     letter-spacing: 0.09em !important;
     text-transform: uppercase !important;
@@ -7401,7 +7401,7 @@ html[data-theme="oscuro"] .calc-header-subbar {
 
 .calc-var-switcher.is-integrated {
     margin: 0 !important;
-    padding: 0.55rem 1.2rem !important;
+    padding: 0.38rem 1.1rem !important;
     border: none !important;
     border-radius: 0 !important;
     box-shadow: none !important;
@@ -7425,32 +7425,88 @@ html[data-theme="oscuro"] .calc-header-unified .calc-header-title-wrap p {
     color: #fef3c7 !important;
 }
 
-/* Distribución compacta en 2 columnas: Fórmula + Resultado juntos arriba sin scroll */
+/* Distribución compacta en 2 columnas: todo visible en una sola pantalla */
+.calc-shell .header-box.calc-header-unified {
+    margin-bottom: 0.75rem !important;
+}
+
 .calc-shell .main-grid {
-    gap: 1.05rem !important;
+    gap: 0.85rem !important;
     align-items: start;
 }
 
 .calc-shell .data-card {
-    padding: 0.95rem 1.2rem !important;
-    margin-bottom: 0.85rem !important;
+    padding: 0.7rem 1rem !important;
+    margin-bottom: 0.65rem !important;
 }
 
 .calc-shell .card-title {
-    margin-bottom: 0.6rem !important;
-    padding-bottom: 0.38rem !important;
-    font-size: 0.94rem !important;
+    margin-bottom: 0.45rem !important;
+    padding-bottom: 0.3rem !important;
+    font-size: 0.9rem !important;
+}
+
+.calc-shell .card-title.calc-title-with-action {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+}
+
+.calc-shell .card-title .btn-copiar-resultado {
+    margin: 0 !important;
+    padding: 0.18rem 0.6rem !important;
+    font-size: 0.75rem !important;
+    border-radius: 6px !important;
+}
+
+.calc-shell .data-table td,
+.calc-shell .data-table th {
+    padding: 0.34rem 0.5rem !important;
+    font-size: 0.86rem !important;
+}
+
+.calc-shell .data-table input,
+.calc-shell .data-table select {
+    padding: 0.32rem 0.55rem !important;
+    font-size: 0.86rem !important;
+    min-height: 33px !important;
+}
+
+.calc-shell .result-field {
+    font-size: 1rem !important;
+    padding: 0.34rem 0.5rem !important;
+}
+
+.calc-shell .calc-action-top {
+    margin-top: 0.55rem !important;
+}
+
+.calc-shell .btn-calcular {
+    padding: 0.48rem 1rem !important;
+    font-size: 0.86rem !important;
+}
+
+.calc-shell .calc-formula-card {
+    padding: 0.58rem 1rem !important;
 }
 
 .calc-shell .calc-formula-card .formula-main,
 .calc-shell .calc-formula-card .formula-content {
-    margin: 0.15rem 0 0 !important;
-    font-size: 1.02rem !important;
+    margin: 0 !important;
+    font-size: 0.96rem !important;
+    line-height: 1.25 !important;
+}
+
+.calc-shell .calc-formula-card mjx-container,
+.calc-shell .calc-result-card mjx-container {
+    margin: 0.15rem 0 !important;
 }
 
 .calc-shell .calc-result-card {
     border-top: 3px solid var(--unam-oro) !important;
     background: var(--fondo-tarjeta) !important;
+    padding: 0.65rem 1rem !important;
 }
 
 html[data-theme="oscuro"] .calc-shell .calc-result-card {
@@ -7458,12 +7514,31 @@ html[data-theme="oscuro"] .calc-shell .calc-result-card {
 }
 
 .calc-shell .calc-result-card .substitution-text {
-    margin: 0.2rem 0 0.3rem !important;
+    margin: 0.1rem 0 0.2rem !important;
+    font-size: 0.88rem !important;
 }
 
 .calc-shell .calc-result-card .output-final {
-    font-size: clamp(1.3rem, 2.1vw, 1.68rem) !important;
-    margin: 0.25rem 0 0.15rem !important;
+    font-size: clamp(1.2rem, 1.8vw, 1.48rem) !important;
+    margin: 0.15rem 0 0 !important;
+}
+
+.calc-shell .button-grid:not(.button-grid-single) {
+    margin-bottom: 0.65rem !important;
+}
+
+.calc-shell .mafi-timeline-card {
+    padding: 0.65rem 1rem !important;
+}
+
+.calc-shell .mafi-timeline-svg {
+    max-height: 158px !important;
+}
+
+.calc-shell .mafi-timeline-meta {
+    margin-top: 0.25rem !important;
+    padding-top: 0.32rem !important;
+    font-size: 0.74rem !important;
 }
 
 .calc-shell .calc-result-card .btn-copy-result {

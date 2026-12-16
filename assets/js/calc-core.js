@@ -777,9 +777,9 @@
 
         const copyBtn = document.createElement('button');
         copyBtn.type = 'button';
-        copyBtn.className = 'btn btn-sm btn-copiar-resultado mt-2';
+        copyBtn.className = 'btn btn-sm btn-copiar-resultado';
         copyBtn.title = 'Copiar resultado al portapapeles';
-        copyBtn.innerHTML = '<i class="far fa-copy me-1"></i> Copiar resultado';
+        copyBtn.innerHTML = '<i class="far fa-copy me-1"></i> Copiar';
 
         copyBtn.addEventListener('click', async () => {
             const textToCopy = outputEl.textContent.trim();
@@ -788,7 +788,7 @@
                 await navigator.clipboard.writeText(textToCopy);
                 copyBtn.innerHTML = '<i class="fas fa-check text-success me-1"></i> ¡Copiado!';
                 setTimeout(() => {
-                    copyBtn.innerHTML = '<i class="far fa-copy me-1"></i> Copiar resultado';
+                    copyBtn.innerHTML = '<i class="far fa-copy me-1"></i> Copiar';
                 }, 2000);
             } catch (err) {
                 const ta = document.createElement('textarea');
@@ -799,12 +799,18 @@
                 document.body.removeChild(ta);
                 copyBtn.innerHTML = '<i class="fas fa-check text-success me-1"></i> ¡Copiado!';
                 setTimeout(() => {
-                    copyBtn.innerHTML = '<i class="far fa-copy me-1"></i> Copiar resultado';
+                    copyBtn.innerHTML = '<i class="far fa-copy me-1"></i> Copiar';
                 }, 2000);
             }
         });
 
-        targetCard.appendChild(copyBtn);
+        const titleEl = targetCard.querySelector('.card-title');
+        if (titleEl) {
+            titleEl.classList.add('calc-title-with-action');
+            titleEl.appendChild(copyBtn);
+        } else {
+            targetCard.appendChild(copyBtn);
+        }
     }
 
     function exportTableToCSV(tableEl, defaultName = 'tabla_financiera.csv') {

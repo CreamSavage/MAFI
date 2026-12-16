@@ -7281,22 +7281,28 @@ html[data-theme="oscuro"] .site-footer {
     }
 }
 
-/* --- Calculadoras: Sub-barra integrada en el Header + Título con fondo UNAM + Fórmula y Resultado visibles --- */
+/* --- Calculadoras: Sub-barra integrada en el Header + Título Dorado UNAM pegado sin espacio blanco --- */
 .header-wrapper.has-calc-subbar {
     border-bottom: none !important;
+    box-shadow: none !important;
 }
 
 .calc-header-subbar {
     background: #001f5b;
     border-top: 1px solid rgba(212, 175, 55, 0.35);
-    border-bottom: 2px solid rgba(212, 175, 55, 0.52);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.18);
     width: 100%;
 }
 
 html[data-theme="oscuro"] .calc-header-subbar {
     background: #091224;
     border-top-color: rgba(212, 175, 55, 0.25);
-    border-bottom-color: rgba(212, 175, 55, 0.38);
+    border-bottom-color: rgba(0, 0, 0, 0.35);
+}
+
+.main-container.calc-shell {
+    margin-top: 0 !important;
+    padding-top: 0 !important;
 }
 
 .calc-header-subbar-inner {
@@ -7357,35 +7363,38 @@ html[data-theme="oscuro"] .calc-header-subbar {
 .calc-shell .header-box.calc-header-unified {
     padding: 0 !important;
     overflow: hidden;
+    margin-top: 0 !important;
     margin-bottom: 1rem !important;
     border: 1px solid var(--borde-color) !important;
     border-top: none !important;
+    border-radius: 0 0 var(--radio-md) var(--radio-md) !important;
 }
 
 .calc-header-title-wrap {
     text-align: center;
-    padding: 1rem 1.5rem 0.95rem;
-    background: var(--unam-azul) !important;
-    border-bottom: 2px solid rgba(212, 175, 55, 0.65);
+    padding: 0.95rem 1.5rem 0.9rem;
+    background: var(--unam-oro) !important;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
 }
 
 .calc-header-unified .calc-header-title-wrap h1 {
     margin: 0 !important;
     font-size: clamp(1.3rem, 2.1vw, 1.68rem) !important;
     font-weight: 800 !important;
-    letter-spacing: 0.01em !important;
+    letter-spacing: 0.015em !important;
     color: #ffffff !important;
     text-transform: uppercase !important;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.14);
 }
 
 .calc-header-unified .calc-header-title-wrap p {
     display: inline-block;
-    margin: 0.28rem 0 0 !important;
+    margin: 0.25rem 0 0 !important;
     font-size: 0.84rem !important;
-    font-weight: 600 !important;
+    font-weight: 700 !important;
     letter-spacing: 0.09em !important;
     text-transform: uppercase !important;
-    color: #f3d78a !important;
+    color: rgba(255, 255, 255, 0.92) !important;
     padding-bottom: 0;
     border-bottom: none;
 }
@@ -7400,8 +7409,8 @@ html[data-theme="oscuro"] .calc-header-subbar {
 }
 
 html[data-theme="oscuro"] .calc-header-title-wrap {
-    background: #132340 !important;
-    border-bottom-color: rgba(212, 175, 55, 0.5);
+    background: #96701e !important;
+    border-bottom-color: rgba(255, 255, 255, 0.12);
 }
 
 html[data-theme="oscuro"] .calc-var-switcher.is-integrated {
@@ -7413,7 +7422,7 @@ html[data-theme="oscuro"] .calc-header-unified .calc-header-title-wrap h1 {
 }
 
 html[data-theme="oscuro"] .calc-header-unified .calc-header-title-wrap p {
-    color: #f3d78a !important;
+    color: #fef3c7 !important;
 }
 
 /* Distribución compacta en 2 columnas: Fórmula + Resultado juntos arriba sin scroll */

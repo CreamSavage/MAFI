@@ -44,9 +44,6 @@ require_once __DIR__ . '/admin_header.php';
     <div class="container">
         <div class="admin-hero-card mb-4">
             <div class="admin-hero-info">
-                <span class="badge <?php echo e($claseDash); ?> admin-role-pill mb-2">
-                    <i class="fas fa-user-shield me-1"></i><?php echo e($textoDash); ?>
-                </span>
                 <h1 class="admin-hero-title mb-1">Panel de Administración</h1>
                 <p class="admin-hero-subtitle mb-0">
                     Bienvenido, <strong><?php echo e($_SESSION['nombre_completo'] ?? 'Administrador'); ?></strong>. Supervisa usuarios, códigos de acceso y clases del Sistema MAFI.
@@ -130,7 +127,6 @@ require_once __DIR__ . '/admin_header.php';
                             <div class="admin-action-icon metric-icon-oro">
                                 <i class="fas fa-key"></i>
                             </div>
-                            <span class="admin-action-pill"><?php echo $codDisponibles; ?> disponibles</span>
                         </div>
                         <h3 class="admin-action-title">Códigos de Acceso</h3>
                         <p class="admin-action-desc flex-grow-1">Genera, consulta y administra los códigos de registro para nuevos usuarios del sistema.</p>
@@ -148,7 +144,6 @@ require_once __DIR__ . '/admin_header.php';
                             <div class="admin-action-icon metric-icon-azul">
                                 <i class="fas fa-users"></i>
                             </div>
-                            <span class="admin-action-pill"><?php echo $totalUsuarios; ?> registrados</span>
                         </div>
                         <h3 class="admin-action-title">Gestión de Usuarios</h3>
                         <p class="admin-action-desc flex-grow-1">Busca cuentas, edita roles institucionales y administra el estado de verificación de usuarios.</p>
@@ -166,7 +161,6 @@ require_once __DIR__ . '/admin_header.php';
                             <div class="admin-action-icon metric-icon-verde">
                                 <i class="fas fa-chalkboard-teacher"></i>
                             </div>
-                            <span class="admin-action-pill"><?php echo $totalClases; ?> activas</span>
                         </div>
                         <h3 class="admin-action-title">Gestión de Clases</h3>
                         <p class="admin-action-desc flex-grow-1">Supervisa y administra las aulas virtuales, materias y grupos creados por los docentes.</p>

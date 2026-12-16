@@ -7120,3 +7120,21 @@ html[data-theme="oscuro"] .sim-hub-eyebrow {
 .campus-showcase-tag-pill {
     display: none !important;
 }
+
+.metric-card,
+.admin-action-card {
+    border: 1px solid var(--borde-color) !important;
+    border-radius: var(--radio-md) !important;
+    box-shadow: var(--sombra-suave) !important;
+}
+
+.metric-card:hover,
+.admin-action-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--sombra-hover) !important;
+}
+
+.admin-section-bar {
+    width: 3px !important;
+    background: var(--unam-oro) !important;
+}
